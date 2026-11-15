@@ -4,8 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-        <import type="com.igalia.wolvic.utils.DeviceType"/>
-        <import type="com.igalia.wolvic.ui.widgets.WebXRInterstitialController"/>
+        <import type="com.pomegr.utils.DeviceType"/>
+        <import type="com.pomegr.ui.widgets.WebXRInterstitialController"/>
         <variable
             name="model"
             type="int" />

@@ -1,4 +1,4 @@
-# Wolvic Chromium backend
+# Pomegr Chromium backend
 
 Please bear in mind that this is a work in progress and part of the process requires manual steps. We are working on
 automating this process. Patches are welcome!
@@ -50,7 +50,7 @@ git remote add wolvic-chromium https://github.com/Igalia/wolvic-chromium
 git fetch --depth=1 wolvic-chromium
 ```
 
-10. Switch to the [wolvic](https://github.com/Igalia/wolvic-chromium/tree/wolvic/) branch: `git switch wolvic`
+10. Switch to the [pomegr](https://github.com/Igalia/wolvic-chromium/tree/pomegr/) branch: `git switch pomegr`
 
 > **Note**: you can omit the options `--no-history` and `--depth=1` if you want to download the entire history
 > from the repository, but be aware that this might take significantly longer.
@@ -67,10 +67,10 @@ git remote add wolvic-chromium https://github.com/Igalia/wolvic-chromium
 git fetch --depth=1 wolvic-chromium
 ```
 
-Then, switch to the [wolvic](https://github.com/Igalia/wolvic-chromium/tree/wolvic/) branch.
+Then, switch to the [pomegr](https://github.com/Igalia/wolvic-chromium/tree/pomegr/) branch.
 
 ```
-git switch wolvic
+git switch pomegr
 ```
 
 Finally, make sure that `target_os` is set to Android in `./.gclient`, like so:
@@ -147,35 +147,35 @@ And then resume the build using the previous command.
 ## After build tasks
 
 The prebuilt AARs `Content.aar` and `ChromiumUi.aar` should be copied at the path `chromium_aar` defined
-in `local.properties` file in the Wolvic sources. We will call this location `WHERE_PREBUILT_AARS_ARE` from now on.
+in `local.properties` file in the Pomegr sources. We will call this location `WHERE_PREBUILT_AARS_ARE` from now on.
 
 Unfortunately, there are known issues to use AARs solely. This should be fixed in the future but until then please do as
-follows before copying AARs to wolvic.
+follows before copying AARs to pomegr.
 
 ```
-# fix_aar.sh is contained in wolvic_chromium's `wolvic` branch.
+# fix_aar.sh is contained in pomegr_chromium's `pomegr` branch.
 ./fix_aar.sh out/Default/Content.aar && ./fix_aar.sh out/Default/ChromiumUi.aar
 ```
 
 This will generate the new correct AAR files in your `chromium/src` root directory (**not in `out/Default!`**).
 
 The fixed `Content.aar` and `ChromiumUi.aar` need to be copied to the location `WHERE_PREBUILT_AARS_ARE`, where they can
-be found by the Wolvic building process.
+be found by the Pomegr building process.
 
-The following assets also need to be copied into the Wolvic repository located at `${WOLVIC_REPOSITORY}`.
+The following assets also need to be copied into the Pomegr repository located at `${POMEGR_REPOSITORY}`.
 
 ```
-mkdir -p ${WOLVIC_REPOSITORY}/app/src/chromium/assets/
-cp out/Default/snapshot_blob.bin ${WOLVIC_REPOSITORY}/app/src/chromium/assets/snapshot_blob_64.bin
-cp out/Default/icudtl.dat ${WOLVIC_REPOSITORY}/app/src/chromium/assets/
-cp out/Default/wolvic.pak ${WOLVIC_REPOSITORY}/app/src/chromium/assets/
+mkdir -p ${POMEGR_REPOSITORY}/app/src/chromium/assets/
+cp out/Default/snapshot_blob.bin ${POMEGR_REPOSITORY}/app/src/chromium/assets/snapshot_blob_64.bin
+cp out/Default/icudtl.dat ${POMEGR_REPOSITORY}/app/src/chromium/assets/
+cp out/Default/wolvic.pak ${POMEGR_REPOSITORY}/app/src/chromium/assets/
 ```
 
 > **Note**: you have to add the `_64` suffix to the first resource file.
 
-## Build Wolvic
+## Build Pomegr
 
-Follow the steps in the [README](README.md) to build Wolvic skipping everything related to Gecko. You'd only need to
+Follow the steps in the [README](README.md) to build Pomegr skipping everything related to Gecko. You'd only need to
 tweak a few things.
 
 1. Set the `chromium_aar` variable in `local.properties`:
@@ -184,7 +184,7 @@ tweak a few things.
 chromium_aar=WHERE_PREBUILT_AARS_ARE
 ```
 
-2. Sync the Wolvic project with Gradle files
+2. Sync the Pomegr project with Gradle files
 
 2. Choose build variant:
 

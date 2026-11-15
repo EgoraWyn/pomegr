@@ -33,7 +33,7 @@
 
         <variable
             name="callback"
-            type="com.igalia.wolvic.ui.callbacks.HistoryCallback" />
+            type="com.pomegr.ui.callbacks.HistoryCallback" />
     </data>
 
     <LinearLayout

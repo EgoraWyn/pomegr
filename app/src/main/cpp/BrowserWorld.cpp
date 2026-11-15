@@ -200,9 +200,9 @@ struct BrowserWorld::State {
   WidgetPtr resizingWidget;
   SplashAnimationPtr splashAnimation;
   VRVideoPtr vrVideo;
-  int32_t vrVideoGrabController = -1; // questvr: controller index holding the video screen
+  int32_t vrVideoGrabController = -1; // pomegr: controller index holding the video screen
   std::unordered_map<int32_t, bool> vrVideoSqueezeState;
-  // questvr: the floating control bar (all 2D widgets, really) has its own grab offset, so it can
+  // pomegr: the floating control bar (all 2D widgets, really) has its own grab offset, so it can
   // be placed independently of the video screen: grip while pointing at the bar moves the bar,
   // grip anywhere else moves the video.
   vrb::Matrix vrBarOffset = vrb::Matrix::Identity();
@@ -462,7 +462,7 @@ BrowserWorld::State::UpdateControllers(bool& aRelayoutWidgets) {
       controller.pointer->Load(device);
     }
 
-    // questvr: while a video is shown in a projection mode, grip grabs the screen (it follows the
+    // pomegr: while a video is shown in a projection mode, grip grabs the screen (it follows the
     // hand's rotation around the head, tilt and roll included), thumbstick up/down zooms and
     // clicking the thumbstick toggles static (head-locked) mode. The stick is consumed entirely
     // here: upstream turned any stick movement over the controls bar into 10 s seeks.
@@ -1839,7 +1839,7 @@ BrowserWorld::ShowVRVideo(const int aWindowHandle, const int aVideoProjection) {
     return;
   }
 
-  // questvr: keep where the user put the screen (and its zoom, within the same kind of projection)
+  // pomegr: keep where the user put the screen (and its zoom, within the same kind of projection)
   // when switching projection modes on the same video.
   std::optional<vrb::Matrix> previousOffset;
   float previousZoom = 1.0f;
@@ -2012,7 +2012,7 @@ BrowserWorld::TickWorld() {
           .PostMultiply(m.device->GetHeadTransform())
           .PostMultiply(m.vrBarHeadLockRelative);
     }
-    // questvr: the floating controls (and their menus) have their own grab offset.
+    // pomegr: the floating controls (and their menus) have their own grab offset.
     m.rootTransparent->SetTransform(m.device->GetReorientTransform()
         .PostMultiply(m.vrBarOffset).PostMultiply(m.widgetsYaw));
   } else {
@@ -2286,7 +2286,7 @@ void BrowserWorld::OnReorient() {
 
 #define JNI_METHOD(return_type, method_name) \
   JNIEXPORT return_type JNICALL              \
-    Java_com_igalia_wolvic_VRBrowserActivity_##method_name
+    Java_com_pomegr_VRBrowserActivity_##method_name
 
 extern "C" {
 

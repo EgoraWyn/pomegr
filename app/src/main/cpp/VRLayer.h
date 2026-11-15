@@ -204,7 +204,7 @@ public:
   static VRLayerEquirectPtr Create();
   const vrb::Matrix& GetUVTransform(device::Eye aEye) const;
   void SetUVTransform(device::Eye aEye, const vrb::Matrix& aTransform);
-  // questvr: extra orientation (grab-to-move) applied on top of the reorient pose, and a
+  // pomegr: extra orientation (grab-to-move) applied on top of the reorient pose, and a
   // magnification factor (>= 1) applied around the centre of the view.
   const vrb::Matrix& GetPoseOffset() const;
   void SetPoseOffset(const vrb::Matrix& aOffset);

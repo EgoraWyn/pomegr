@@ -38,7 +38,7 @@ public:
     VIDEO_PROJECTION_180_STEREO_TOP_BOTTOM = 5,
     VIDEO_PROJECTION_3D_TOP_BOTTOM = 6,
     VIDEO_PROJECTION_360_STEREO_LEFT_RIGHT = 7,
-    // questvr: plain 2D video on a free-movable, zoomable screen
+    // pomegr: plain 2D video on a free-movable, zoomable screen
     VIDEO_PROJECTION_FLAT = 8,
   };
   static VRVideoPtr Create(vrb::CreationContextPtr aContext,
@@ -49,7 +49,7 @@ public:
   vrb::NodePtr GetRoot() const;
   void Exit();
   void SetReorientTransform(const vrb::Matrix& transform);
-  // questvr: grab-to-move (full rotation around the head, incl. tilt and roll) and zoom.
+  // pomegr: grab-to-move (full rotation around the head, incl. tilt and roll) and zoom.
   void BeginGrab(const vrb::Matrix& aControllerTransform, const vrb::Vector& aHeadPosition);
   void UpdateGrab(const vrb::Matrix& aControllerTransform);
   void EndGrab(const vrb::Matrix& aHeadTransform);

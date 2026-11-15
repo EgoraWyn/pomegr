@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- IMPORTANT NOTE: If this file is updated anyhow, the STRs wiki must be updated accordingly:
-    https://github.com/Igalia/wolvic/wiki/Localization -->
+    https://github.com/Egora/pomegr -->
     <!-- This string is used on the virtual keyboard to label the 'Enter' key (stylized in uppercase letters as 'ENTER'). -->
     <string name="keyboard_enter_label">ENTRÉE</string>
     <!-- This string is used on the virtual keyboard to label the 'Enter' key with a "Go" IME action.
@@ -160,13 +160,13 @@
          (e.g., `Español` is mapped to `es`) when configured in the 'Voice Search' system. -->
     <string name="settings_language_choose_language_voice_search">Choix de la langue préférée pour la commande vocale</string>
     <!-- This string is used to label a text label that appears in the header of 'Language Settings' ->
-         'Wolvic Display Language' dialog window (accessible from the browser's Settings dialog window).
+         'Pomegr Display Language' dialog window (accessible from the browser's Settings dialog window).
          Below this string appears a list of locales for the user to choose as their preferred display
          language for the application UI.
          '%1$s' Will be replaced at runtime with the app name. -->
     <string name="settings_language_choose_display_language_title">Langue d’affichage de %1$s</string>
     <!-- This string is used to label a text label that appears in the header description of 'Language Settings' ->
-         'Wolvic Display Language' dialog window (accessible from the browser's Settings dialog window).
+         'Pomegr Display Language' dialog window (accessible from the browser's Settings dialog window).
          Below this string appears a list of locales for the user to choose as their preferred display
          language for the application UI. -->
     <string name="settings_language_choose_language_display_description">Choisissez la langue utilisée pour afficher les menus, les messages et les notifications.</string>
@@ -300,7 +300,7 @@
     <!-- This string is used to label a button in the 'Settings' dialog window that, when pressed,
         opens the Firfox Reality support web site in the browser window. -->
     <string name="settings_help">Aide</string>
-    <!-- This string is displayed in the settings header under the Wolvic logo. When clicked the settings panel is closed
+    <!-- This string is displayed in the settings header under the Pomegr logo. When clicked the settings panel is closed
          a the survey web site in opened in the currently focused window -->
     <string name="settings_send_your_feedback">Donnez-nous votre avis</string>
     <!-- This string is used in the 'Settings' window when user is signed-out of Mozilla Accounts -->
@@ -588,7 +588,7 @@
     <string name="security_options_permission_location">Localisation</string>
     <!-- This string describes the situation when the coarse location permission has been granted,
              but the fine location permission has not. -->
-    <string name="security_options_permission_fine_location_warning">Wolvic ne peut accéder qu\'à votre position approximative. Vous pouvez modifier cela dans les paramètres du système.</string>
+    <string name="security_options_permission_fine_location_warning">Pomegr ne peut accéder qu\'à votre position approximative. Vous pouvez modifier cela dans les paramètres du système.</string>
     <!-- This string labels the button that displays or enables the application to post system-wide
          notifications. -->
     <string name="security_options_permission_notifications">Notifications</string>
@@ -612,7 +612,7 @@
          webxr blocked sites. -->
     <string name="security_options_webxr_settings">Avancé</string>
     <!-- This string is a label above the group of switches that indicates that the switches below
-         relate to Wolvic data collection and use.
+         relate to Pomegr data collection and use.
          '%1$s' Will be replaced at runtime with the app name. -->
     <string name="security_options_data_collection_title">Collecte et utilisation de données par %1$s</string>
     <!-- This string labels an Allow/Don't Allow switch in the Privacy and Security settings dialog
@@ -1073,7 +1073,7 @@
          When clicked the current media playback is paused. -->
     <string name="media_pause_tooltip">Pause</string>
     <!-- This string is for the tooltip that appears upon hovering the 'Home' button in the browser's navigation bar.
-         'Home' refers to the browser's start page (e.g., the Wolvic Home Page). -->
+         'Home' refers to the browser's start page (e.g., the Pomegr Home Page). -->
     <string name="home_tooltip">Accueil</string>
     <!-- This string is for the tooltip that appears upon hovering the 'Voice Search' (microphone) button in the
          browser's navigation bar. 'Voice Search' refers to the browser's system for searching the Web using
@@ -1305,7 +1305,7 @@
     <!-- This string is displayed as a description below the title of the pop-up blocking dialog. -->
     <string name="popup_block_description_v1">Voulez-vous les afficher tout de même ?</string>
     <!-- This string is displayed on the right of the checkbox in the the pop-up blocking dialog.
-         If the checkbox is checked Wolvic will never ask again to block pop-ups for this site -->
+         If the checkbox is checked Pomegr will never ask again to block pop-ups for this site -->
     <string name="popup_block_checkbox">Ne plus demander pour ce site</string>
     <!-- This string is displayed on the left button of the pop-up blocking dialog.
          If the button is clicked the pop-up will be shown -->
@@ -1581,124 +1581,20 @@ the Select` button. When clicked it closes all the previously selected tabs -->
     <string name="settings_privacy_search_engine_title">Moteur de recherche</string>
     <string name="settings_terms_service">Conditions d’utilisation</string>
     <string name="hvr_connect_glass_message">Connectez vos lunettes de réalité virtuelle HUAWEI afin d\'utiliser cette application</string>
-    <string name="terms_service_subtitle_2">Services d’information basés sur le Web de Wolvic</string>
-    <string name="privacy_policy_title">Politique de confidentialité générale</string>
-    <string name="privacy_policy_subtitle_1">Informations générales</string>
     <string name="privacy_dialog_title">Vie Privée</string>
     <string name="hvr_enter_vr">Entrer en réalité virtuelle</string>
     <string name="terms_service_title">Conditions d\'utilisation</string>
     <string name="privacy_dialog_agree">Accepter</string>
-    <string name="privacy_policy_subtitle_3">Droit applicable et langue d’origine</string>
-    <string name="privacy_dialog_disagree">Fermer Wolvic</string>
+    <string name="privacy_dialog_disagree">Fermer Pomegr</string>
     <string name="settings_privacy_choose_search_engine_reset">Réinitialiser les préférences de moteur de recherche</string>
     <string name="voice_search_server_error">La commande vocale n\'est actuellement pas disponible.</string>
     <string name="external_open_uri_error_title">Erreur lors de l\'ouverture de l\'application externe</string>
-    <string name="privacy_policy_section_1">Cette application a été conçue et développée par Igalia, SL (ci-après IGALIA), dont le siège social est situé à Bugallal Marchesi, 22 - 1º, 15008, A Coruña, Galice (Espagne), et dont les coordonnées sont les suivantes :
-\n
-\n\t- Numéro de téléphone +34 981 913991 ;
-\n\t- Courriel : info@igalia.com
-\n
-\nLe contenu et les éléments qui composent l’application ont été implémentés ou/et développés par IGALIA sous des licences à code source ouvert, étant protégés, sans limitations, par les lois de propriété intellectuelle et industrielle du royaume d\'Espagne et par les traités et accords internationaux qui peuvent résulter de l\'application.</string>
-    <string name="privacy_policy_section_3">Cette politique de confidentialité est soumise à la loi espagnole. La langue de la politique de confidentialité de cette application est l’espagnol. Pour cette raison, toute divergence éventuelle entre la version originale en espagnol et sa traduction dans une autre langue sera considérée comme prédominante dans la version espagnole qui peut être trouvée ici : https://wolvic.com/es/legal/privacy/ .</string>
-    <string name="terms_service_section_2">Wolvic utilise des services d\'information basés sur le Web (« Services ») pour fournir certaines des fonctionnalités prévues pour votre utilisation avec cette version binaire de Wolvic, selon les conditions décrites ci-dessous.
-\n
-\n\t- Igalia et ses contributeurs, concédants de licence et partenaires s\'efforcent de fournir les Services les plus précis et les plus à jour. Cependant, nous ne pouvons pas garantir que ces informations sont complètes et sans erreur. Par exemple, le service de navigation sécurisée peut ne pas identifier certains sites à risque et peut identifier certains sites sûrs par erreur, et dans le service de localisation, tous les emplacements retournés par nos fournisseurs de services sont uniquement des estimations et ni nous ni nos fournisseurs de services ne garantissent l\'exactitude des emplacements fournis.
-\n
-\n\t- Igalia peut interrompre ou modifier les Services à sa discrétion.
-\n
-\n\t- Vous êtes invité·e à utiliser ces Services avec la version de Wolvic qui les accompagne, et Igalia vous accorde ses droits pour ce faire. Igalia et ses concédants de licence se réservent tous les autres droits sur les Services. Ces conditions ne sont pas destinées à limiter les droits accordés en vertu des licences open source applicables à Wolvic et aux versions correspondantes du code source de Wolvic.
-\n
-\n\t- Les Services sont fournis « en l\'état ». Igalia, ses contributeurs, concédants de licence et distributeurs, déclinent toute garantie, expresse ou implicite, y compris, sans limitation, les garanties que les Services sont commercialisables et adaptés à vos besoins particuliers. Vous assumez l\'intégralité des risques liés à la sélection des Services à vos fins et à la qualité et aux performances des Services.
-\n
-\n\t- Sauf dans la mesure où la loi l\'exige, Igalia, ses contributeurs, concédants de licence et distributeurs ne seront pas responsables des dommages indirects, spéciaux, accidentels, consécutifs, punitifs ou exemplaires découlant de ou liés de quelque manière que ce soit à l\'utilisation de Wolvic et des Services. La responsabilité collective en vertu des présentes conditions ne dépassera pas 500 $. Certaines juridictions ne permettent pas l\'exclusion ou la limitation de certains dommages, de sorte que cette exclusion et cette limitation peuvent ne pas s\'appliquer à vous.
-\n
-\n\t- Igalia peut mettre à jour les présentes conditions si nécessaire de temps à autre. Ces conditions ne peuvent être modifiées ou annulées sans l\'accord écrit d\'Igalia.
-\n
-\n\t- Ces conditions sont régies par les lois de l\'Espagne, à l\'exclusion de ses dispositions en matière de conflit de lois. Si une partie des présentes conditions est jugée invalide ou inapplicable, les autres parties resteront en vigueur et de plein effet. En cas de conflit entre une version traduite de ces conditions et la version en langue espagnole, la version en langue espagnole prévaudra.
-\n
-\n\t- Si vous ne souhaitez pas utiliser un ou plusieurs des services ou si les conditions ci-dessus sont inacceptables, vous pouvez désactiver la fonction ou le(s) service(s). Vous trouverez ci-dessous des instructions sur la manière de désactiver une fonction ou un service particulier. D\'autres fonctions et services peuvent être désactivés dans les préférences de l\'application.
-\n
-\n\t\t◦ La navigation sécurisée est activée par défaut. La désactivation de la fonction de navigation sécurisée n\'est pas recommandée car elle peut vous amener à consulter des sites non sécurisés. Si vous souhaitez désactiver complètement la fonction, suivez ces étapes :
-\n
-\n\t\t\t⁃ Dans la barre d\'URL, tapez about:config.
-\n
-\n\t\t\t⁃ Tapez browser.safebrowsing.malware.enabled
-\n
-\n\t\t\t⁃ Double-cliquez sur la préférence browser.safebrowsing.malware.enabled.
-\n
-\n\t\t\t⁃ Tapez browser.safebrowsing.phishing.enabled
-\n
-\n\t\t\t⁃ Double-cliquez sur la préférence browser.safebrowsing.phishing.enabled.
-\n
-\n\t\t\t⁃ La navigation sécurisée est maintenant désactivée.
-\n
-\n\t\t◦ La navigation en fonction de l\'emplacement est toujours facultatif dans Wolvic. Aucune information de localisation n\'est jamais envoyée sans votre autorisation. Si vous souhaitez désactiver complètement la fonctionnalité, suivez ces étapes :
-\n
-\n\t\t\t⁃ Dans la barre d\'URL, tapez about:config.
-\n
-\n\t\t\t⁃ Tapez geo.enabled
-\n
-\n\t\t\t⁃ Double-cliquez sur la préférence geo.enabled
-\n
-\n\t\t\t⁃ La navigation en fonction de l\'emplacement est maintenant désactivée.
-\n
-\n\t\t◦ La protection améliorée contre le pistage dans Wolvic protège automatiquement votre vie privée lorsque vous naviguez. Elle bloque les trackers qui vous suivent en ligne pour collecter des informations sur vos habitudes de navigation et vos centres d\'intérêt sans rompre les fonctionnalités du site. Elle inclut également des protections contre les scripts nuisibles, tels que les logiciels malveillants qui vident votre batterie. Il existe trois modes de protection contre le pistage : Standard, Strict et Désactivé. Si vous souhaitez la désactiver, procédez comme suit :
-\n
-\n\t\t\t⁃ Allez dans les paramètres « Confidentialité et sécurité ».
-\n
-\n\t\t\t⁃ Sélectionnez le bouton radio « Désactivé ».
-\n
-\n\t\t\t⁃ La protection améliorée contre le pistage est maintenant désactivée.</string>
     <string name="voice_search_unsupported">La commande vocale n\'est pas supportée pour votre langue.</string>
     <string name="settings_privacy_choose_search_engine_description">Choisissez votre moteur de recherche préféré.</string>
     <string name="external_open_uri_error_bad_uri_body">URI invalide %1$s</string>
     <string name="external_open_uri_error_no_activity_body">Aucune application trouvée pour gérer %1$s</string>
-    <string name="privacy_dialog_message">Votre vie privée est importante pour nous. Afin de lancer le navigateur, veuillez accepter nos conditions d\'utilisation et notre politique de vie privée. Merci d\'utiliser Wolvic !</string>
-    <string name="privacy_policy_subtitle_2">Protection des données</string>
+    <string name="privacy_dialog_message">Votre vie privée est importante pour nous. Afin de lancer le navigateur, veuillez accepter nos conditions d\'utilisation et notre politique de vie privée. Merci d\'utiliser Pomegr !</string>
     <string name="external_open_uri_error_security_exception_body">Exception de sécurité lors de l\'ouverture de %1$s</string>
-    <string name="terms_service_section_1">Wolvic est un logiciel libre et gratuit, construit par une communauté de milliers de personnes dans le monde entier. Il y a certaines choses que vous devez savoir :
-\n
-\n\t- Wolvic est mis à votre disposition selon les termes de la Mozilla Public License. Cela signifie que vous pouvez utiliser, copier et distribuer Wolvic à d\'autres personnes. Vous êtes également invité à modifier le code source de Wolvic comme vous le souhaitez pour répondre à vos besoins. La Mozilla Public License vous donne également le droit de distribuer vos versions modifiées.
-\n
-\n\t- Il ne vous est pas accordé de droits ou de licences sur les marques d\'Igalia ou de toute autre partie, y compris, sans limitation, le nom ou le logo Wolvic.
-\n
-\n\t- Certaines fonctionnalités de Wolvic, telles que le Crash Reporter, vous donnent la possibilité de fournir des commentaires à Igalia. En choisissant de soumettre des commentaires, vous donnez à Igalia la permission d\'utiliser les commentaires pour améliorer ses produits, de publier des commentaires anonymes sur ses sites Web, et de distribuer les commentaires anonymes.
-\n
-\n\t- La façon dont nous utilisons vos renseignements personnels et les commentaires soumis à Igalia par l\'intermédiaire de Wolvic est décrite dans la politique de confidentialité de Wolvic.
-\n
-\n\t- Certaines fonctionnalités de Wolvic font appel à des services d\'information basés sur le Web ; cependant, nous ne pouvons pas garantir qu\'ils sont 100 % exacts ou sans erreur. Plus de détails, y compris des informations sur la façon de désactiver les fonctions qui utilisent ces services, peuvent être trouvés dans les conditions de service (ci-dessous).</string>
-    <string name="privacy_policy_section_2">IGALIA s\'engage à respecter les dispositions légales en matière de protection des données personnelles : Règlement (UE) 2016/679 du Parlement européen et du Conseil du 27 avril 2016 relatif à la protection des personnes physiques à l\'égard du traitement des données à caractère personnel et à la libre circulation de ces données, et abrogeant la directive 95/46/CE (règlement général sur la protection des données) et dans la loi organique 3/2018, du 5 décembre, relative à la protection des données et à la garantie des droits numériques (LOPDGDD).
-\nIGALIA ne collecte pas de données personnelles de manière à pouvoir identifier l\'utilisateur. Par conséquent, vous pouvez utiliser l\'application, consulter et naviguer dans l\'environnement de réalité virtuelle sans révéler votre identité ni fournir de données personnelles à IGALIA, que ce soit directement ou indirectement ; par conséquent, IGALIA ne sera pas responsable des données qui sont saisies dans WOLVIC.
-\nLes seules données et informations qu\'IGALIA obtiendra pour l\'utilisation de cette application, qui ne seront à aucun moment reliées individuellement à l\'utilisateur, sont les suivantes :
-\n
-\n\t- des données analytiques, purement statistiques et non identifiantes ;
-\n\t- afin de capturer et de traduire la voix en texte, les données sonores de l\'utilisateur sont envoyées aux serveurs appartenant à la société tierce responsable de chaque plateforme, à travers une API prévue à cet effet : par exemple, dans Oculus, depuis Facebook, un service qui l\'envoie à Oculus Voice SDK. À aucun moment les données susmentionnées ne sont traitées, accédées ou incorporées dans les serveurs appartenant à IGALIA. Les données transmises seront sous la responsabilité exclusive des sociétés tierces propriétaires de chaque plateforme (ci-après, les Tiers), qui peuvent être situées en dehors de l\'Union européenne et soumises à un régime juridique moins protecteur de la vie privée des utilisateurs. Nous vous recommandons de lire attentivement la politique de confidentialité et les conditions d\'utilisation de chacune de ces plateformes externes avant d\'accepter et d\'utiliser leurs services. IGALIA ne sera pas directement ou indirectement responsable du traitement des données personnelles par lesdits Tiers ;
-\n\t- les informations de localisation géographique peuvent être obtenues à partir du navigateur, au lieu de celui utilisé par le système. Toutefois, pour ce faire, vous devez paramétrer les autorisations de localisation de votre appareil par le biais d\'un avis spécifique à cet égard et IGALIA ne reliera en aucun cas les informations susmentionnées à vous en tant que personne identifiée ou identifiable, bien que les Tiers mentionnés au point précédent puissent le faire, le cas échéant. Nous vous recommandons de prêter attention à leurs conditions légales.
-\n\t- IGALIA n\'accède pas et ne stocke pas, de quelque manière que ce soit, les adresses ou URLs visitées par vous ;
-\n\t- l\'intégration avec des services Cloud (tels que Mozilla Accounts ou Google Accounts) pour synchroniser des données telles que votre historique de navigation ou vos signets d\'utilisateur peut être possible. Dans ce cas, IGALIA n\'accèdera ni ne traitera aucune information de quelque manière que ce soit, et celle-ci ne passera pas par les serveurs d\'IGALIA.
-\n
-\nNous vous rappelons à nouveau que les plateformes tierces auxquelles vous accédez ou que vous utilisez avec cette application pourraient collecter ces données ou d\'autres données d\'identification vous concernant, en les remplissant volontairement ou involontairement et/ou consciemment ou inconsciemment, éventuellement en dehors du champ d\'application de la législation européenne sur la protection des données. Par conséquent, nous vous recommandons de vous informer et de prêter une attention particulière aux conditions légales desdits Tiers, telles que, par exemple, les suivantes :
-\n
-\n\t- Google : https://policies.google.com/privacy
-\n\t- Facebook : https://www.facebook.com/about/privacy/update
-\n\t- Vosk : https://alphacephei.com/vosk
-\n
-\nDe même, IGALIA vous informe que lors de l\'utilisation de l\'option de reconnaissance vocale du navigateur, Vosk traite vos données vocales entièrement hors ligne sur votre appareil. Aucune donnée vocale ou transcription n\'est transmise à des serveurs externes. Tout le traitement se fait localement, garantissant une protection complète de votre vie privée.
-\nDans tous les cas, IGALIA garantit aux intéressés l\'exercice des droits d\'accès, de rectification, d\'effacement, d\'opposition, de limitation de traitement et de portabilité, concernant leurs données personnelles.
-\nÀ ces fins, IGALIA a établi un protocole/une procédure interne pour les réaliser.
-\nLes parties intéressées peuvent exercer leurs droits de la manière suivante : en envoyant une demande à l\'adresse physique d\'IGALIA : Calle Bugallal Marchesi, 22, 1o, 15008, A Coruña, Référence : « Protection des données » ; ou, à l\'adresse électronique suivante : info@igalia.com.
-\nDans les deux cas, l\'intéressé doit joindre une copie de sa carte d\'identité nationale, de son passeport ou d\'un document d\'identification pour prouver son identité.
-\nLe délégué à la protection des données ou le service chargé de la gestion des droits enregistrera les exercices des droits dans le formulaire, disponible à cet effet, dans lequel seront enregistrées les données suivantes :
-\n
-\n\t- Numéro de la demande : un numéro sera attribué à chacune des demandes reçues.
-\n\t- Siège : si le responsable a plusieurs sièges, il sera indiqué le siège où la demande a été reçue.
-\n\t- Canal de dépôt des demandes : le canal par lequel la demande a été reçue sera indiqué : adresse postale physique, courrier, etc.
-\n\t- Date de dépôt : la date à laquelle la demande a été déposée sera indiquée.
-\n\t- Droits exercés : le type de droit que la personne a exercé.
-\n\t- Jour de la réponse : le jour où la réponse a été envoyée à la partie intéressée.
-\n
-\nLes documents justificatifs (réception de la demande/réponse, communications, etc.) seront archivés dans le but de prouver leur bonne gestion.
-\nDe même, nous vous rappelons que vous avez le droit d\'introduire une réclamation auprès de l\'Agence espagnole de protection des données.</string>
     <string name="settings_language_choose_language_voice_search_service_description">Choisissez votre service en ligne préféré pour la recherche vocale.</string>
     <string name="voice_service_vosk">Vosk (hors ligne)</string>
     <string name="voice_service_huawei_asr">Reconnaissance automatique de la parole de Huawei</string>
@@ -1735,14 +1631,14 @@ the Select` button. When clicked it closes all the previously selected tabs -->
     <string name="deprecated_version_dialog_info_button">En savoir plus…</string>
     <string name="deprecated_version_dialog_store_button">Installer…</string>
     <string name="hamburger_menu_toggle_passthrough">Passthrough</string>
-    <string name="deprecated_version_dialog_body">Cette version de développement de Wolvic ne sera bientôt plus maintenue à partir de fin octobre 2023.
+    <string name="deprecated_version_dialog_body">Cette version de développement de Pomegr ne sera bientôt plus maintenue à partir de fin octobre 2023.
 \n
-\nVeuillez installer la dernière version de Wolvic à partir de la Meta Quest Store.
+\nVeuillez installer la dernière version de Pomegr à partir de la Meta Quest Store.
 \n
-\nIMPORTANT : hormis si vous utilisez Firefox Sync, la nouvelle application Wolvic n’aura ni vos marque-pages ni vos onglets.</string>
-    <string name="rCN_first_launch_body">Bienvenue dans « Wolvic » !
+\nIMPORTANT : hormis si vous utilisez Firefox Sync, la nouvelle application Pomegr n’aura ni vos marque-pages ni vos onglets.</string>
+    <string name="rCN_first_launch_body">Bienvenue dans « Pomegr » !
 \n
-\nAfin de vous enregistrer et d’utiliser « Wolvic », vous devez accepter les conditions d’utilisation et la politique de confidentialité, ou nous ne pourrons pas vous fournir de services. Veuillez lire attentivement les documents et cliquer sur « Accepter » pour continuer. Si vous cliquez « Refuser », vous ne pourrez pas continuer à utiliser « Wolvic ».
+\nAfin de vous enregistrer et d’utiliser « Pomegr », vous devez accepter les conditions d’utilisation et la politique de confidentialité, ou nous ne pourrons pas vous fournir de services. Veuillez lire attentivement les documents et cliquer sur « Accepter » pour continuer. Si vous cliquez « Refuser », vous ne pourrez pas continuer à utiliser « Pomegr ».
 \n
 \nVous pouvez lire l\'intégralité des conditions d’utilisation et de la politique de confidentialité.</string>
     <string name="user_feedback_tooltip">Partager idées et retours d\'expérience</string>
@@ -1792,8 +1688,8 @@ the Select` button. When clicked it closes all the previously selected tabs -->
     <string name="permission_read_external_storage_rationale">Ouvrir des fichiers sur votre appareil nécessite la permission de lire votre périphérique de stockage.</string>
     <string name="tray_status_phone">Téléphone : %1$s</string>
     <string name="vision_glass_touchpad_instructions">Appuyer sur l’écran pour cliquer. Balayer l’écran pour faire défiler</string>
-    <string name="phone_ui_set3dmode_alert_dialog_description">Échec du passage en mode 3D. Essayez de déconnecter et reconnecter vos lunettes puis redémarrer Wolvic.</string>
-    <string name="phone_ui_usb_alert_dialog_description">Impossible d’obtenir les permissions USB. Essayez de déconnecter et reconnecter vos lunettes puis redémarrer Wolvic.</string>
+    <string name="phone_ui_set3dmode_alert_dialog_description">Échec du passage en mode 3D. Essayez de déconnecter et reconnecter vos lunettes puis redémarrer Pomegr.</string>
+    <string name="phone_ui_usb_alert_dialog_description">Impossible d’obtenir les permissions USB. Essayez de déconnecter et reconnecter vos lunettes puis redémarrer Pomegr.</string>
     <string name="vision_glass_disconnected_message">Veuillez connecter vos lunettes Vision Glass</string>
     <string name="vision_glass_error_message">Une erreur est survenue.
 \nVeuillez ressayer.</string>
@@ -1817,7 +1713,6 @@ the Select` button. When clicked it closes all the previously selected tabs -->
     <string name="close_tab">Fermer l’onglet</string>
     <string name="settings_language_ukrainian">Ukrainien</string>
     <string name="display_options_open_tabs_in_background">Ouvrir les nouveaux onglets en arrière-plan</string>
-    <string name="developer_options_homepage_wolvic">wolvic.com</string>
     <string name="developer_options_homepage_new_tab">Nouvel onglet</string>
     <string name="developer_options_homepage_other">Autre</string>
     <string name="url_new_tab_title">Nouvel onglet</string>

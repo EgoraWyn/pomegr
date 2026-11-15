@@ -5,11 +5,11 @@
 
         <variable
             name="item"
-            type="com.igalia.wolvic.ui.adapters.SystemNotification" />
+            type="com.pomegr.ui.adapters.SystemNotification" />
 
         <variable
             name="callback"
-            type="com.igalia.wolvic.ui.callbacks.SystemNotificationItemCallback" />
+            type="com.pomegr.ui.callbacks.SystemNotificationItemCallback" />
 
     </data>
 

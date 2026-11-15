@@ -18,7 +18,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" tools:node="remove"/>
 
     <application
-        android:name="com.igalia.wolvic.VRBrowserApplication"
+        android:name="com.pomegr.VRBrowserApplication"
         android:allowBackup="true"
         android:usesCleartextTraffic="true"
         android:icon="@mipmap/ic_launcher"
@@ -27,12 +27,12 @@
         android:supportsRtl="true"
         android:theme="@style/FxR.Dark">
         <activity
-            android:name="com.igalia.wolvic.VRBrowserActivity"
+            android:name="com.pomegr.VRBrowserActivity"
             android:launchMode="singleInstance"
             android:exported="true"
             android:configChanges="density|keyboard|keyboardHidden|navigation|orientation|screenSize|uiMode|locale|layoutDirection"
             android:windowSoftInputMode="stateAlwaysHidden">
-            <!-- Declares Wolvic as a browser app -->
+            <!-- Declares Pomegr as a browser app -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.BROWSABLE" />
@@ -41,14 +41,14 @@
                 <data android:scheme="https" />
                 <data android:scheme="http" />
             </intent-filter>
-            <!-- Used for the special wolvic:// links -->
+            <!-- Used for the special pomegr:// links -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
-                    android:scheme="wolvic"
-                    android:host="com.igalia.wolvic" />
+                    android:scheme="pomegr"
+                    android:host="com.pomegr" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />

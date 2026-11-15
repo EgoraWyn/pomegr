@@ -14,7 +14,7 @@ prefs:
   dom.vr.webxr.enabled: true
   webgl.enable-draft-extensions: true
   # This does not really "force" MSAA in WebGL but instead, in the case of WebXR,
-  # it respects what the client (Wolvic) has specified in the Gecko session settings.
+  # it respects what the client (Pomegr) has specified in the Gecko session settings.
   webgl.msaa-force: true
   dom.webcomponents.customelements.enabled: true
   javascript.options.ion: true
@@ -30,7 +30,7 @@ prefs:
   browser.gesture.pinch.in.shift: ''
   apz.one_touch_pinch.enabled: false
   media.peerconnection.ice.obfuscate_host_addresses: true
-  # questvr: no telemetry / phone-home from the Gecko engine
+  # pomegr: no telemetry / phone-home from the Gecko engine
   toolkit.telemetry.enabled: false
   toolkit.telemetry.unified: false
   toolkit.telemetry.archive.enabled: false

@@ -6,10 +6,10 @@
     <data>
         <variable
             name="callback"
-            type="com.igalia.wolvic.ui.callbacks.PermissionSiteItemCallback" />
+            type="com.pomegr.ui.callbacks.PermissionSiteItemCallback" />
         <variable
             name="item"
-            type="com.igalia.wolvic.db.SitePermission" />
+            type="com.pomegr.db.SitePermission" />
     </data>
 
     <RelativeLayout

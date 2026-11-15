@@ -63,7 +63,7 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <com.igalia.wolvic.ui.views.CustomRecyclerView
+        <com.pomegr.ui.views.CustomRecyclerView
             android:id="@+id/filesList"
             style="@style/customRecyclerViewStyle"
             android:layout_width="match_parent"

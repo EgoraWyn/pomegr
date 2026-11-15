@@ -4,7 +4,7 @@
 # Sets the minimum version of CMake required to build the native library.
 
 cmake_minimum_required(VERSION 3.4.1)
-project(wolvic)
+project(pomegr)
 set(CMAKE_CXX_STANDARD 17)
 
 # Creates and names a library, sets it as either STATIC
@@ -131,7 +131,7 @@ if(OPENXR)
     )
 endif()
 
-# questvr: only bundle the Meta Platform SDK when it is present (Igalia-only third_party repo)
+# pomegr: only bundle the Meta Platform SDK when it is present (Igalia-only third_party repo)
 if(OCULUSVR AND EXISTS ${CMAKE_SOURCE_DIR}/../third_party/OVRPlatformSDK/Android/libs/${ANDROID_ABI}/libovrplatformloader.so)
 include_directories(${CMAKE_SOURCE_DIR}/../third_party/OVRPlatformSDK/Include)
 add_custom_command(TARGET native-lib POST_BUILD

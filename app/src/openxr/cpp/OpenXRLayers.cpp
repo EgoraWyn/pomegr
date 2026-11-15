@@ -225,7 +225,7 @@ OpenXRLayerEquirect::Update(XrSpace aSpace, const XrPosef &aReorientPose, XrSwap
   const uint numXRLayers = GetNumXRLayers();
   for (int i = 0; i < numXRLayers; ++i) {
     device::Eye eye = i == 0 ? device::Eye::Left : device::Eye::Right;
-    // questvr: reorient pose plus the user's grab offset (rotation only matters for an infinite sphere)
+    // pomegr: reorient pose plus the user's grab offset (rotation only matters for an infinite sphere)
     xrLayers[i].pose = MatrixToXrPose(XrPoseToMatrix(aReorientPose).PostMultiply(layer->GetPoseOffset()));
     xrLayers[i].eyeVisibility = GetEyeVisibility(i);
     // Map surface and rect
@@ -240,7 +240,7 @@ OpenXRLayerEquirect::Update(XrSpace aSpace, const XrPosef &aReorientPose, XrSwap
     // Map video projection UV transform
     const vrb::Vector scale = layer->GetUVTransform(eye).GetScale();
     const vrb::Vector translation = layer->GetUVTransform(eye).GetTranslation();
-    // questvr: magnify around the texel shown at the centre of the view: tex = c + (s*u + b - c) / zoom
+    // pomegr: magnify around the texel shown at the centre of the view: tex = c + (s*u + b - c) / zoom
     const float zoom = std::max(1.0f, layer->GetZoom());
     const float cx = scale.x() * 0.5f + translation.x();
     const float cy = scale.y() * 0.5f + translation.y();
@@ -249,7 +249,7 @@ OpenXRLayerEquirect::Update(XrSpace aSpace, const XrPosef &aReorientPose, XrSwap
     xrLayers[i].bias.x = cx + (translation.x() - cx) / zoom;
     xrLayers[i].bias.y = cy + (translation.y() - cy) / zoom;
 
-    // questvr: zoomed out -> equirect2 with the same texture region over smaller angles.
+    // pomegr: zoomed out -> equirect2 with the same texture region over smaller angles.
     // v1 samples the sub-image at uv' = s*uv + b, so the visible texture range per axis is
     // [b, b+s] clipped to [0,1], and it covers the parameter range (t-b)/s of the full sphere.
     useEquirect2 = supportsEquirect2 && layer->GetZoom() < 0.999f;

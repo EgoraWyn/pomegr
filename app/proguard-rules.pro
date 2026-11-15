@@ -33,9 +33,9 @@
 # --------------------------------------------------------------------
 # Keep speech recognizer classes (loaded via Class.forName() in SpeechServices)
 # --------------------------------------------------------------------
--keep class com.igalia.wolvic.speech.VoskSpeechRecognizer { *; }
--keep class com.igalia.wolvic.speech.VoskModelManager { *; }
--keep class com.igalia.wolvic.speech.HVRSpeechRecognizer { *; }
+-keep class com.pomegr.speech.VoskSpeechRecognizer { *; }
+-keep class com.pomegr.speech.VoskModelManager { *; }
+-keep class com.pomegr.speech.HVRSpeechRecognizer { *; }
 
 # Keep Vosk library classes — the native libvosk.so calls back into these via JNI,
 # and the AAR ships no consumer ProGuard rules of its own.
@@ -113,7 +113,7 @@
 # returns without ever calling enterFullscreenModeForTab(). No exception, no log.
 # Pinning the fields keeps the referents alive.
 # --------------------------------------------------------------------
--keepclassmembers class com.igalia.wolvic.browser.api.impl.** {
+-keepclassmembers class com.pomegr.browser.api.impl.** {
     <fields>;
 }
 
@@ -124,18 +124,18 @@
 # --------------------------------------------------------------------
 # Keep classes from FxR
 # --------------------------------------------------------------------
--keep class com.igalia.wolvic.ui.widgets.WidgetPlacement {*;} # Keep class used in JNI.
--keep class com.igalia.wolvic.ui.widgets.Windows$** {*;} # Keep state clases used by gson.
--keep class com.igalia.wolvic.browser.engine.** {*;} # Keep state clases used by gson.
--keep class com.igalia.wolvic.browser.persistence.** {*;} # Keep state clases used by gson.
--keep class com.igalia.wolvic.utils.RemoteProperties {*;} # Keep state clases used by gson.
--keep class com.igalia.wolvic.utils.Environment {*;} # Keep state clases used by gson.
--keep class com.igalia.wolvic.utils.Dictionary {*;} # Keep state clases used by gson.
--keep class com.igalia.wolvic.utils.RemoteExperiences {*;} # Keep remote experience classes used by gson.
--keep class com.igalia.wolvic.utils.Category {*;} # Keep remote experience classes used by gson.
--keep class com.igalia.wolvic.utils.Experience {*;} # Keep remote experience classes used by gson.
--keep class com.igalia.wolvic.utils.RemoteAnnouncements {*;} # Keep announcement classes used by gson.
--keep class com.igalia.wolvic.utils.Announcement {*;} # Keep announcement classes used by gson.
+-keep class com.pomegr.ui.widgets.WidgetPlacement {*;} # Keep class used in JNI.
+-keep class com.pomegr.ui.widgets.Windows$** {*;} # Keep state clases used by gson.
+-keep class com.pomegr.browser.engine.** {*;} # Keep state clases used by gson.
+-keep class com.pomegr.browser.persistence.** {*;} # Keep state clases used by gson.
+-keep class com.pomegr.utils.RemoteProperties {*;} # Keep state clases used by gson.
+-keep class com.pomegr.utils.Environment {*;} # Keep state clases used by gson.
+-keep class com.pomegr.utils.Dictionary {*;} # Keep state clases used by gson.
+-keep class com.pomegr.utils.RemoteExperiences {*;} # Keep remote experience classes used by gson.
+-keep class com.pomegr.utils.Category {*;} # Keep remote experience classes used by gson.
+-keep class com.pomegr.utils.Experience {*;} # Keep remote experience classes used by gson.
+-keep class com.pomegr.utils.RemoteAnnouncements {*;} # Keep announcement classes used by gson.
+-keep class com.pomegr.utils.Announcement {*;} # Keep announcement classes used by gson.
 -keep class com.google.gson.reflect.TypeToken { *; }    # Keep this specific gson class
 -keep class * extends com.google.gson.reflect.TypeToken # and its descendants.
 
@@ -175,7 +175,7 @@
 # UIWidget.createChild() instantiates widgets reflectively via
 # aChildClassName.getConstructor(new Class[]{ Context.class }).
 #----------------------------------------------------------------------
--keepclassmembers class * extends com.igalia.wolvic.ui.widgets.UIWidget {
+-keepclassmembers class * extends com.pomegr.ui.widgets.UIWidget {
     public <init>(android.content.Context);
 }
 

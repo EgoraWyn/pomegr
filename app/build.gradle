@@ -79,10 +79,10 @@ def getOtelEndpoint = { ->
 
 def getHVRMLSpeechServices = { ->
     if (getHVRApiKey().isEmpty()) {
-        return "{ com.igalia.wolvic.speech.SpeechServices.VOSK }"
+        return "{ com.pomegr.speech.SpeechServices.VOSK }"
     } else {
-        return "{ com.igalia.wolvic.speech.SpeechServices.VOSK, " +
-                " com.igalia.wolvic.speech.SpeechServices.HUAWEI_ASR }";
+        return "{ com.pomegr.speech.SpeechServices.VOSK, " +
+                " com.pomegr.speech.SpeechServices.HUAWEI_ASR }";
     }
 }
 
@@ -105,10 +105,10 @@ def GECKO_VERSION_NAME = '1.11'
 def CHROMIUM_VERSION_NAME = '1.5'
 
 android {
-    namespace = 'com.igalia.wolvic'
+    namespace = 'com.pomegr'
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.questvr.browser" // questvr: own package id, installs alongside Wolvic
+        applicationId = "com.pomegr.browser" // pomegr: own package id, installs alongside Pomegr
         minSdk = 26
         targetSdk = 34
         versionCode = generatedVersionCode
@@ -119,18 +119,18 @@ android {
         buildConfigField "Boolean", "WEBVIEW_IN_PHONE_UI", "false"
         buildConfigField "Boolean", "CN_FIRST_RUN_IN_PHONE_UI", "false"
         buildConfigField "Boolean", "FXA_USE_CHINA_SERVER", "false"
-        buildConfigField "String[]", "SPEECH_SERVICES", "{ com.igalia.wolvic.speech.SpeechServices.VOSK }"
+        buildConfigField "String[]", "SPEECH_SERVICES", "{ com.pomegr.speech.SpeechServices.VOSK }"
         buildConfigField "Boolean", "SUPPORTS_SYSTEM_NOTIFICATIONS", "false"
-        buildConfigField "Float", "DEFAULT_DENSITY", "1.875f" // questvr: see PageZoomLevels.DEFAULT_LEVEL
+        buildConfigField "Float", "DEFAULT_DENSITY", "1.875f" // pomegr: see PageZoomLevels.DEFAULT_LEVEL
         buildConfigField "Float", "DEFAULT_WINDOW_DISTANCE", "0.0f"
         buildConfigField "Boolean", "USE_SOUNDPOOL", "true"
-        buildConfigField 'String', 'ANNOUNCEMENTS_ENDPOINT', '"https://igalia.github.io/wolvic/announcements.json"'
-        buildConfigField 'String', 'EXPERIENCES_ENDPOINT', '"https://igalia.github.io/wolvic/experiences.json"'
+        buildConfigField 'String', 'ANNOUNCEMENTS_ENDPOINT', '""'
+        buildConfigField 'String', 'EXPERIENCES_ENDPOINT', '""'
         buildConfigField 'String', 'HEYVR_ENDPOINT', '"https://api.heyvr.io/v1/public/global/feed/featured?limit=50"'
         buildConfigField 'String', 'OTEL_ENDPOINT', '""'
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        resValue 'string', 'app_name', 'QuestVR Browser'
+        resValue 'string', 'app_name', 'Pomegr'
         resValue 'string', 'HOMEPAGE_URL', "about:blank"
         externalNativeBuild {
             cmake {
@@ -157,7 +157,7 @@ android {
     }
 
     base {
-        archivesName = "QuestVRBrowser"
+        archivesName = "Pomegr"
     }
 
     compileOptions {
@@ -251,7 +251,7 @@ android {
             externalNativeBuild {
                 cmake {
                     cppFlags "-DOCULUSVR -DOPENXR"
-                    // questvr: Meta Platform SDK only needed for metaStore entitlement checks; not linked in generic builds
+                    // pomegr: Meta Platform SDK only needed for metaStore entitlement checks; not linked in generic builds
                     arguments "-DOCULUSVR=ON", "-DOPENXR=ON"
                 }
             }
@@ -333,7 +333,7 @@ android {
         noapi {
             dimension = "platform"
             applicationIdSuffix = ".noapi"
-            resValue "string", "app_name", "Wolvic NoAPI"
+            resValue "string", "app_name", "Pomegr NoAPI"
             externalNativeBuild {
                 cmake {
                     cppFlags " -DNOAPI"
@@ -344,9 +344,9 @@ android {
 
         visionglass {
             dimension = "platform"
-            applicationId = "com.igalia.wolvic"
+            applicationId = "com.pomegr.browser"
             applicationIdSuffix = ".visionglass"
-            resValue "string", "app_name", "Wolvic Vision"
+            resValue "string", "app_name", "Pomegr Vision"
             targetSdk = 33
             externalNativeBuild {
                 cmake {
@@ -383,19 +383,19 @@ android {
                     arguments "-DGECKO=ON"
                 }
             }
-            buildConfigField 'String', 'PROPS_ENDPOINT', '"https://igalia.github.io/wolvic/props.json"'
+            buildConfigField 'String', 'PROPS_ENDPOINT', '""'
         }
 
         chromium {
             dimension = "backend"
-            resValue "string", "app_name", "Wolvic Chromium"
+            resValue "string", "app_name", "Pomegr Chromium"
             externalNativeBuild {
                 cmake {
                     cppFlags " -DCHROMIUM"
                     arguments "-DCHROMIUM=ON"
                 }
             }
-            buildConfigField 'String', 'PROPS_ENDPOINT', '"https://igalia.github.io/wolvic/props-chromium.json"'
+            buildConfigField 'String', 'PROPS_ENDPOINT', '""'
         }
 
         webkit {
@@ -418,7 +418,7 @@ android {
         }
 
         mainlandChina {
-            applicationId = "com.cn.igalia.wolvic"
+            applicationId = "com.cn.pomegr.browser"
             dimension = "store"
             buildConfigField "Boolean", "FXA_USE_CHINA_SERVER", "true"
             buildConfigField "Boolean", "WEBVIEW_IN_PHONE_UI", "true"
@@ -467,7 +467,7 @@ android {
 
             // Adjust the applicationId so it matches what the store expects.
             if (platform == "visionglass" && store == "generic") {
-                variant.applicationId.set("com.igalia.wolvic.world.visionglass")
+                variant.applicationId.set("com.pomegr.browser.world.visionglass")
             }
         }
     }
@@ -758,7 +758,7 @@ dependencies {
     // openwnn (bundled because it is not published outside of JCenter, which is deprecated)
     implementation fileTree(dir: "${project.rootDir}/libs/openwnn/", include: ['*.aar'])
 
-    // questvr: OpenTelemetry removed
+    // pomegr: OpenTelemetry removed
     coreLibraryDesugaring libs.desugar.jdk.libs
 }
 
@@ -803,17 +803,17 @@ android.applicationVariants.configureEach { variant ->
     // HVR packages for mainland china must only use HVR speech recognition system.
     if (store == "mainlandChina") {
         if (platform.toLowerCase().startsWith('hvr')) {
-            variant.resValue 'string', 'HOMEPAGE_URL', '"https://wolvic.com/zh/start/index.html"'
-            variant.buildConfigField "String[]", "SPEECH_SERVICES", "{ com.igalia.wolvic.speech.SpeechServices.HUAWEI_ASR }"
+            variant.resValue 'string', 'HOMEPAGE_URL', '"about:blank"'
+            variant.buildConfigField "String[]", "SPEECH_SERVICES", "{ com.pomegr.speech.SpeechServices.HUAWEI_ASR }"
         } else if (platform.toLowerCase().startsWith('visionglass')) {
-            variant.resValue 'string', 'HOMEPAGE_URL', '"https://wolvic.com/zh/start/hvg.html"'
-            variant.buildConfigField "String[]", "SPEECH_SERVICES", "{ com.igalia.wolvic.speech.SpeechServices.HUAWEI_ASR }"
+            variant.resValue 'string', 'HOMEPAGE_URL', '"about:blank"'
+            variant.buildConfigField "String[]", "SPEECH_SERVICES", "{ com.pomegr.speech.SpeechServices.HUAWEI_ASR }"
         } else if (platform.toLowerCase().startsWith('picoxr')) {
-            variant.resValue 'string', 'HOMEPAGE_URL', '"https://wolvic.com/zh/start/pico.html"'
-            variant.buildConfigField "String[]", "SPEECH_SERVICES", "{ com.igalia.wolvic.speech.SpeechServices.VOSK }"
+            variant.resValue 'string', 'HOMEPAGE_URL', '"about:blank"'
+            variant.buildConfigField "String[]", "SPEECH_SERVICES", "{ com.pomegr.speech.SpeechServices.VOSK }"
         }  else if (platform.toLowerCase().startsWith('pfdmxr')) {
-            variant.resValue 'string', 'HOMEPAGE_URL', '"https://wolvic.com/zh/start/pfdm.html"'
-            variant.buildConfigField "String[]", "SPEECH_SERVICES", "{ com.igalia.wolvic.speech.SpeechServices.VOSK }"
+            variant.resValue 'string', 'HOMEPAGE_URL', '"about:blank"'
+            variant.buildConfigField "String[]", "SPEECH_SERVICES", "{ com.pomegr.speech.SpeechServices.VOSK }"
         }
     }
 

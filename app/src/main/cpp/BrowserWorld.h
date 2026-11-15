@@ -70,7 +70,7 @@ public:
   void ExitImmersive();
   void ShowVRVideo(const int aWindowHandle, const int aVideoProjection);
   void HideVRVideo();
-  void ToggleVRVideoHeadLock(); // questvr: static mode
+  void ToggleVRVideoHeadLock(); // pomegr: static mode
   void ResetVRVideoPlacement();
   void ToggleVRBarHeadLock();
   void SetControllersVisible(const bool aVisible);

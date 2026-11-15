@@ -192,7 +192,7 @@ struct DeviceDelegateOpenXR::State {
     if (OpenXRExtensions::IsExtensionSupported(XR_FB_COMPOSITION_LAYER_IMAGE_LAYOUT_EXTENSION_NAME)) {
       extensions.push_back(XR_FB_COMPOSITION_LAYER_IMAGE_LAYOUT_EXTENSION_NAME);
     }
-    // questvr: compositor-side supersampling/sharpening for surface layers (pages and video)
+    // pomegr: compositor-side supersampling/sharpening for surface layers (pages and video)
     if (OpenXRExtensions::IsExtensionSupported(XR_FB_COMPOSITION_LAYER_SETTINGS_EXTENSION_NAME)) {
       extensions.push_back(XR_FB_COMPOSITION_LAYER_SETTINGS_EXTENSION_NAME);
       if (OpenXRExtensions::IsExtensionSupported(XR_META_AUTOMATIC_LAYER_FILTER_EXTENSION_NAME)) {
@@ -244,7 +244,7 @@ struct DeviceDelegateOpenXR::State {
     createInfo.next = (XrBaseInStructure*)&java;
     createInfo.enabledExtensionCount = (uint32_t)extensions.size();
     createInfo.enabledExtensionNames = extensions.data();
-    strcpy(createInfo.applicationInfo.applicationName, "Wolvic");
+    strcpy(createInfo.applicationInfo.applicationName, "Pomegr");
     createInfo.applicationInfo.apiVersion = XR_CURRENT_API_VERSION;
 
     CHECK_XRCMD(xrCreateInstance(&createInfo, &instance));
@@ -768,7 +768,7 @@ struct DeviceDelegateOpenXR::State {
         suggestedRefreshRate = 60.0;
         break;
     }
-    // questvr: 120 Hz is an exact multiple of 24, 30 and 60 fps video, so it removes the judder
+    // pomegr: 120 Hz is an exact multiple of 24, 30 and 60 fps video, so it removes the judder
     // that 90 Hz gives every common frame rate. Falls back to the highest rate available.
     if (videoPlayback) {
       suggestedRefreshRate = 120.0;

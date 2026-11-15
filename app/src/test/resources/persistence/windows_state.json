@@ -36,7 +36,7 @@
         "isSuspendMediaWhenInactiveEnabled": true,
         "isTrackingProtectionEnabled": false,
         "userAgentMode": 2,
-        "userAgentOverride": "Mozilla/5.0 (Android 16; Mobile VR; rv:153.0) Gecko/153.0 Firefox/153.0 Wolvic/2.0",
+        "userAgentOverride": "Mozilla/5.0 (Android 16; Mobile VR; rv:153.0) Gecko/153.0 Firefox/153.0 Pomegr/2.0",
         "viewportMode": 0
       }
     },
@@ -55,7 +55,7 @@
         "isSuspendMediaWhenInactiveEnabled": true,
         "isTrackingProtectionEnabled": false,
         "userAgentMode": 2,
-        "userAgentOverride": "Mozilla/5.0 (Android 16; Mobile VR; rv:153.0) Gecko/153.0 Firefox/153.0 Wolvic/2.0",
+        "userAgentOverride": "Mozilla/5.0 (Android 16; Mobile VR; rv:153.0) Gecko/153.0 Firefox/153.0 Pomegr/2.0",
         "viewportMode": 0
       }
     },
@@ -64,9 +64,9 @@
       "mCanGoForward": false,
       "mIsLoading": false,
       "mIsInputActive": false,
-      "mUri": "https://wolvic.com/en/start/",
+      "mUri": "https://example.com/en/start/",
       "mPreviousUri": "about:blank",
-      "mTitle": "Wolvic - start",
+      "mTitle": "Pomegr - start",
       "mLastUse": 1791372243432,
       "mId": "42fd6e8a-79b5-4a77-93b3-333b4c9e2c73",
       "mSettings": {
@@ -74,7 +74,7 @@
         "isSuspendMediaWhenInactiveEnabled": true,
         "isTrackingProtectionEnabled": false,
         "userAgentMode": 2,
-        "userAgentOverride": "Mozilla/5.0 (Android 16; Mobile VR; rv:153.0) Gecko/153.0 Firefox/153.0 Wolvic/2.0",
+        "userAgentOverride": "Mozilla/5.0 (Android 16; Mobile VR; rv:153.0) Gecko/153.0 Firefox/153.0 Pomegr/2.0",
         "viewportMode": 0
       }
     }

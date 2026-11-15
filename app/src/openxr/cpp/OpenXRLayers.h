@@ -243,7 +243,7 @@ protected:
     .flags = XR_COMPOSITION_LAYER_IMAGE_LAYOUT_VERTICAL_FLIP_BIT_FB
   };
   XrBaseInStructure* mLayerImageLayout { OpenXRExtensions::IsExtensionSupported(XR_FB_COMPOSITION_LAYER_IMAGE_LAYOUT_EXTENSION_NAME) ? (XrBaseInStructure*)&mLayerImageLayoutStruct : XR_NULL_HANDLE };
-  // questvr: let the compositor supersample when a layer is minified and sharpen when it is
+  // pomegr: let the compositor supersample when a layer is minified and sharpen when it is
   // magnified. Both at once is only valid with the automatic filter; otherwise sharpen only.
   XrCompositionLayerSettingsFB mLayerSettingsStruct {
     .type = XR_TYPE_COMPOSITION_LAYER_SETTINGS_FB,
@@ -426,7 +426,7 @@ public:
   void Update(XrSpace aSpace, const XrPosef &aReorientPose, XrSwapchain aClearSwapChain) override;
   void Destroy() override;
   bool IsDrawRequested() const override;
-  // questvr: zooming a sphere out (< 1x) needs explicit angles, i.e. XR_KHR_composition_layer_equirect2.
+  // pomegr: zooming a sphere out (< 1x) needs explicit angles, i.e. XR_KHR_composition_layer_equirect2.
   // Only used while zoomed out so the tuned equirect (v1) mapping stays in charge otherwise.
   const XrCompositionLayerBaseHeader* Header(uint32_t aIndex) const override;
 private:

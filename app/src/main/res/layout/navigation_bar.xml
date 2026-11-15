@@ -4,10 +4,10 @@
     <data>
         <variable
             name="viewmodel"
-            type="com.igalia.wolvic.ui.viewmodel.WindowViewModel" />
+            type="com.pomegr.ui.viewmodel.WindowViewModel" />
         <variable
             name="settingsmodel"
-            type="com.igalia.wolvic.ui.viewmodel.SettingsViewModel" />
+            type="com.pomegr.ui.viewmodel.SettingsViewModel" />
     </data>
     <FrameLayout
         android:layout_width="match_parent"

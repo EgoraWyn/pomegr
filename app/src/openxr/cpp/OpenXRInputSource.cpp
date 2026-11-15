@@ -867,7 +867,7 @@ void OpenXRInputSource::Update(const XrFrameState& frameState, XrSpace localSpac
     adjustPoseLocation(offsets);
 
     // Hand interaction profiles do not really require the hand joints data, but if we
-    // set ControllerMode::Hand then Wolvic code assumes that it does.
+    // set ControllerMode::Hand then Pomegr code assumes that it does.
     delegate.SetMode(mIndex, mUsingHandInteractionProfile && gotHandTrackingInfo ? ControllerMode::Hand : ControllerMode::Device);
     delegate.SetEnabled(mIndex, true);
 

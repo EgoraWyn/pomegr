@@ -1,12 +1,12 @@
 {
   "1": {
-    "whatsNewUrl": "https://wolvic.com/",
+    "whatsNewUrl": "https://example.com/",
     "environments": [
       {
-        "value": "wolvic",
-        "title": "Wolvic",
-        "thumbnail": "https://mixedreality.mozilla.org/FirefoxReality/envs/wolvic/thumbnail.jpg",
-        "payload": "https://mixedreality.mozilla.org/FirefoxReality/envs/wolvic/space.zip"
+        "value": "pomegr",
+        "title": "Pomegr",
+        "thumbnail": "https://example.com/envs/forest/thumbnail.jpg",
+        "payload": "https://example.com/envs/forest/space.zip"
       },
       {
         "value": "meadow",

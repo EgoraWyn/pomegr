@@ -43,7 +43,7 @@ struct VRVideo::State {
   bool mUseSameLayerForBothEyesBackup;
   float mWorldWidthBackup;
   float mWorlHeightBackup;
-  // questvr placement
+  // pomegr placement
   vrb::Matrix reorient = vrb::Matrix::Identity();
   vrb::Matrix offset = vrb::Matrix::Identity();
   float zoom = 1.0f;

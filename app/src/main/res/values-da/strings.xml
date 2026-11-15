@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- IMPORTANT NOTE: If this file is updated anyhow, the STRs wiki must be updated accordingly:
-    https://github.com/Igalia/wolvic/wiki/Localization -->
+    https://github.com/Egora/pomegr -->
     <!-- This string is used on the virtual keyboard to label the 'Enter' key (stylized in uppercase letters as 'ENTER'). -->
     <string name="keyboard_enter_label">ENTER</string>
     <!-- This string is used on the virtual keyboard to label the 'Enter' key with a "Go" IME action.
@@ -160,13 +160,13 @@
          (e.g., `Español` is mapped to `es`) when configured in the 'Voice Search' system. -->
     <string name="settings_language_choose_language_voice_search">Vælg dit foretrukne sprog til stemme-søgning</string>
     <!-- This string is used to label a text label that appears in the header of 'Language Settings' ->
-         'Wolvic Display Language' dialog window (accessible from the browser's Settings dialog window).
+         'Pomegr Display Language' dialog window (accessible from the browser's Settings dialog window).
          Below this string appears a list of locales for the user to choose as their preferred display
          language for the application UI.
          '%1$s' Will be replaced at runtime with the app name. -->
     <string name="settings_language_choose_display_language_title">%1$s visnings-sprog</string>
     <!-- This string is used to label a text label that appears in the header description of 'Language Settings' ->
-         'Wolvic Display Language' dialog window (accessible from the browser's Settings dialog window).
+         'Pomegr Display Language' dialog window (accessible from the browser's Settings dialog window).
          Below this string appears a list of locales for the user to choose as their preferred display
          language for the application UI. -->
     <string name="settings_language_choose_language_display_description">Vælg sprog, der skal anvendes i menuer, meddelelser og beskeder.</string>
@@ -303,7 +303,7 @@
     <!-- This string is used to label a button in the 'Settings' dialog window that, when pressed,
         opens the Firfox Reality support web site in the browser window. -->
     <string name="settings_help">Hjælp</string>
-    <!-- This string is displayed in the settings header under the Wolvic logo. When clicked the settings panel is closed
+    <!-- This string is displayed in the settings header under the Pomegr logo. When clicked the settings panel is closed
          a the survey web site in opened in the currently focused window -->
     <string name="settings_send_your_feedback">Send din feedback</string>
     <!-- This string is used in the 'Settings' window when user is signed-out of Mozilla Accounts -->
@@ -612,7 +612,7 @@
          webxr blocked sites. -->
     <string name="security_options_webxr_settings">Avanceret</string>
     <!-- This string is a label above the group of switches that indicates that the switches below
-         relate to Wolvic data collection and use.
+         relate to Pomegr data collection and use.
          '%1$s' Will be replaced at runtime with the app name. -->
     <string name="security_options_data_collection_title">%1$s Dataindsamling og -brug</string>
     <!-- This string labels an Allow/Don't Allow switch in the Privacy and Security settings dialog
@@ -1073,7 +1073,7 @@
          When clicked the current media playback is paused. -->
     <string name="media_pause_tooltip">Pause</string>
     <!-- This string is for the tooltip that appears upon hovering the 'Home' button in the browser's navigation bar.
-         'Home' refers to the browser's start page (e.g., the Wolvic Home Page). -->
+         'Home' refers to the browser's start page (e.g., the Pomegr Home Page). -->
     <string name="home_tooltip">Hjem</string>
     <!-- This string is for the tooltip that appears upon hovering the 'Voice Search' (microphone) button in the
          browser's navigation bar. 'Voice Search' refers to the browser's system for searching the Web using
@@ -1297,7 +1297,7 @@
     <!-- This string is displayed as a description below the title of the pop-up blocking dialog. -->
     <string name="popup_block_description_v1">Vil du vise dem alligevel?</string>
     <!-- This string is displayed on the right of the checkbox in the the pop-up blocking dialog.
-         If the checkbox is checked Wolvic will never ask again to block pop-ups for this site -->
+         If the checkbox is checked Pomegr will never ask again to block pop-ups for this site -->
     <string name="popup_block_checkbox">Spørg ikke igen for dette websted</string>
     <!-- This string is displayed on the left button of the pop-up blocking dialog.
          If the button is clicked the pop-up will be shown -->
@@ -1584,18 +1584,13 @@ the Select` button. When clicked it closes all the previously selected tabs -->
     <string name="external_open_uri_error_security_exception_body">SecurityException ved start af hensigten for %1$s</string>
     <string name="hvr_connect_glass_message">Tilslut din HUAWEI VR Glass for at bruge denne app</string>
     <string name="privacy_dialog_title">Privatliv</string>
-    <string name="privacy_policy_subtitle_3">Lovvalg og original sprog</string>
     <string name="voice_service_vosk">Vosk (Offline)</string>
-    <string name="privacy_dialog_message">Dit privatliv er vigtigt for os. For at kunne bruge browseren skal du acceptere vores servicevilkår og privatlivspolitik. Tak fordi du bruger Wolvic!</string>
-    <string name="privacy_policy_title">Generel privatlivspolitik</string>
+    <string name="privacy_dialog_message">Dit privatliv er vigtigt for os. For at kunne bruge browseren skal du acceptere vores servicevilkår og privatlivspolitik. Tak fordi du bruger Pomegr!</string>
     <string name="voice_service_huawei_asr">Automatisk talegenkendelse fra Huawei (ASR)</string>
     <string name="external_open_uri_error_no_activity_body">Ingen app fundet til at åbne %1$s</string>
-    <string name="privacy_policy_subtitle_2">Databeskyttelse</string>
-    <string name="privacy_policy_subtitle_1">Generelle oplysninger</string>
-    <string name="privacy_dialog_disagree">Luk Wolvic</string>
+    <string name="privacy_dialog_disagree">Luk Pomegr</string>
     <string name="hvr_enter_vr">Gå ind i VR</string>
     <string name="privacy_dialog_agree">Enig</string>
-    <string name="terms_service_subtitle_2">Wolvic Web-baserede Informationstjenester</string>
     <string name="terms_service_title">Servicevilkår</string>
     <string name="language_options_voice_search_service_title">Stemmesøgningstjeneste</string>
     <string name="permissions_dialog_remember_choice">Husk denne beslutning</string>
@@ -1635,20 +1630,17 @@ the Select` button. When clicked it closes all the previously selected tabs -->
     <string name="user_feedback_tooltip">Del ideer og feedback</string>
     <string name="upload_list_empty">Ingen filer tilgængelige til upload</string>
     <string name="deprecated_version_dialog_info_button">Læs mere…</string>
-    <string name="deprecated_version_dialog_body">Denne \"App Lab\"-version af Wolvic vil blive fjernet ved udgangen af oktober 2023. \n \nInstaller venligst den nyeste version af Wolvic fra Meta Quest Store. \n \nVIGTIGT: Medmindre du bruger Sync, vil den nye Wolvic-app ikke have dine bogmærker og faner.</string>
+    <string name="deprecated_version_dialog_body">Denne \"App Lab\"-version af Pomegr vil blive fjernet ved udgangen af oktober 2023. \n \nInstaller venligst den nyeste version af Pomegr fra Meta Quest Store. \n \nVIGTIGT: Medmindre du bruger Sync, vil den nye Pomegr-app ikke have dine bogmærker og faner.</string>
     <string name="developer_options_center_windows">Centrer vinduer vertikalt</string>
     <string name="controller_options_haptic_feedback">Haptisk feedback</string>
-    <string name="security_options_permission_fine_location_warning">Wolvic kan kun få din omtrentlige placering. Dette kan ændres i systemindstillingerne.</string>
+    <string name="security_options_permission_fine_location_warning">Pomegr kan kun få din omtrentlige placering. Dette kan ændres i systemindstillingerne.</string>
     <string name="voice_input_start">Hvad vil du gerne have input til?</string>
     <string name="device_name">%1$s på %2$s</string>
     <string name="video_mode_3d_top_bottom">3D Top Bund</string>
     <string name="hamburger_menu_toggle_passthrough">Passthrough</string>
     <string name="rCN_first_launch_confirmation_agree">Enig og fortsæt</string>
     <string name="rCN_first_launch_confirmation_disagree">Uenig og afslut</string>
-    <string name="terms_service_section_1">Wolvic er gratis og open source-software, bygget af et fællesskab af tusinder fra hele verden. Der er et par ting, du bør vide: \n \n\t- Wolvic stilles til rådighed for dig under betingelserne i Mozilla Public License. Det betyder, at du må bruge, kopiere og distribuere Wolvic til andre. Du er også velkommen til at ændre kildekoden til Wolvic, som du vil, for at opfylde dine behov. Mozilla Public License giver dig også ret til at distribuere dine modificerede versioner. \n \n\t- Du får ikke tildelt nogen varemærkerettigheder eller licenser til varemærker tilhørende Igalia eller nogen anden part, herunder uden begrænsning Wolvic-navnet eller -logoet. \n \n\t- Nogle funktioner i Wolvic, såsom Crash Reporter, giver dig mulighed for at give feedback til Igalia. Ved at vælge at indsende feedback giver du Igalia tilladelse til at bruge feedbacken til at forbedre sine produkter, til at offentliggøre anonymiseret feedback på sine hjemmesider og til at distribuere den anonymiserede feedback. \n \n\t- Hvordan vi bruger dine personlige oplysninger og feedback indsendt til Igalia gennem Wolvic, er beskrevet i Wolvics privatlivspolitik. \n \n\t- Nogle Wolvic-funktioner gør brug af webbaserede informationstjenester; vi kan dog ikke garantere, at de er 100 % nøjagtige eller fejlfri. Flere detaljer, herunder oplysninger om, hvordan du deaktiverer de funktioner, der bruger disse tjenester, kan findes i servicevilkårene (nedenfor).</string>
-    <string name="privacy_policy_section_1">Denne applikation er udviklet af Igalia, SL (herefter IGALIA), med hjemsted på Bugallal Marchesi, 22 - 1º, 15008, A Coruña, Galicia (Spanien), hvis kontaktoplysninger er: \n \n\t- Telefonnummer +34 981 913991; \n\t- E-mail: info@igalia.com \n \nIndholdet og elementerne, der udgør applikationen, er implementeret og/eller udviklet af IGALIA under open source-licenser og er uden begrænsning beskyttet af Kongeriget Spaniens lovgivning om intellektuel og industriel ejendomsret og af de internationale traktater og aftaler, der måtte finde anvendelse.</string>
     <string name="keyboardview_keycode_done">Færdig</string>
-    <string name="privacy_policy_section_3">Denne fortrolighedspolitik er underlagt spansk lov. Privatlivspolitikkens sprog i denne applikation er spansk. Af denne grund vil enhver mulig afvigelse mellem den originale version på spansk og dens oversættelse til et andet sprog blive betragtet som fremherskende i den spanske version, der kan findes her: https://wolvic.com/es/legal/privacy/ .</string>
     <string name="keyboardview_keycode_alt">Alt</string>
     <string name="keyboardview_keycode_mode_change">Ændring af tilstand</string>
     <string name="keyboardview_keycode_shift">Shift</string>
@@ -1656,7 +1648,7 @@ the Select` button. When clicked it closes all the previously selected tabs -->
     <string name="clear_user_data_dialog_text">%1$s vil blive nulstillet. Alle data, inklusive gemte logins, historik og bogmærker, vil blive slettet permanent, hvis de ikke er blevet synkroniseret. %1$s lukker automatisk, når nulstillingen er fuldført. Ønsker du at fortsætte?</string>
     <string name="developer_options_clear_user_data_description">Alle brugerdata</string>
     <string name="security_options_use_system_root_ca">Brug rodcertifikater, som systemet har tillid til</string>
-    <string name="rCN_first_launch_body">Velkommen til \"Wolvic\"! \n \nRegistrering og brug af \"Wolvic\" kræver, at du accepterer brugeraftalen og privatlivspolitikken, da vi ellers ikke kan levere tjenester til dig. Læs dokumenterne omhyggeligt, og klik på \"Accepter\" for at fortsætte. Hvis du klikker på \"Afvis\", kan du ikke fortsætte med at bruge \"Wolvic\". \n \nDu kan læse hele brugeraftalen og privatlivspolitikken.</string>
+    <string name="rCN_first_launch_body">Velkommen til \"Pomegr\"! \n \nRegistrering og brug af \"Pomegr\" kræver, at du accepterer brugeraftalen og privatlivspolitikken, da vi ellers ikke kan levere tjenester til dig. Læs dokumenterne omhyggeligt, og klik på \"Accepter\" for at fortsætte. Hvis du klikker på \"Afvis\", kan du ikke fortsætte med at bruge \"Pomegr\". \n \nDu kan læse hele brugeraftalen og privatlivspolitikken.</string>
     <string name="rCN_first_launch_clickable_terms_text">Brugeraftale</string>
     <string name="deprecated_version_dialog_title">Support slutter snart</string>
     <string name="display_options_sound_effect">Brug lydeffekter</string>
@@ -1714,18 +1706,17 @@ the Select` button. When clicked it closes all the previously selected tabs -->
     <string name="tabs_bookmark_selected">Bogmærk faner</string>
     <string name="custom_search_engines_list_header">Brugerdefinerede søgemaskiner</string>
     <string name="edit_search_engine_title">Rediger søgemaskine</string>
-    <string name="phone_ui_set3dmode_alert_dialog_description">Kunne ikke skifte til 3D-tilstand. Prøv at frakoble brillerne, tilslutte dem igen og genstarte Wolvic.</string>
+    <string name="phone_ui_set3dmode_alert_dialog_description">Kunne ikke skifte til 3D-tilstand. Prøv at frakoble brillerne, tilslutte dem igen og genstarte Pomegr.</string>
     <string name="developer_options_pointer_mode_tracked_eye">Med øjensporing</string>
     <string name="developer_options_pointer_mode_tracked_pointer">Med controller eller hånd</string>
     <string name="vision_glass_touchpad_instructions">Tryk for at klikke. Stryg for at rulle</string>
-    <string name="phone_ui_usb_alert_dialog_description">Kunne ikke hente USB-tilladelser. Prøv at frakoble brillerne, tilslutte dem igen og genstarte Wolvic.</string>
+    <string name="phone_ui_usb_alert_dialog_description">Kunne ikke hente USB-tilladelser. Prøv at frakoble brillerne, tilslutte dem igen og genstarte Pomegr.</string>
     <string name="search_engine_deleted">Søgemaskine slettet</string>
     <string name="controller_options_pointer_mode">Markørstyringstilstand</string>
     <string name="vision_glass_realign_dialog_explanation">For at konfigurere controlleren skal du pege telefonen lige frem og trykke på knappen.</string>
     <string name="controller_options_handtracking">Håndsporing</string>
     <string name="search_engine_error_name_too_long">Navnet må højst være 50 tegn</string>
     <string name="display_options_open_tabs_in_background">Åbn nye faner i baggrunden</string>
-    <string name="developer_options_homepage_wolvic">wolvic.com</string>
     <string name="developer_options_homepage_new_tab">Ny fane</string>
     <string name="url_new_tab_title">Ny fane</string>
     <string name="custom_search_engines_manage">Brugerdefinerede søgemaskiner</string>
@@ -1737,6 +1728,4 @@ the Select` button. When clicked it closes all the previously selected tabs -->
     <string name="eye_tracking_permission_message">Aktivering af øjensporing til webbrowsing medfører betydelige privatlivsrisici. Denne teknologi registrerer, hvor og hvor længe en bruger ser på bestemte dele af en webside, hvilket kan afsløre intime oplysninger om brugerens interesser og følelsesmæssige reaktioner. Annoncører og tredjeparter kan udnytte disse data til påtrængende markedsføring og profilering. Desuden kan øjenbevægelsesmønstre bruges til at udlede følsomme oplysninger såsom medicinske tilstande, kognitive tilstande eller personlige vaner. Derfor er det vigtigt at overveje konsekvenserne for privatlivet, før websider får adgang til oplysninger om øjensporing.</string>
     <string name="search_engine_error_url_scheme">URL skal have et skema (http:// eller https://)</string>
     <string name="eye_tracking_permission_title">Tilladelser til øjensporing</string>
-    <string name="terms_service_section_2">Wolvic bruger webbaserede informationstjenester (“Tjenester”) til at levere nogle af de funktioner, der stilles til rådighed for dig med denne binære version af Wolvic, på de vilkår der er beskrevet nedenfor. \n\n\t• Igalia og dets bidragydere, licensgivere og partnere arbejder for at levere de mest nøjagtige og ajourførte Tjenester. Vi kan dog ikke garantere, at oplysningerne er fuldstændige og fejlfri. For eksempel identificerer Safe Browsing-tjenesten muligvis ikke alle risikable websteder og kan fejlagtigt identificere sikre websteder som usikre, og i Location Aware-tjenesten er alle placeringer, der returneres af vores tjenesteudbydere, kun estimater, og hverken vi eller vores tjenesteudbydere garanterer nøjagtigheden af de angivne placeringer. \n\n\t• Igalia kan efter eget skøn afbryde eller ændre Tjenesterne. \n\n\t• Du er velkommen til at bruge disse Tjenester med den medfølgende version af Wolvic, og Igalia giver dig sine rettigheder til at gøre det. Igalia og dets licensgivere forbeholder sig alle andre rettigheder til Tjenesterne. Disse vilkår har ikke til formål at begrænse rettigheder, der er givet i henhold til open source-licenser, som gælder for Wolvic og tilsvarende kildekodeversioner af Wolvic. \n\n\t• Tjenesterne leveres “som de er”. Igalia, dets bidragydere, licensgivere og distributører fraskriver sig alle garantier, udtrykkelige såvel som underforståede, herunder uden begrænsning garantier for, at Tjenesterne er salgbare og egnede til dine særlige formål. Du bærer hele risikoen ved valget af Tjenesterne til dine formål samt for Tjenesternes kvalitet og ydeevne. \n\n\t• Medmindre loven kræver andet, er Igalia, dets bidragydere, licensgivere og distributører ikke ansvarlige for indirekte, særlige, hændelige, følgeskader, pønale eller eksemplariske skader, der opstår som følge af eller på nogen måde er relateret til brugen af Wolvic og Tjenesterne. Det samlede ansvar i henhold til disse vilkår overstiger ikke $500 (fem hundrede dollars). Nogle jurisdiktioner tillader ikke udelukkelse eller begrænsning af visse skader, så denne udelukkelse og begrænsning gælder muligvis ikke for dig. \n\n\t• Igalia kan efter behov opdatere disse vilkår fra tid til anden. Disse vilkår kan ikke ændres eller annulleres uden Igalias skriftlige samtykke. \n\n\t• Disse vilkår er underlagt Spaniens love, med undtagelse af dets lovvalgsregler. Hvis nogen del af disse vilkår anses for ugyldig eller uden retskraft, forbliver de resterende dele i fuld kraft og virkning. I tilfælde af konflikt mellem en oversat version af disse vilkår og den spanske version har den spanske version forrang. \n\n\t• Hvis du ikke ønsker at bruge en eller flere af Tjenesterne, eller hvis vilkårene ovenfor er uacceptable, kan du deaktivere funktionen eller Tjenesten/Tjenesterne. Instruktioner til, hvordan en bestemt funktion eller Tjeneste deaktiveres, findes nedenfor. Andre funktioner og Tjenester kan deaktiveres i programmets indstillinger. \n\n\t\t◦ Sikker browsing er aktiveret som standard. Det anbefales ikke at deaktivere Sikker browsing, da det kan medføre, at du besøger usikre websteder. Hvis du vil deaktivere funktionen helt, skal du følge disse trin: \n\n\t\t\t⁃ Skriv about:config i URL-linjen \n\n\t\t\t⁃ Skriv browser.safebrowsing.malware.enabled \n\n\t\t\t⁃ Dobbeltklik på indstillingen browser.safebrowsing.malware.enabled \n\n\t\t\t⁃ Skriv browser.safebrowsing.phishing.enabled \n\n\t\t\t⁃ Dobbeltklik på indstillingen browser.safebrowsing.phishing.enabled \n\n\t\t\t⁃ Sikker browsing er nu deaktiveret \n\n\t\t◦ Placeringsbevidst browsing: er altid tilvalg. Der sendes aldrig placeringsoplysninger uden din tilladelse. Hvis du vil deaktivere funktionen helt, skal du følge disse trin: \n\n\t\t\t⁃ Skriv about:config i URL-linjen \n\n\t\t\t⁃ Skriv geo.enabled \n\n\t\t\t⁃ Dobbeltklik på indstillingen geo.enabled \n\n\t\t\t⁃ Placeringsbevidst browsing er nu deaktiveret \n\n\t\t◦ Udvidet sporingsbeskyttelse i Wolvic beskytter automatisk dit privatliv, mens du browser. Den blokerer trackere, der følger dig rundt online for at indsamle oplysninger om dine browsingvaner og interesser, uden at ødelægge websteders funktionalitet. Den omfatter også beskyttelse mod skadelige scripts, såsom malware der dræner dit batteri. Der er tre tilstande for sporingsbeskyttelse: Standard, Streng og Fra. Hvis du vil slå den fra, skal du følge disse trin: \n\n\t\t\t⁃ Gå til indstillingerne “Privatliv og sikkerhed”. \n\n\t\t\t⁃ Vælg radioknappen “Fra”. \n\n\t\t\t⁃ Udvidet sporingsbeskyttelse er nu deaktiveret.</string>
-    <string name="privacy_policy_section_2">IGALIA er forpligtet til at overholde lovbestemmelserne om beskyttelse af personoplysninger: Europa-Parlamentets og Rådets forordning (EU) 2016/679 af 27. april 2016 om beskyttelse af fysiske personer i forbindelse med behandling af personoplysninger og om fri udveksling af sådanne oplysninger samt om ophævelse af direktiv 95/46/EF (generel forordning om databeskyttelse), og den organiske lov 3/2018 af 5. december om databeskyttelse og garanti for digitale rettigheder (LOPDGDD). \nIGALIA indsamler ikke personoplysninger på en måde, så brugeren kan identificeres. Du kan derfor bruge programmet, konsultere og browse i virtual reality-miljøet uden at afsløre din identitet eller give personoplysninger til IGALIA, hverken direkte eller indirekte; IGALIA er derfor ikke ansvarlig for nogen data, der indtastes i WOLVIC. \nDe eneste data og oplysninger, som IGALIA får ved brugen af dette program, og som på intet tidspunkt knyttes individuelt til brugeren, er følgende: \n\n\t• Analytiske, rent statistiske og ikke-identificerende data. \n\t• For at optage og oversætte tale til tekst sendes brugerens lyddata til servere ejet af den tredjepartsvirksomhed, der er ansvarlig for hver platform, via en API til dette formål: for eksempel i Oculus, fra Facebook, en tjeneste der sender dem til Oculus Voice SDK. De nævnte data behandles, tilgås eller indarbejdes på intet tidspunkt på servere ejet af IGALIA. De overførte data er udelukkende ansvar for de tredjepartsvirksomheder, der ejer hver platform (herefter Tredjeparterne), som kan være placeret uden for Den Europæiske Union og være underlagt et retssystem, der yder mindre beskyttelse af brugerens privatliv. Vi anbefaler, at du omhyggeligt læser privatlivspolitikken og brugsbetingelserne for hver af disse eksterne platforme, før du accepterer og bruger deres tjenester. IGALIA er ikke direkte eller indirekte ansvarlig for de nævnte Tredjeparters behandling af personoplysninger. \n\t• Geografiske placeringsoplysninger kan hentes fra browseren i stedet for dem, der bruges af systemet. For at gøre dette skal du dog angive placeringstilladelserne for din enhed via en særlig meddelelse herom, og IGALIA vil på ingen måde knytte de nævnte oplysninger til dig som en identificeret eller identificerbar person, selv om de Tredjeparter, der er nævnt i det foregående punkt, i givet fald kan gøre det. Vi anbefaler, at du er opmærksom på deres juridiske vilkår. \n\t• IGALIA vil på ingen måde tilgå eller gemme de adresser eller URL’er, du besøger. \n\t• Integration med cloudtjenester (såsom Mozilla Accounts eller Google Accounts) for at synkronisere data som din browserhistorik eller dine brugerbogmærker kan være mulig. I så fald vil IGALIA ikke tilgå eller behandle nogen oplysninger på nogen måde, og de vil heller ikke passere gennem Igalias servere. \n\nVi minder dig igen om, at de tredjepartsplatforme, du tilgår eller bruger med dette program, kan indsamle disse eller andre identificerende data om dig, enten ved at du udfylder dem frivilligt eller ufrivilligt og/eller bevidst eller ubevidst, muligvis uden for rammerne af europæisk databeskyttelseslovgivning. Derfor anbefaler vi, at du informerer dig selv og er særligt opmærksom på de nævnte Tredjeparters juridiske vilkår, såsom for eksempel følgende: \n\n\t• Google: https://policies.google.com/privacy \n\t• Facebook: https://www.facebook.com/about/privacy/update \n\t• MeetKai: https://meetkai.com/privacy \n\nIGALIA informerer dig ligeledes om, at Meetkai under brugen af browserens stemmegenkendelsesfunktion gemmer fuldstændigt anonymiserede transskriptioner af din stemme med henblik på at forbedre den tjeneste, de leverer. Din stemme gemmes ikke, og der vil ikke være nogen måde at forbinde transskriptionerne med din identitet. Flere oplysninger om MeetKais privatlivspolitik findes på følgende link: https://meetkai.com/es/privacy. Igalia har hverken interesse i at forbinde transskriptioner med nogen bruger eller i at påvirke deres privatliv; derfor anmoder Igalia om, at ingen personlige eller fortrolige oplysninger af nogen art inkluderes i deres lyd- eller stemmeadresser. \nUnder alle omstændigheder garanterer IGALIA de registrerede udøvelsen af rettighederne til indsigt, berigtigelse, sletning, indsigelse, begrænsning af behandling og dataportabilitet vedrørende deres personoplysninger. \nTil disse formål har IGALIA etableret en intern protokol/procedure for at gennemføre dem. \nRegistrerede kan udøve deres rettigheder på følgende måde: ved at sende en anmodning til Igalias fysiske adresse: Calle Bugallal Marchesi, 22, 1o, 15008, A Coruña, Reference: “Data Protection”; eller til følgende e-mailadresse: info@igalia.com. \nI begge tilfælde skal den registrerede vedlægge en kopi af sit nationale ID, pas eller identifikationsdokument for at bevise sin identitet. \nDatabeskyttelsesrådgiveren eller den afdeling, der er betroet håndteringen af rettighederne, registrerer udøvelsen af rettigheder i formularen, der er tilgængelig til dette formål, hvor følgende data registreres: \n\n\t• Ansøgningsnummer: der tildeles et nummer til hver modtaget ansøgning. \n\t• Hovedkontor: hvis den ansvarlige har flere hovedkontorer, angives det hovedkontor, hvor anmodningen blev modtaget. \n\t• Kanal til indgivelse af krav: den kanal, hvorigennem anmodningen blev modtaget, angives: fysisk postadresse, e-mail osv. \n\t• Indgivelsesdato: datoen for indgivelsen af anmodningen angives. \n\t• Udøvede rettigheder: den type rettighed, personen udøvede. \n\t• Svartidspunkt: den dag, hvor svaret blev sendt til den registrerede. \n\nDen understøttende dokumentation (modtagelse af anmodning/svar, kommunikation osv.) arkiveres med henblik på at bevise korrekt håndtering. \nLigeledes mindes du om, at du har ret til at indgive en klage til det spanske databeskyttelsesagentur.</string>
 </resources>

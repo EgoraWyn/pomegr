@@ -49,7 +49,7 @@ void OpenXRExtensions::Initialize() {
     sSupportedExtensions.erase(XR_EXT_HAND_INTERACTION_EXTENSION_NAME);
     sSupportedExtensions.erase(XR_MSFT_HAND_INTERACTION_EXTENSION_NAME);
 #elif PICOXR
-    // Pico incorrectly advertises this extension as supported but it makes Wolvic not work.
+    // Pico incorrectly advertises this extension as supported but it makes Pomegr not work.
     sSupportedExtensions.erase(XR_EXTX_OVERLAY_EXTENSION_NAME);
     // Added in Pico OS 5.11.0 (5.10 ?) but due to a bug in its OpenXR runtime it prevents other profiles (eg, controllers) to be used.
     sSupportedExtensions.erase(XR_EXT_HAND_INTERACTION_EXTENSION_NAME);

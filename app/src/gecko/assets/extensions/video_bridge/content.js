@@ -1,4 +1,4 @@
-// QuestVR video bridge. Most sites never use the Media Session API, so the VR player's timeline,
+// Pomegr video bridge. Most sites never use the Media Session API, so the VR player's timeline,
 // play/pause and seeking talk to the <video> element itself through this script. Runs in every
 // frame (players are often embedded in iframes); a frame only connects once it has a video.
 "use strict";

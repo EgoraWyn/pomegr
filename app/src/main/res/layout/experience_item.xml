@@ -6,11 +6,11 @@
 
         <variable
             name="experience"
-            type="com.igalia.wolvic.utils.Experience" />
+            type="com.pomegr.utils.Experience" />
 
         <variable
             name="listener"
-            type="com.igalia.wolvic.ui.adapters.ExperiencesAdapter.ClickListener" />
+            type="com.pomegr.ui.adapters.ExperiencesAdapter.ClickListener" />
     </data>
 
     <FrameLayout

@@ -35,8 +35,8 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data
-                    android:scheme="wolvic"
-                    android:host="com.igalia.wolvic" />
+                    android:scheme="pomegr"
+                    android:host="com.pomegr" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.SEND" />
