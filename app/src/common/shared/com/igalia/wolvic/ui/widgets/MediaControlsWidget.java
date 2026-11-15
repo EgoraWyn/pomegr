@@ -90,6 +90,20 @@ public class MediaControlsWidget extends UIWidget implements WMediaSession.Deleg
             mBinding.mediaPlayButton.requestFocusFromTouch();
         });
 
+        // questvr
+        mBinding.mediaStaticButton.setOnClickListener(v -> {
+            mWidgetManager.toggleVRVideoStatic();
+            mBinding.mediaStaticButton.requestFocusFromTouch();
+        });
+        mBinding.mediaBarLockButton.setOnClickListener(v -> {
+            mWidgetManager.toggleVRBarLock();
+            mBinding.mediaBarLockButton.requestFocusFromTouch();
+        });
+        mBinding.mediaResetButton.setOnClickListener(v -> {
+            mWidgetManager.resetVRVideoPlacement();
+            mBinding.mediaResetButton.requestFocusFromTouch();
+        });
+
         mBinding.mediaSeekBackwardButton.setOnClickListener(v -> seekBackward());
 
         mBinding.mediaSeekForwardButton.setOnClickListener(v -> seekForward());
@@ -415,6 +429,8 @@ public class MediaControlsWidget extends UIWidget implements WMediaSession.Deleg
     public void onPositionState(@NonNull WSession session, @NonNull WMediaSession mediaSession, @NonNull WMediaSession.PositionState state) {
         mBinding.mediaControlSeekBar.setDuration(mMedia.getDuration());
         mBinding.mediaControlSeekBar.setCurrentTime(state.position);
+        // questvr: the video bridge makes any site seekable, not only Media Session ones
+        mBinding.mediaControlSeekBar.setSeekable(mMedia.canSeek());
     }
 
     @Override

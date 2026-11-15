@@ -161,6 +161,10 @@ class WolvicWebExtensionRuntime(
 
         val promptDelegate = object : WWebExtensionController.PromptDelegate {
             override fun onInstallPrompt(extension: WebExtension): WResult<WAllowOrDeny>? {
+                // questvr: default add-ons (uBlock Origin) are pre-approved, no permission dialog
+                if (com.igalia.wolvic.browser.DefaultAddons.pendingAutoInstallIds.contains(extension.id)) {
+                    return WResult.fromValue(WAllowOrDeny.ALLOW)
+                }
                 val result = WResult.allow()
                 extension.getMetadata()?.let {
                     webExtensionDelegate.onInstallPermissionRequest(

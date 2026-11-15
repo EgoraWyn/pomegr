@@ -96,12 +96,12 @@
     <dimen name="brightness_menu_width">150dp</dimen>
 
     <!-- Media Controls Widget -->
-    <item name="media_controls_world_width" format="float" type="dimen">1</item>
-    <dimen name="media_controls_container_width">324dp</dimen>
-    <dimen name="media_controls_container_height">105dp</dimen>
-    <dimen name="media_controls_panel_width">284dp</dimen>
-    <dimen name="media_controls_panel_height">85dp</dimen>
-    <dimen name="media_controls_rounded_corners">15dp</dimen>
+    <item name="media_controls_world_width" format="float" type="dimen">1.5</item>
+    <dimen name="media_controls_container_width">486dp</dimen>
+    <dimen name="media_controls_container_height">122dp</dimen>
+    <dimen name="media_controls_panel_width">446dp</dimen>
+    <dimen name="media_controls_panel_height">102dp</dimen>
+    <dimen name="media_controls_rounded_corners">26dp</dimen>
     <dimen name="media_controls_seek_bar_padding">30dp</dimen>
     <dimen name="media_controls_world_z" format="float" type="dimen">2.5</dimen>
 

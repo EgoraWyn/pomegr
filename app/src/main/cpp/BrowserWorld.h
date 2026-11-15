@@ -70,6 +70,9 @@ public:
   void ExitImmersive();
   void ShowVRVideo(const int aWindowHandle, const int aVideoProjection);
   void HideVRVideo();
+  void ToggleVRVideoHeadLock(); // questvr: static mode
+  void ResetVRVideoPlacement();
+  void ToggleVRBarHeadLock();
   void SetControllersVisible(const bool aVisible);
   enum class YawTarget { ALL, WIDGETS };
   void RecenterUIYaw(const YawTarget aTarget);

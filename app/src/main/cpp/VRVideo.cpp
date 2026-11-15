@@ -4,6 +4,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 #include "VRVideo.h"
+#include <algorithm>
 #include "DeviceDelegate.h"
 #include "VRLayer.h"
 #include "VRLayerNode.h"
@@ -12,6 +13,7 @@
 #include "vrb/CreationContext.h"
 #include "vrb/Geometry.h"
 #include "vrb/Matrix.h"
+#include "vrb/Logger.h"
 #include "vrb/ModelLoaderAndroid.h"
 #include "vrb/Program.h"
 #include "vrb/ProgramFactory.h"
@@ -41,6 +43,20 @@ struct VRVideo::State {
   bool mUseSameLayerForBothEyesBackup;
   float mWorldWidthBackup;
   float mWorlHeightBackup;
+  // questvr placement
+  vrb::Matrix reorient = vrb::Matrix::Identity();
+  vrb::Matrix offset = vrb::Matrix::Identity();
+  float zoom = 1.0f;
+  bool grabbing = false;
+  vrb::Matrix grabStartRotation = vrb::Matrix::Identity();
+  vrb::Matrix grabStartOffset = vrb::Matrix::Identity();
+  vrb::Vector grabPivot;
+  // Cylinder (curved) window layers take their orientation from VRLayerCylinder::GetRotation(),
+  // not from the scene graph, so the grab rotation has to be applied there too.
+  VRLayerCylinderPtr cylinderLayer;
+  vrb::Matrix cylinderRotationBackup = vrb::Matrix::Identity();
+  bool headLocked = false;
+  vrb::Matrix headLockRelative = vrb::Matrix::Identity(); // screen root relative to the head
   State()
     : mWorldWidthBackup(0)
     , mWorlHeightBackup(0)
@@ -70,6 +86,51 @@ struct VRVideo::State {
     root->AddNode(leftEye);
     if (rightEye) {
       root->AddNode(rightEye);
+    }
+  }
+
+  static vrb::Matrix rotationOnly(const vrb::Matrix& aMatrix) {
+    return aMatrix.Translate(-aMatrix.GetTranslation());
+  }
+
+  bool isQuadProjection() const {
+    return projection == VRVideoProjection::VIDEO_PROJECTION_3D_SIDE_BY_SIDE ||
+           projection == VRVideoProjection::VIDEO_PROJECTION_3D_TOP_BOTTOM ||
+           projection == VRVideoProjection::VIDEO_PROJECTION_FLAT;
+  }
+
+  bool isEquirectLayer() const {
+    return std::dynamic_pointer_cast<VRLayerEquirect>(layer) != nullptr;
+  }
+
+  void applyRoot() {
+    if (root) {
+      root->SetTransform(reorient.PostMultiply(offset));
+    }
+    if (cylinderLayer) {
+      // World-space rotation the user applied: root = G * reorient  =>  G = reorient * offset * reorient^-1
+      const vrb::Matrix world = reorient.PostMultiply(offset).PostMultiply(reorient.AfineInverse());
+      cylinderLayer->SetRotation(rotationOnly(world).PostMultiply(cylinderRotationBackup));
+    }
+    // OpenXR equirect layers take their pose from the reorient pose, not the scene graph.
+    if (auto equirect = std::dynamic_pointer_cast<VRLayerEquirect>(layer)) {
+      equirect->SetPoseOffset(offset);
+    }
+  }
+
+  void applyZoom() {
+    if (auto equirect = std::dynamic_pointer_cast<VRLayerEquirect>(layer)) {
+      equirect->SetZoom(zoom);
+      return;
+    }
+    // Quad projections reuse the window layer: scale its world size around its own centre so the
+    // screen grows/shrinks in place (scaling the transform would only push it away).
+    if (!isQuadProjection()) {
+      return;
+    }
+    VRLayerSurfacePtr windowLayer = window->GetLayer();
+    if (windowLayer && mWorldWidthBackup > 0.0f) {
+      windowLayer->SetWorldSize(mWorldWidthBackup * zoom, mWorlHeightBackup * zoom);
     }
   }
 
@@ -117,6 +178,9 @@ struct VRVideo::State {
         leftEye = createQuadProjection(device::EyeRect(0.0f, 0.0f, 1.0f, 0.5f));
         rightEye = createQuadProjection(device::EyeRect(0.0f, 0.5f, 1.0f, 0.5f));
         break;
+      case VRVideoProjection::VIDEO_PROJECTION_FLAT:
+        leftEye = createQuadProjection(device::EyeRect(0.0f, 0.0f, 1.0f, 1.0f));
+        break;
       case VRVideoProjection::VIDEO_PROJECTION_360:
         leftEye = createSphereProjection(false, device::EyeRect(0.0f, 0.0f, 1.0f, 1.0f));
         break;
@@ -149,6 +213,9 @@ struct VRVideo::State {
         break;
       case VRVideoProjection::VIDEO_PROJECTION_3D_TOP_BOTTOM:
         leftEye = createQuadProjectionLayer(device::EyeRect(0.0f, 0.0f, 1.0f, 0.5f), device::EyeRect(0.0f, 0.5f, 1.0f, 0.5f));
+        break;
+      case VRVideoProjection::VIDEO_PROJECTION_FLAT:
+        leftEye = createQuadProjectionLayer(device::EyeRect(0.0f, 0.0f, 1.0f, 1.0f), device::EyeRect(0.0f, 0.0f, 1.0f, 1.0f));
         break;
       case VRVideoProjection::VIDEO_PROJECTION_360:
         create360ProjectionLayer();
@@ -393,6 +460,10 @@ struct VRVideo::State {
     mUseSameLayerForBothEyesBackup = windowLayer->GetUseSameLayerForBothEyes();
     windowLayer->SetUseSameLayerForBothEyes(false);
     layer = windowLayer;
+    cylinderLayer = std::dynamic_pointer_cast<VRLayerCylinder>(windowLayer);
+    if (cylinderLayer) {
+      cylinderRotationBackup = cylinderLayer->GetRotation();
+    }
 
     vrb::TransformPtr transform = vrb::Transform::Create(create);
     transform->SetTransform(window->GetTransform());
@@ -459,12 +530,139 @@ VRVideo::Exit() {
     device->DeleteLayer(m.layer);
   }
 
+  if (m.cylinderLayer) {
+    m.cylinderLayer->SetRotation(m.cylinderRotationBackup);
+    m.cylinderLayer = nullptr;
+  }
   m.window->SetTextureAspectMode(Widget::TextureAspectMode::None);
 }
 
 void
 VRVideo::SetReorientTransform(const vrb::Matrix& transform) {
-  m.root->SetTransform(transform);
+  m.reorient = transform;
+  m.applyRoot();
+}
+
+void
+VRVideo::BeginGrab(const vrb::Matrix& aControllerTransform, const vrb::Vector& aHeadPosition) {
+  m.grabbing = true;
+  m.grabStartRotation = State::rotationOnly(aControllerTransform);
+  m.grabStartOffset = m.offset;
+  m.grabPivot = aHeadPosition;
+}
+
+void
+VRVideo::UpdateGrab(const vrb::Matrix& aControllerTransform) {
+  if (!m.grabbing) {
+    return;
+  }
+  // Device-space rotation the hand made since the grab started (pointing direction + wrist roll),
+  // applied 1:1 around the head so the screen orbits the viewer and tilts/rolls with the hand.
+  const vrb::Matrix delta = State::rotationOnly(aControllerTransform)
+      .PostMultiply(m.grabStartRotation.AfineInverse());
+  const vrb::Matrix aroundHead = vrb::Matrix::Translation(m.grabPivot)
+      .PostMultiply(delta)
+      .PostMultiply(vrb::Matrix::Translation(-m.grabPivot));
+  // offset lives inside the reoriented space: offset = R^-1 * G * R * offset0
+  m.offset = m.reorient.AfineInverse()
+      .PostMultiply(aroundHead)
+      .PostMultiply(m.reorient)
+      .PostMultiply(m.grabStartOffset);
+  m.applyRoot();
+}
+
+void
+VRVideo::EndGrab(const vrb::Matrix& aHeadTransform) {
+  m.grabbing = false;
+  if (m.headLocked) {
+    // Keep the adjusted placement as the new head-relative one.
+    m.headLockRelative = aHeadTransform.AfineInverse().PostMultiply(m.reorient.PostMultiply(m.offset));
+  }
+}
+
+void
+VRVideo::SetHeadLocked(bool aLocked, const vrb::Matrix& aHeadTransform) {
+  m.headLocked = aLocked;
+  if (!aLocked) {
+    return;
+  }
+  if (m.isQuadProjection()) {
+    // Put the screen straight ahead of the eyes at its current distance, facing them:
+    // world screen = head * T(0,0,-d)  =>  relative root = T(0,0,-d) * W^-1
+    const vrb::Matrix window = m.window->GetTransform();
+    const vrb::Matrix current = m.reorient.PostMultiply(m.offset).PostMultiply(window);
+    float distance = (current.GetTranslation() - aHeadTransform.GetTranslation()).Magnitude();
+    distance = std::max(0.5f, distance);
+    m.headLockRelative = vrb::Matrix::Translation(vrb::Vector(0.0f, 0.0f, -distance))
+        .PostMultiply(window.AfineInverse());
+  } else {
+    // Spheres: centre the front of the video on the gaze.
+    m.headLockRelative = vrb::Matrix::Identity();
+  }
+  UpdateHeadTransform(aHeadTransform);
+}
+
+bool
+VRVideo::IsHeadLocked() const {
+  return m.headLocked;
+}
+
+void
+VRVideo::UpdateHeadTransform(const vrb::Matrix& aHeadTransform) {
+  if (!m.headLocked || m.grabbing) {
+    return;
+  }
+  // root = reorient * offset must equal head * relative
+  m.offset = m.reorient.AfineInverse()
+      .PostMultiply(aHeadTransform)
+      .PostMultiply(m.headLockRelative);
+  m.applyRoot();
+}
+
+bool
+VRVideo::IsGrabbing() const {
+  return m.grabbing;
+}
+
+void
+VRVideo::Zoom(float aFactor) {
+  // Spheres shrink below 1x through equirect2 angles (see OpenXRLayerEquirect); screens both ways.
+  const float minZoom = m.isEquirectLayer() ? 0.3f : 0.08f;
+  m.zoom = std::max(minZoom, std::min(m.zoom * aFactor, 10.0f));
+  m.applyZoom();
+}
+
+const vrb::Matrix&
+VRVideo::GetOffset() const {
+  return m.offset;
+}
+
+float
+VRVideo::GetZoom() const {
+  return m.zoom;
+}
+
+bool
+VRVideo::IsScreenProjection() const {
+  return m.isQuadProjection();
+}
+
+void
+VRVideo::SetPlacement(const vrb::Matrix& aOffset, float aZoom) {
+  m.offset = aOffset;
+  m.zoom = m.isEquirectLayer() ? std::max(0.3f, aZoom) : aZoom;
+  m.applyRoot();
+  m.applyZoom();
+}
+
+void
+VRVideo::ResetPlacement() {
+  m.headLocked = false;
+  m.offset = vrb::Matrix::Identity();
+  m.zoom = 1.0f;
+  m.grabbing = false;
+  m.applyRoot();
+  m.applyZoom();
 }
 
 VRVideoPtr

@@ -38,6 +38,8 @@ public:
     VIDEO_PROJECTION_180_STEREO_TOP_BOTTOM = 5,
     VIDEO_PROJECTION_3D_TOP_BOTTOM = 6,
     VIDEO_PROJECTION_360_STEREO_LEFT_RIGHT = 7,
+    // questvr: plain 2D video on a free-movable, zoomable screen
+    VIDEO_PROJECTION_FLAT = 8,
   };
   static VRVideoPtr Create(vrb::CreationContextPtr aContext,
                            const WidgetPtr& aWindow,
@@ -47,6 +49,22 @@ public:
   vrb::NodePtr GetRoot() const;
   void Exit();
   void SetReorientTransform(const vrb::Matrix& transform);
+  // questvr: grab-to-move (full rotation around the head, incl. tilt and roll) and zoom.
+  void BeginGrab(const vrb::Matrix& aControllerTransform, const vrb::Vector& aHeadPosition);
+  void UpdateGrab(const vrb::Matrix& aControllerTransform);
+  void EndGrab(const vrb::Matrix& aHeadTransform);
+  bool IsGrabbing() const;
+  void Zoom(float aFactor);
+  void ResetPlacement();
+  const vrb::Matrix& GetOffset() const;
+  float GetZoom() const;
+  bool IsScreenProjection() const;
+  void SetPlacement(const vrb::Matrix& aOffset, float aZoom);
+  // Static mode: the screen is centred in view and then follows the head, so it never moves
+  // relative to the eyes.
+  void SetHeadLocked(bool aLocked, const vrb::Matrix& aHeadTransform);
+  bool IsHeadLocked() const;
+  void UpdateHeadTransform(const vrb::Matrix& aHeadTransform);
 protected:
   struct State;
   VRVideo(State& aState, vrb::CreationContextPtr& aContext);

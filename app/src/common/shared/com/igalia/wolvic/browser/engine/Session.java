@@ -450,6 +450,8 @@ public class Session implements WContentBlocking.Delegate, WSession.NavigationDe
         aSession.setPromptDelegate(this);
         aSession.setContentBlockingDelegate(this);
         aSession.setMediaSessionDelegate(mMedia);
+        aSession.setVideoBridgeDelegate(mMedia);
+        mMedia.setBridgeSession(aSession);
         aSession.setHistoryDelegate(this);
         aSession.setSelectionActionDelegate(this);
         aSession.setContentBlockingDelegate(this);
@@ -464,6 +466,8 @@ public class Session implements WContentBlocking.Delegate, WSession.NavigationDe
         aSession.setPermissionDelegate(null);
         aSession.setContentBlockingDelegate(null);
         aSession.setMediaSessionDelegate(null);
+        aSession.setVideoBridgeDelegate(null);
+        mMedia.setBridgeSession(null);
         aSession.setHistoryDelegate(null);
         aSession.setSelectionActionDelegate(null);
         aSession.setContentBlockingDelegate(null);
@@ -1169,11 +1173,12 @@ public class Session implements WContentBlocking.Delegate, WSession.NavigationDe
         if (aSession == mState.mSession) {
             Log.d(LOGTAG, "Testing for UA override");
 
-            String userAgentOverride = sUserAgentOverride.lookupOverride(uri);
-
             // Set the User-Agent according to the current UA settings
             // unless we are in Desktop mode, which uses its own User-Agent value.
             int mode = mState.mSettings.getUserAgentMode();
+            // questvr: the per-site override list spoofs the old Oculus Browser (Chrome) UA, which makes
+            // some sites serve Chrome-only Quest players that break in Gecko. Never apply it.
+            String userAgentOverride = null;
             if (userAgentOverride == null) {
                 userAgentOverride = mState.mSession.getDefaultUserAgent(mode);
             }

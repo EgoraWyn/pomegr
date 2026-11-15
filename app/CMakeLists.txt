@@ -131,7 +131,8 @@ if(OPENXR)
     )
 endif()
 
-if(OCULUSVR)
+# questvr: only bundle the Meta Platform SDK when it is present (Igalia-only third_party repo)
+if(OCULUSVR AND EXISTS ${CMAKE_SOURCE_DIR}/../third_party/OVRPlatformSDK/Android/libs/${ANDROID_ABI}/libovrplatformloader.so)
 include_directories(${CMAKE_SOURCE_DIR}/../third_party/OVRPlatformSDK/Include)
 add_custom_command(TARGET native-lib POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy

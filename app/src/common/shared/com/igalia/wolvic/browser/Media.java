@@ -9,7 +9,7 @@ import com.igalia.wolvic.utils.SystemUtils;
 
 import java.util.concurrent.CopyOnWriteArrayList;
 
-public class Media implements WMediaSession.Delegate {
+public class Media implements WMediaSession.Delegate, WSession.VideoBridgeDelegate {
     private static final String LOGTAG = SystemUtils.createLogtag(Media.class);
     private boolean mIsFullscreen = false;
     private @Nullable
@@ -27,6 +27,10 @@ public class Media implements WMediaSession.Delegate {
     private ResizeDelegate mResizeDelegate;
     private VideoAvailabilityListener mAvailabilityDelegate;
     private long mFeatures = 0;
+    // questvr: direct <video> control through the video bridge extension, used when available
+    private @Nullable WSession mBridgeSession;
+    private boolean mBridgeConnected = false;
+    private @Nullable WSession mLastSession;
 
     public Media() {
         mMediaListeners = new CopyOnWriteArrayList<>();
@@ -53,15 +57,15 @@ public class Media implements WMediaSession.Delegate {
     }
 
     public boolean canPlay() {
-        return (mFeatures & WMediaSession.Feature.PLAY) != 0;
+        return useBridge() || (mFeatures & WMediaSession.Feature.PLAY) != 0;
     }
 
     public boolean canPause() {
-        return (mFeatures & WMediaSession.Feature.PAUSE) != 0;
+        return useBridge() || (mFeatures & WMediaSession.Feature.PAUSE) != 0;
     }
 
     public boolean canSeek() {
-        return (mFeatures & WMediaSession.Feature.SEEK_TO) != 0;
+        return useBridge() || (mFeatures & WMediaSession.Feature.SEEK_TO) != 0;
     }
 
     public boolean canSkipAd() {  return (mFeatures & WMediaSession.Feature.SKIP_AD) != 0; };
@@ -94,45 +98,78 @@ public class Media implements WMediaSession.Delegate {
         return mIsMuted;
     }
 
+    public void setBridgeSession(@Nullable WSession aSession) {
+        mBridgeSession = aSession;
+        mBridgeConnected = false;
+    }
+
+    private boolean useBridge() {
+        return mBridgeSession != null && mBridgeConnected;
+    }
+
     public void seek(double aTime) {
+       if (useBridge() && mBridgeSession.videoBridgeSeek(aTime)) {
+           mCurrentTime = aTime;
+           return;
+       }
        if (mMediaSession != null) {
            mMediaSession.seekTo(aTime, true);
        }
     }
 
     public void seekForward() {
+        if (useBridge()) {
+            seek(mDuration > 0 ? Math.min(mDuration, mCurrentTime + 10) : mCurrentTime + 10);
+            return;
+        }
         if (mMediaSession != null) {
             mMediaSession.seekForward();
         }
     }
 
     public void seekBackward() {
+        if (useBridge()) {
+            seek(Math.max(0, mCurrentTime - 10));
+            return;
+        }
         if (mMediaSession != null) {
             mMediaSession.seekBackward();
         }
     }
 
     public void play() {
+        if (useBridge() && mBridgeSession.videoBridgePlay()) {
+            return;
+        }
         if (mMediaSession != null) {
             mMediaSession.play();
         }
     }
 
     public void pause() {
+        if (useBridge() && mBridgeSession.videoBridgePause()) {
+            return;
+        }
         if (mMediaSession != null) {
             mMediaSession.pause();
         }
     }
 
     public void setVolume(double aVolume) {
-        // TODO: mMediaSession doesn't seem to have a way to set volume. Should we change system volume instead?
+        if (useBridge() && mBridgeSession.videoBridgeSetVolume(aVolume)) {
+            mVolume = aVolume;
+        }
     }
 
     public boolean canCtrlVolume() {
-        return mMediaSession != null && mMediaSession.canCtrlVolume();
+        return useBridge() || (mMediaSession != null && mMediaSession.canCtrlVolume());
     }
 
     public void setMuted(boolean aIsMuted) {
+        if (useBridge() && mBridgeSession.videoBridgeSetMuted(aIsMuted)) {
+            mIsMuted = aIsMuted;
+            return;
+        }
         if (mMediaSession != null) {
             mMediaSession.muteAudio(aIsMuted);
             mIsMuted = aIsMuted;
@@ -155,8 +192,39 @@ public class Media implements WMediaSession.Delegate {
 
     // MediaSession
 
+    // questvr: VideoBridgeDelegate. Feeds the same listeners as the Media Session callbacks.
+    @Override
+    public void onVideoState(double position, double duration, boolean paused, boolean ended,
+                             double playbackRate, double volume, boolean muted) {
+        mBridgeConnected = true;
+        final boolean wasPlaying = mPlaying;
+        mCurrentTime = position;
+        if (duration > 0) {
+            mDuration = duration;
+        }
+        mPlaying = !paused;
+        mEnded = ended;
+        mPlaybackRate = playbackRate;
+        mVolume = volume;
+        mIsMuted = muted;
+        final WSession session = mLastSession != null ? mLastSession : mBridgeSession;
+        final WMediaSession.PositionState state =
+                new WMediaSession.PositionState(mDuration, mCurrentTime, mPlaybackRate);
+        mMediaListeners.forEach(listener -> {
+            listener.onPositionState(session, mMediaSession, state);
+            if (wasPlaying != mPlaying) {
+                if (mPlaying) {
+                    listener.onPlay(session, mMediaSession);
+                } else {
+                    listener.onPause(session, mMediaSession);
+                }
+            }
+        });
+    }
+
     @Override
     public void onActivated(@NonNull WSession session, @NonNull WMediaSession mediaSession) {
+        mLastSession = session;
         mMediaSession = mediaSession;
         mMediaListeners.forEach(listener -> listener.onActivated(session, mediaSession));
         if (mAvailabilityDelegate != null) {
@@ -212,6 +280,11 @@ public class Media implements WMediaSession.Delegate {
 
     @Override
     public void onPositionState(@NonNull WSession session, @NonNull WMediaSession mediaSession, @NonNull WMediaSession.PositionState state) {
+        if (mBridgeConnected) {
+            // questvr: the video bridge reports the real element; page/helper Media Session
+            // positions arriving in between made the timeline jump back and forth.
+            return;
+        }
         mCurrentTime = state.position;
         mPlaybackRate = state.playbackRate;
         mDuration = state.duration;

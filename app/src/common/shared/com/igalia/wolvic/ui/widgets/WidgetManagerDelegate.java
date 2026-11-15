@@ -106,6 +106,10 @@ public interface WidgetManagerDelegate {
     void updateKeyboardDictionary();
     void showVRVideo(int aWindowHandle, @VideoProjectionMenuWidget.VideoProjectionFlags int aVideoProjection);
     void hideVRVideo();
+    // questvr
+    default void toggleVRVideoStatic() {}
+    default void resetVRVideoPlacement() {}
+    default void toggleVRBarLock() {}
     void togglePassthrough();
     boolean isPassthroughEnabled();
     boolean isPassthroughSupported();

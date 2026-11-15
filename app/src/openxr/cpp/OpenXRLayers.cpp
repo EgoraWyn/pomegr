@@ -1,4 +1,5 @@
 #include "OpenXRLayers.h"
+#include <algorithm>
 #include "vrb/RenderContext.h"
 
 namespace crow {
@@ -188,8 +189,17 @@ OpenXRLayerEquirect::Init(JNIEnv * aEnv, XrSession session, vrb::RenderContextPt
 
   for (auto& xrLayer: xrLayers)
     xrLayer = { XR_TYPE_COMPOSITION_LAYER_EQUIRECT_KHR };
+  supportsEquirect2 = OpenXRExtensions::IsExtensionSupported(XR_KHR_COMPOSITION_LAYER_EQUIRECT2_EXTENSION_NAME);
 
   OpenXRLayerBase<VRLayerEquirectPtr, XrCompositionLayerEquirectKHR>::Init(aEnv, session, aContext);
+}
+
+const XrCompositionLayerBaseHeader*
+OpenXRLayerEquirect::Header(uint32_t aIndex) const {
+  if (useEquirect2 && aIndex < xrLayers2.size()) {
+    return reinterpret_cast<const XrCompositionLayerBaseHeader*>(&xrLayers2[aIndex]);
+  }
+  return OpenXRLayerBase<VRLayerEquirectPtr, XrCompositionLayerEquirectKHR>::Header(aIndex);
 }
 
 void
@@ -215,7 +225,8 @@ OpenXRLayerEquirect::Update(XrSpace aSpace, const XrPosef &aReorientPose, XrSwap
   const uint numXRLayers = GetNumXRLayers();
   for (int i = 0; i < numXRLayers; ++i) {
     device::Eye eye = i == 0 ? device::Eye::Left : device::Eye::Right;
-    xrLayers[i].pose = aReorientPose;
+    // questvr: reorient pose plus the user's grab offset (rotation only matters for an infinite sphere)
+    xrLayers[i].pose = MatrixToXrPose(XrPoseToMatrix(aReorientPose).PostMultiply(layer->GetPoseOffset()));
     xrLayers[i].eyeVisibility = GetEyeVisibility(i);
     // Map surface and rect
     device::EyeRect rect = layer->GetTextureRect(eye);
@@ -229,10 +240,61 @@ OpenXRLayerEquirect::Update(XrSpace aSpace, const XrPosef &aReorientPose, XrSwap
     // Map video projection UV transform
     const vrb::Vector scale = layer->GetUVTransform(eye).GetScale();
     const vrb::Vector translation = layer->GetUVTransform(eye).GetTranslation();
-    xrLayers[i].scale.x = scale.x();
-    xrLayers[i].scale.y = scale.y();
-    xrLayers[i].bias.x = translation.x();
-    xrLayers[i].bias.y = translation.y();
+    // questvr: magnify around the texel shown at the centre of the view: tex = c + (s*u + b - c) / zoom
+    const float zoom = std::max(1.0f, layer->GetZoom());
+    const float cx = scale.x() * 0.5f + translation.x();
+    const float cy = scale.y() * 0.5f + translation.y();
+    xrLayers[i].scale.x = scale.x() / zoom;
+    xrLayers[i].scale.y = scale.y() / zoom;
+    xrLayers[i].bias.x = cx + (translation.x() - cx) / zoom;
+    xrLayers[i].bias.y = cy + (translation.y() - cy) / zoom;
+
+    // questvr: zoomed out -> equirect2 with the same texture region over smaller angles.
+    // v1 samples the sub-image at uv' = s*uv + b, so the visible texture range per axis is
+    // [b, b+s] clipped to [0,1], and it covers the parameter range (t-b)/s of the full sphere.
+    useEquirect2 = supportsEquirect2 && layer->GetZoom() < 0.999f;
+    if (useEquirect2) {
+      if (xrLayers2.size() != xrLayers.size()) {
+        xrLayers2.resize(xrLayers.size());
+      }
+      const float outZoom = std::max(0.05f, layer->GetZoom());
+      auto axis = [](float s, float b, float& t0, float& t1, float& p0, float& p1) {
+        t0 = std::clamp(b, 0.0f, 1.0f);
+        t1 = std::clamp(b + s, 0.0f, 1.0f);
+        p0 = s != 0.0f ? (t0 - b) / s : 0.0f;
+        p1 = s != 0.0f ? (t1 - b) / s : 1.0f;
+      };
+      float tx0, tx1, px0, px1, ty0, ty1, py0, py1;
+      axis(scale.x(), translation.x(), tx0, tx1, px0, px1);
+      axis(scale.y(), translation.y(), ty0, ty1, py0, py1);
+
+      XrCompositionLayerEquirect2KHR& l2 = xrLayers2[i];
+      l2 = { XR_TYPE_COMPOSITION_LAYER_EQUIRECT2_KHR };
+      // Android-surface swapchains are upside down for the compositor; v1 gets this image-layout
+      // struct pushed a few lines below, equirect2 needs it explicitly.
+      l2.next = nullptr;
+#if defined(OCULUSVR) || defined(PFDMXR)
+      if (mLayerImageLayout != XR_NULL_HANDLE)
+        l2.next = (const void*)mLayerImageLayout;
+#endif
+      l2.layerFlags = xrLayers[i].layerFlags;
+      l2.space = xrLayers[i].space;
+      l2.eyeVisibility = xrLayers[i].eyeVisibility;
+      l2.pose = xrLayers[i].pose;
+      l2.radius = 0;
+      l2.subImage = xrLayers[i].subImage;
+      XrRect2Di& r = l2.subImage.imageRect;
+      const int32_t w = r.extent.width;
+      const int32_t h = r.extent.height;
+      r.offset.x += (int32_t)(tx0 * (float)w);
+      r.offset.y += (int32_t)(ty0 * (float)h);
+      r.extent.width = std::max(1, (int32_t)((tx1 - tx0) * (float)w));
+      r.extent.height = std::max(1, (int32_t)((ty1 - ty0) * (float)h));
+      l2.centralHorizontalAngle = std::min((float)(2.0 * M_PI), (float)(2.0 * M_PI) * (px1 - px0) * outZoom);
+      const float halfVertical = std::min((float)(M_PI * 0.5), (float)M_PI * (py1 - py0) * outZoom * 0.5f);
+      l2.upperVerticalAngle = halfVertical;
+      l2.lowerVerticalAngle = -halfVertical;
+    }
 
 #if defined(OCULUSVR) || defined(PFDMXR)
     if (mLayerImageLayout != XR_NULL_HANDLE)

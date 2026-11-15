@@ -108,7 +108,7 @@ android {
     namespace = 'com.igalia.wolvic'
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.igalia.wolvic"
+        applicationId = "com.questvr.browser" // questvr: own package id, installs alongside Wolvic
         minSdk = 26
         targetSdk = 34
         versionCode = generatedVersionCode
@@ -121,7 +121,7 @@ android {
         buildConfigField "Boolean", "FXA_USE_CHINA_SERVER", "false"
         buildConfigField "String[]", "SPEECH_SERVICES", "{ com.igalia.wolvic.speech.SpeechServices.VOSK }"
         buildConfigField "Boolean", "SUPPORTS_SYSTEM_NOTIFICATIONS", "false"
-        buildConfigField "Float", "DEFAULT_DENSITY", "1.25f"
+        buildConfigField "Float", "DEFAULT_DENSITY", "1.875f" // questvr: see PageZoomLevels.DEFAULT_LEVEL
         buildConfigField "Float", "DEFAULT_WINDOW_DISTANCE", "0.0f"
         buildConfigField "Boolean", "USE_SOUNDPOOL", "true"
         buildConfigField 'String', 'ANNOUNCEMENTS_ENDPOINT', '"https://igalia.github.io/wolvic/announcements.json"'
@@ -130,8 +130,8 @@ android {
         buildConfigField 'String', 'OTEL_ENDPOINT', '""'
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        resValue 'string', 'app_name', 'Wolvic'
-        resValue 'string', 'HOMEPAGE_URL', "https://wolvic.com/start"
+        resValue 'string', 'app_name', 'QuestVR Browser'
+        resValue 'string', 'HOMEPAGE_URL', "about:blank"
         externalNativeBuild {
             cmake {
                 cppFlags "-fexceptions -frtti -Werror" +
@@ -157,7 +157,7 @@ android {
     }
 
     base {
-        archivesName = "Wolvic"
+        archivesName = "QuestVRBrowser"
     }
 
     compileOptions {
@@ -194,7 +194,6 @@ android {
             shrinkResources = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig = getUseDebugSigningOnRelease() ? debug.signingConfig : release.signingConfig
-            buildConfigField 'String', 'OTEL_ENDPOINT', "\"${getOtelEndpoint()}\""
         }
         debug {
             applicationIdSuffix = getDevApplicationIdSuffix()
@@ -252,7 +251,8 @@ android {
             externalNativeBuild {
                 cmake {
                     cppFlags "-DOCULUSVR -DOPENXR"
-                    arguments "-DVR_SDK_EXTRA_LIB=ovrplatform-lib", "-DOCULUSVR=ON", "-DOPENXR=ON"
+                    // questvr: Meta Platform SDK only needed for metaStore entitlement checks; not linked in generic builds
+                    arguments "-DOCULUSVR=ON", "-DOPENXR=ON"
                 }
             }
             manifestPlaceholders = [ headtrackingRequired:"false", permissionToRemove:"android.permission.RECEIVE_BOOT_COMPLETED" ]
@@ -758,27 +758,7 @@ dependencies {
     // openwnn (bundled because it is not published outside of JCenter, which is deprecated)
     implementation fileTree(dir: "${project.rootDir}/libs/openwnn/", include: ['*.aar'])
 
-    // OpenTelemetry
-    implementation platform(libs.opentelemetry.android.bom)
-    implementation platform(libs.opentelemetry.bom)
-    // android-agent provides the SessionManager that fills in session.id. Its other transitive
-    // instrumentations are excluded so they are not auto-discovered (they add signals we don't want).
-    implementation(libs.opentelemetry.android.agent) {
-        ['fragment', 'network', 'slowrendering', 'startup', 'screen-orientation'].each {
-            exclude group: 'io.opentelemetry.android.instrumentation', module: it
-        }
-    }
-    implementation libs.opentelemetry.android.agent.api
-    implementation libs.opentelemetry.android.session
-    compileOnly libs.opentelemetry.android.services
-    implementation libs.opentelemetry.android.core
-    implementation libs.opentelemetry.android.instrumentation.api
-    implementation libs.opentelemetry.android.instrumentation.activity
-    implementation libs.opentelemetry.android.instrumentation.anr
-    implementation libs.opentelemetry.android.instrumentation.crash
-    implementation libs.opentelemetry.android.instrumentation.sessions
-    implementation libs.opentelemetry.exporter.logging
-    implementation libs.opentelemetry.exporter.otlp
+    // questvr: OpenTelemetry removed
     coreLibraryDesugaring libs.desugar.jdk.libs
 }
 

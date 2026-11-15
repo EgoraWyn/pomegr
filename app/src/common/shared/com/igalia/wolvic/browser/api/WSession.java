@@ -2837,6 +2837,35 @@ public interface WSession {
     int getCurrentZoomLevel();
 
     /**
+     * questvr: direct control of the page's active &lt;video&gt; element (see VideoBridgeController).
+     * Engines without a bridge keep the defaults and the player falls back to the Media Session API.
+     */
+    interface VideoBridgeDelegate {
+        @UiThread
+        void onVideoState(double position, double duration, boolean paused, boolean ended,
+                          double playbackRate, double volume, boolean muted);
+    }
+
+    @UiThread
+    default void setVideoBridgeDelegate(@Nullable VideoBridgeDelegate delegate) {}
+
+    /** @return true when a page video is connected and the command was sent. */
+    @UiThread
+    default boolean videoBridgeSeek(double seconds) { return false; }
+
+    @UiThread
+    default boolean videoBridgePlay() { return false; }
+
+    @UiThread
+    default boolean videoBridgePause() { return false; }
+
+    @UiThread
+    default boolean videoBridgeSetVolume(double volume) { return false; }
+
+    @UiThread
+    default boolean videoBridgeSetMuted(boolean muted) { return false; }
+
+    /**
      * Get the PanZoomController instance for this session.
      *
      * @return PanZoomController instance.

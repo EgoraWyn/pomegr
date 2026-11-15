@@ -109,6 +109,7 @@ struct DeviceDelegateOpenXR::State {
   std::optional<XrPosef> firstPose;
   bool mHandTrackingSupported = false;
   std::vector<float> refreshRates;
+  bool videoPlayback = false;
   bool reorientRequested { false };
   OpenXRLayerPassthroughPtr passthroughLayer { nullptr };
   PassthroughStrategyPtr passthroughStrategy;
@@ -190,6 +191,13 @@ struct DeviceDelegateOpenXR::State {
     }
     if (OpenXRExtensions::IsExtensionSupported(XR_FB_COMPOSITION_LAYER_IMAGE_LAYOUT_EXTENSION_NAME)) {
       extensions.push_back(XR_FB_COMPOSITION_LAYER_IMAGE_LAYOUT_EXTENSION_NAME);
+    }
+    // questvr: compositor-side supersampling/sharpening for surface layers (pages and video)
+    if (OpenXRExtensions::IsExtensionSupported(XR_FB_COMPOSITION_LAYER_SETTINGS_EXTENSION_NAME)) {
+      extensions.push_back(XR_FB_COMPOSITION_LAYER_SETTINGS_EXTENSION_NAME);
+      if (OpenXRExtensions::IsExtensionSupported(XR_META_AUTOMATIC_LAYER_FILTER_EXTENSION_NAME)) {
+        extensions.push_back(XR_META_AUTOMATIC_LAYER_FILTER_EXTENSION_NAME);
+      }
     }
 #endif
     if (OpenXRExtensions::IsExtensionSupported(XR_KHR_COMPOSITION_LAYER_COLOR_SCALE_BIAS_EXTENSION_NAME))
@@ -759,6 +767,11 @@ struct DeviceDelegateOpenXR::State {
       default:
         suggestedRefreshRate = 60.0;
         break;
+    }
+    // questvr: 120 Hz is an exact multiple of 24, 30 and 60 fps video, so it removes the judder
+    // that 90 Hz gives every common frame rate. Falls back to the highest rate available.
+    if (videoPlayback) {
+      suggestedRefreshRate = 120.0;
     }
 
     // Selects the first available refresh rate equal or higher than the desired one. Note that
@@ -1598,6 +1611,16 @@ DeviceDelegateOpenXR::DrawHandMesh(const uint32_t aControllerIndex, const vrb::C
   if (!m.handMeshRenderer)
     return;
   m.handMeshRenderer->Draw(aControllerIndex, aCamera);
+}
+
+void DeviceDelegateOpenXR::SetVideoPlayback(const bool aPlaying) {
+  if (m.videoPlayback == aPlaying) {
+    return;
+  }
+  m.videoPlayback = aPlaying;
+  if (m.session != XR_NULL_HANDLE) {
+    m.UpdateDisplayRefreshRate();
+  }
 }
 
 void DeviceDelegateOpenXR::SetHitDistance(const float distance) {

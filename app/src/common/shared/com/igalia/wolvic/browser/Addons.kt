@@ -41,6 +41,24 @@ import java.util.concurrent.TimeUnit
 
 private const val DAY_IN_MINUTES = 24 * 60L
 
+// questvr: extensions installed by default on first run (and allowed in private windows).
+// If the user uninstalls one later it is not reinstalled.
+object DefaultAddons {
+    const val UBLOCK_ORIGIN_ID = "uBlock0@raymondhill.net"
+    const val UBLOCK_ORIGIN_URL = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi"
+    private const val PREFS = "questvr_default_addons"
+    private const val KEY_UBO_DONE = "ubo_installed_once"
+
+    // Install prompts for these IDs are auto-approved (see WolvicWebExtensionRuntime).
+    @Volatile var pendingAutoInstallIds: Set<String> = emptySet()
+
+    fun isDone(context: Context) =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY_UBO_DONE, false)
+
+    fun markDone(context: Context) =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY_UBO_DONE, true).apply()
+}
+
 class Addons(val context: Context, private val sessionStore: SessionStore) {
 
     interface AddonsListener {
@@ -117,11 +135,37 @@ class Addons(val context: Context, private val sessionStore: SessionStore) {
                     },
                     onExtensionsLoaded = { extensions ->
                         addonUpdater.registerForFutureUpdates(extensions)
+                        ensureDefaultAddons(extensions.map { it.id })
                     },
                     onUpdatePermissionRequest = addonUpdater::onUpdatePermissionRequest
             )
         } catch (e: UnsupportedOperationException) {
             Logger.error("Failed to initialize web extension support", e)
+        }
+    }
+
+    private fun ensureDefaultAddons(installedIds: List<String>) {
+        if (DefaultAddons.isDone(context)) return
+        if (installedIds.contains(DefaultAddons.UBLOCK_ORIGIN_ID)) {
+            DefaultAddons.markDone(context)
+            return
+        }
+        Handler(Looper.getMainLooper()).post {
+            DefaultAddons.pendingAutoInstallIds = setOf(DefaultAddons.UBLOCK_ORIGIN_ID)
+            addonManager.installAddon(DefaultAddons.UBLOCK_ORIGIN_URL,
+                InstallationMethod.MANAGER,
+                { addon: Addon ->
+                    DefaultAddons.pendingAutoInstallIds = emptySet()
+                    DefaultAddons.markDone(context)
+                    Logger.info("questvr: installed default add-on ${addon.id}")
+                    setAddonAllowedInPrivateBrowsing(addon, true)
+                    notifyListeners()
+                },
+                { throwable: Throwable ->
+                    DefaultAddons.pendingAutoInstallIds = emptySet()
+                    // Not marked done: retried on next launch (e.g. no network on first run).
+                    Logger.error("questvr: default add-on install failed", throwable)
+                })
         }
     }
 

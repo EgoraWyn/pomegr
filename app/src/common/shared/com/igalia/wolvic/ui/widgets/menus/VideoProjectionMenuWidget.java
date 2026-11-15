@@ -22,7 +22,7 @@ public class VideoProjectionMenuWidget extends MenuWidget {
     @IntDef(value = { VIDEO_PROJECTION_NONE, VIDEO_PROJECTION_3D_SIDE_BY_SIDE, VIDEO_PROJECTION_360,
                       VIDEO_PROJECTION_360_STEREO, VIDEO_PROJECTION_180,
                       VIDEO_PROJECTION_180_STEREO_LEFT_RIGHT, VIDEO_PROJECTION_180_STEREO_TOP_BOTTOM,
-                      VIDEO_PROJECTION_3D_TOP_BOTTOM, VIDEO_PROJECTION_360_STEREO_LEFT_RIGHT })
+                      VIDEO_PROJECTION_3D_TOP_BOTTOM, VIDEO_PROJECTION_360_STEREO_LEFT_RIGHT, VIDEO_PROJECTION_FLAT })
     public @interface VideoProjectionFlags {}
 
     public static final int VIDEO_PROJECTION_NONE = -1;
@@ -34,6 +34,11 @@ public class VideoProjectionMenuWidget extends MenuWidget {
     public static final int VIDEO_PROJECTION_180_STEREO_TOP_BOTTOM = 5;
     public static final int VIDEO_PROJECTION_3D_TOP_BOTTOM = 6;
     public static final int VIDEO_PROJECTION_360_STEREO_LEFT_RIGHT = 7;
+    // questvr: 2D video on a free-movable (grip) and zoomable (thumbstick) screen
+    public static final int VIDEO_PROJECTION_FLAT = 8;
+    // questvr: menu actions (not projections)
+    public static final int VIDEO_ACTION_TOGGLE_STATIC = 100;
+    public static final int VIDEO_ACTION_RESET_PLACEMENT = 101;
 
     public interface Delegate {
         void onVideoProjectionClick(@VideoProjectionFlags int aProjection);
@@ -94,7 +99,14 @@ public class VideoProjectionMenuWidget extends MenuWidget {
     private void createMenuItems() {
         mItems = new ArrayList<>();
 
-        mItems.add(new ProjectionMenuItem(VIDEO_PROJECTION_NONE, getContext().getString(R.string.video_mode_2d),
+        // questvr: actions on the current screen
+        mItems.add(new MenuItem(getContext().getString(R.string.video_action_static),
+                R.drawable.ic_icon_videoplayback_2d, () -> handleAction(VIDEO_ACTION_TOGGLE_STATIC)));
+        mItems.add(new MenuItem(getContext().getString(R.string.video_action_reset_placement),
+                R.drawable.ic_icon_reload, () -> handleAction(VIDEO_ACTION_RESET_PLACEMENT)));
+
+        // questvr: "2D" is the movable/zoomable screen; there is no separate locked 2D mode any more
+        mItems.add(new ProjectionMenuItem(VIDEO_PROJECTION_FLAT, getContext().getString(R.string.video_mode_2d),
                 R.drawable.ic_icon_videoplayback_2d));
 
         mItems.add(new ProjectionMenuItem(VIDEO_PROJECTION_3D_SIDE_BY_SIDE, getContext().getString(R.string.video_mode_3d_side),
@@ -128,6 +140,12 @@ public class VideoProjectionMenuWidget extends MenuWidget {
         mWidgetPlacement.height += mBorderWidth * 2;
     }
 
+    private void handleAction(int aAction) {
+        if (mDelegate != null) {
+            mDelegate.onVideoProjectionClick(aAction);
+        }
+    }
+
     private void handleClick(@VideoProjectionFlags int aVideoProjection) {
         mSelectedProjection = aVideoProjection;
         if (mDelegate != null) {
@@ -142,7 +160,7 @@ public class VideoProjectionMenuWidget extends MenuWidget {
     public void setSelectedProjection(@VideoProjectionFlags int aProjection) {
         mSelectedProjection = aProjection;
         int index = IntStream.range(0, mItems.size())
-                .filter(i -> ((ProjectionMenuItem)mItems.get(i)).projection == aProjection)
+                .filter(i -> mItems.get(i) instanceof ProjectionMenuItem && ((ProjectionMenuItem)mItems.get(i)).projection == aProjection)
                 .findFirst()
                 .orElse(-1);
         setSelectedItem(index);

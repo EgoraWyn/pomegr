@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- questvr: main/AndroidManifest.xml removes WAKE_LOCK, but GeckoView takes a wake lock when
+         media starts playing (GeckoAppShell.setWakeLockState). Without the permission Android throws
+         a SecurityException and the Gecko main thread crashes (SIGSEGV in libxul) on every video play. -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" tools:node="replace"/>
+</manifest>

@@ -47,6 +47,9 @@ public class SystemUtils {
     private static final String CRASH_STATS_URL = "https://crash-stats.mozilla.com/report/index/";
 
     private static void sendCrashFiles(@NonNull Context context, @NonNull final String aDumpFile, @NonNull final String aExtraFile) {
+        // questvr: crash reports are never uploaded. Dumps stay on the device for local debugging.
+        Log.w(LOGTAG, "Crash dump kept locally, not uploaded: " + aDumpFile);
+        if (true) return;
         ((VRBrowserApplication)context.getApplicationContext()).getExecutors().backgroundThread().post(() -> {
             try {
                 WRuntime runtime = EngineProvider.INSTANCE.getOrCreateRuntime(context);

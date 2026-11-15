@@ -3,13 +3,18 @@
 
     <application android:name=".VRBrowserApplication">
         <activity android:name=".VRBrowserActivity">
+            <!-- questvr: Quest-only fork. Register as an immersive VR app (like the release/store
+                 build) instead of LAUNCHER/MULTIWINDOW_LAUNCHER, which made Horizon OS treat the
+                 debug build as a 2D panel app. -->
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-                <category android:name="android.intent.category.MULTIWINDOW_LAUNCHER"/>
+                <category android:name="android.intent.category.INFO" />
+                <category android:name="com.oculus.intent.category.VR" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.APP_BROWSER" />
                 <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.INFO" />
             </intent-filter>
         </activity>
     </application>

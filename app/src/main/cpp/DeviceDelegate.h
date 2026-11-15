@@ -130,6 +130,7 @@ public:
                               const vrb::GroupPtr& aRoot, const bool aEnabled, const bool leftHanded) {};
   virtual void DrawHandMesh(const uint32_t aControllerIndex, const vrb::Camera&) {};
   virtual void SetHitDistance(const float) {};
+  virtual void SetVideoPlayback(const bool) {}; // questvr: lets the device pick a video-friendly refresh rate
   enum class PointerMode {
     TRACKED_POINTER,
     TRACKED_EYE

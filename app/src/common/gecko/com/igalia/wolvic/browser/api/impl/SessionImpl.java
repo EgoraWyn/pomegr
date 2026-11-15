@@ -39,6 +39,8 @@ public class SessionImpl implements WSession {
     private TextInputImpl mTextInput;
     private PanZoomControllerImpl mPanZoomController;
     private PageZoomController mPageZoomController;
+    private VideoBridgeController mVideoBridgeController;
+    private WSession.VideoBridgeDelegate mVideoBridgeDelegate;
     private Method mGeckoLocationMethod;
     private UrlUtilsVisitor mUrlUtilsVisitor;
 
@@ -100,6 +102,9 @@ public class SessionImpl implements WSession {
         mSession.open(((RuntimeImpl)runtime).getGeckoRuntime());
         mPageZoomController = ((RuntimeImpl)runtime).getPageZoomController();
         mPageZoomController.attach(this);
+        mVideoBridgeController = ((RuntimeImpl)runtime).getVideoBridgeController();
+        mVideoBridgeController.attach(this);
+        mVideoBridgeController.setDelegate(this, mVideoBridgeDelegate);
     }
 
     @Override
@@ -112,6 +117,10 @@ public class SessionImpl implements WSession {
         if (mPageZoomController != null) {
             mPageZoomController.detach(this);
             mPageZoomController = null;
+        }
+        if (mVideoBridgeController != null) {
+            mVideoBridgeController.detach(this);
+            mVideoBridgeController = null;
         }
         mSession.close();
     }
@@ -231,6 +240,34 @@ public class SessionImpl implements WSession {
     public WTextInput getTextInput() {
         return mTextInput;
     }
+
+    @Override
+    public void setVideoBridgeDelegate(@Nullable WSession.VideoBridgeDelegate delegate) {
+        mVideoBridgeDelegate = delegate;
+        if (mVideoBridgeController != null) {
+            mVideoBridgeController.setDelegate(this, delegate);
+        }
+    }
+
+    private boolean sendVideoCommand(String cmd, String key, Object value) {
+        return mVideoBridgeController != null &&
+                mVideoBridgeController.send(this, VideoBridgeController.command(cmd, key, value));
+    }
+
+    @Override
+    public boolean videoBridgeSeek(double seconds) { return sendVideoCommand("seek", "t", seconds); }
+
+    @Override
+    public boolean videoBridgePlay() { return sendVideoCommand("play", null, null); }
+
+    @Override
+    public boolean videoBridgePause() { return sendVideoCommand("pause", null, null); }
+
+    @Override
+    public boolean videoBridgeSetVolume(double volume) { return sendVideoCommand("volume", "v", volume); }
+
+    @Override
+    public boolean videoBridgeSetMuted(boolean muted) { return sendVideoCommand("mute", "muted", muted); }
 
     @Override
     public void pageZoomIn() {

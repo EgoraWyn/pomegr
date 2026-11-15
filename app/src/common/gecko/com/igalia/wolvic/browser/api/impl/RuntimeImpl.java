@@ -38,6 +38,7 @@ public class RuntimeImpl implements WRuntime {
     private WebExtensionControllerImpl mWebExtensionController;
     private GeckoWebExecutor mExecutor;
     private PageZoomController mPageZoomController;
+    private VideoBridgeController mVideoBridgeController;
 
     public RuntimeImpl(Context ctx, WRuntimeSettings settings) {
         mContext = ctx;
@@ -76,6 +77,11 @@ public class RuntimeImpl implements WRuntime {
         mWebExtensionController = new WebExtensionControllerImpl(mRuntime);
         mExecutor = new GeckoWebExecutor(mRuntime);
         mPageZoomController = new PageZoomController(ctx, mRuntime);
+        mVideoBridgeController = new VideoBridgeController(mRuntime);
+    }
+
+    VideoBridgeController getVideoBridgeController() {
+        return mVideoBridgeController;
     }
 
     GeckoRuntime getGeckoRuntime() {

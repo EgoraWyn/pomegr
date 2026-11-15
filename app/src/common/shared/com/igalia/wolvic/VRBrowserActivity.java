@@ -68,7 +68,6 @@ import com.igalia.wolvic.input.MotionEventGenerator;
 import com.igalia.wolvic.search.SearchEngineWrapper;
 import com.igalia.wolvic.speech.SpeechRecognizer;
 import com.igalia.wolvic.speech.SpeechServices;
-import com.igalia.wolvic.telemetry.OpenTelemetry;
 import com.igalia.wolvic.telemetry.TelemetryService;
 import com.igalia.wolvic.ui.OffscreenDisplay;
 import com.igalia.wolvic.ui.adapters.Language;
@@ -300,9 +299,7 @@ public class VRBrowserActivity extends PlatformActivity implements WidgetManager
         SettingsStore.getInstance(getBaseContext()).setPid(Process.myPid());
         ((VRBrowserApplication)getApplication()).onActivityCreate(this);
 
-        if (!DeviceType.isHVRBuild() && SettingsStore.getInstance(getBaseContext()).isTelemetryEnabled()) {
-            TelemetryService.setService(new OpenTelemetry(getApplication()));
-        }
+        // questvr: telemetry removed. TelemetryService keeps its API but never gets a backend.
 
         if (DeviceType.isOculusBuild()) {
             workaroundGeckoSigAction();
@@ -368,7 +365,7 @@ public class VRBrowserActivity extends PlatformActivity implements WidgetManager
 
         getServicesProvider().getConnectivityReceiver().addListener(mConnectivityDelegate);
 
-        GeolocationWrapper.INSTANCE.update(this);
+        // questvr: no IP-based region lookup (Mozilla Location Service); search region falls back to locale.
 
         initializeSpeechRecognizer();
 
@@ -1997,6 +1994,21 @@ public class VRBrowserActivity extends PlatformActivity implements WidgetManager
     }
 
     @Override
+    public void toggleVRVideoStatic() {
+        queueRunnable(this::toggleVRVideoStaticNative);
+    }
+
+    @Override
+    public void toggleVRBarLock() {
+        queueRunnable(this::toggleVRBarLockNative);
+    }
+
+    @Override
+    public void resetVRVideoPlacement() {
+        queueRunnable(this::resetVRVideoPlacementNative);
+    }
+
+    @Override
     public void hideVRVideo() {
         queueRunnable(this::hideVRVideoNative);
 
@@ -2279,6 +2291,9 @@ public class VRBrowserActivity extends PlatformActivity implements WidgetManager
     private native void updatePointerColorNative();
     private native void showVRVideoNative(int aWindowHandler, int aVideoProjection);
     private native void hideVRVideoNative();
+    private native void toggleVRVideoStaticNative();
+    private native void resetVRVideoPlacementNative();
+    private native void toggleVRBarLockNative();
     private native void togglePassthroughNative();
     private native void setLockEnabledNative(@LockMode int aLockMode);
     private native void recenterUIYawNative(@YawTarget int aTarget);

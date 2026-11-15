@@ -4,6 +4,7 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/. */
 
 #include "BrowserWorld.h"
+#include <cmath>
 #include "Controller.h"
 #include "ControllerContainer.h"
 #include "FadeAnimation.h"
@@ -199,6 +200,19 @@ struct BrowserWorld::State {
   WidgetPtr resizingWidget;
   SplashAnimationPtr splashAnimation;
   VRVideoPtr vrVideo;
+  int32_t vrVideoGrabController = -1; // questvr: controller index holding the video screen
+  std::unordered_map<int32_t, bool> vrVideoSqueezeState;
+  // questvr: the floating control bar (all 2D widgets, really) has its own grab offset, so it can
+  // be placed independently of the video screen: grip while pointing at the bar moves the bar,
+  // grip anywhere else moves the video.
+  vrb::Matrix vrBarOffset = vrb::Matrix::Identity();
+  int32_t vrBarGrabController = -1;
+  vrb::Matrix vrBarGrabStartRotation = vrb::Matrix::Identity();
+  vrb::Matrix vrBarGrabStartOffset = vrb::Matrix::Identity();
+  vrb::Vector vrBarGrabPivot;
+  bool vrBarHeadLocked = false;
+  vrb::Matrix vrBarHeadLockRelative = vrb::Matrix::Identity();
+  std::unordered_map<int32_t, bool> vrVideoStickClickState;
   PerformanceMonitorPtr monitor;
   WidgetMoverPtr movingWidget;
   WidgetResizerPtr widgetResizer;
@@ -446,6 +460,77 @@ BrowserWorld::State::UpdateControllers(bool& aRelayoutWidgets) {
     }
     if (controller.pointer && !controller.pointer->IsLoaded()) {
       controller.pointer->Load(device);
+    }
+
+    // questvr: while a video is shown in a projection mode, grip grabs the screen (it follows the
+    // hand's rotation around the head, tilt and roll included), thumbstick up/down zooms and
+    // clicking the thumbstick toggles static (head-locked) mode. The stick is consumed entirely
+    // here: upstream turned any stick movement over the controls bar into 10 s seeks.
+    // Edge detection uses our own per-controller state because lastButtonState is not updated on
+    // every path through this loop.
+    if (vrVideo) {
+      const float squeezeValue = controller.immersiveTriggerValues[device::kImmersiveButtonSqueeze];
+      const bool squeeze = (controller.immersivePressedState & (1u << device::kImmersiveButtonSqueeze)) != 0
+                           || (controller.buttonState & ControllerDelegate::BUTTON_SQUEEZE) != 0
+                           || squeezeValue > 0.3f;
+      const bool stickClick = (controller.immersivePressedState & (1u << device::kImmersiveButtonThumbstick)) != 0;
+      bool& wasSqueeze = vrVideoSqueezeState[controller.index];
+      bool& wasStickClick = vrVideoStickClickState[controller.index];
+      const vrb::Matrix controllerTransform = controller.transform ? controller.transform->GetTransform()
+                                                                   : controller.transformMatrix;
+      const vrb::Matrix reorient = device->GetReorientTransform();
+      if (squeeze && !wasSqueeze && controller.widget != 0) {
+        // Pointing at the control bar (or one of its menus): move the bar only.
+        vrBarGrabController = controller.index;
+        vrBarGrabStartRotation = controllerTransform.Translate(-controllerTransform.GetTranslation());
+        vrBarGrabStartOffset = vrBarOffset;
+        vrBarGrabPivot = device->GetHeadTransform().GetTranslation();
+      } else if (squeeze && vrBarGrabController == controller.index) {
+        const vrb::Matrix delta = controllerTransform.Translate(-controllerTransform.GetTranslation())
+            .PostMultiply(vrBarGrabStartRotation.AfineInverse());
+        const vrb::Matrix aroundHead = vrb::Matrix::Translation(vrBarGrabPivot)
+            .PostMultiply(delta)
+            .PostMultiply(vrb::Matrix::Translation(-vrBarGrabPivot));
+        vrBarOffset = reorient.AfineInverse().PostMultiply(aroundHead).PostMultiply(reorient)
+            .PostMultiply(vrBarGrabStartOffset);
+      } else if (!squeeze && vrBarGrabController == controller.index) {
+        vrBarGrabController = -1;
+        if (vrBarHeadLocked) {
+          vrBarHeadLockRelative = device->GetHeadTransform().AfineInverse()
+              .PostMultiply(reorient.PostMultiply(vrBarOffset));
+        }
+      } else if (squeeze && !wasSqueeze) {
+        // Either hand can grab; squeezing the other hand takes the screen over.
+        vrVideoGrabController = controller.index;
+        vrVideo->BeginGrab(controllerTransform, device->GetHeadTransform().GetTranslation());
+      } else if (squeeze && vrVideoGrabController == controller.index) {
+        vrVideo->UpdateGrab(controllerTransform);
+      } else if (!squeeze && vrVideoGrabController == controller.index) {
+        vrVideo->EndGrab(device->GetHeadTransform());
+        vrVideoGrabController = -1;
+      }
+      wasSqueeze = squeeze;
+
+      if (stickClick && !wasStickClick) {
+        vrVideo->SetHeadLocked(!vrVideo->IsHeadLocked(), device->GetHeadTransform());
+      }
+      wasStickClick = stickClick;
+
+      const float kZoomDeadZone = 0.2f;
+      const float kZoomSpeed = 0.012f; // per frame at full deflection: ~2.4x/s at 72Hz
+      if (std::fabs(controller.scrollDeltaY) > kZoomDeadZone) {
+        const float amount = (std::fabs(controller.scrollDeltaY) - kZoomDeadZone) / (1.0f - kZoomDeadZone);
+        vrVideo->Zoom(std::exp(std::copysign(amount, controller.scrollDeltaY) * kZoomSpeed));
+      }
+      controller.scrollDeltaX = 0.0f;
+      controller.scrollDeltaY = 0.0f;
+    } else {
+      vrVideoGrabController = -1;
+      vrBarGrabController = -1;
+      vrBarHeadLocked = false;
+      vrBarOffset = vrb::Matrix::Identity();
+      vrVideoSqueezeState.clear();
+      vrVideoStickClickState.clear();
     }
 
     if (wasGoBackButtonClicked(controller, externalVR->IsPresenting())) {
@@ -1739,6 +1824,7 @@ isFrontFacingVRProjection(VRVideo::VRVideoProjection projection){
   switch (projection) {
     case VRVideo::VRVideoProjection::VIDEO_PROJECTION_3D_SIDE_BY_SIDE:
     case VRVideo::VRVideoProjection::VIDEO_PROJECTION_3D_TOP_BOTTOM:
+    case VRVideo::VRVideoProjection::VIDEO_PROJECTION_FLAT:
       return true;
     default:
       return false;
@@ -1753,11 +1839,31 @@ BrowserWorld::ShowVRVideo(const int aWindowHandle, const int aVideoProjection) {
     return;
   }
 
+  // questvr: keep where the user put the screen (and its zoom, within the same kind of projection)
+  // when switching projection modes on the same video.
+  std::optional<vrb::Matrix> previousOffset;
+  float previousZoom = 1.0f;
+  bool previousWasScreen = false;
+  bool previousHeadLocked = false;
   if (m.vrVideo) {
+    previousHeadLocked = m.vrVideo->IsHeadLocked();
+    previousOffset = m.vrVideo->GetOffset();
+    previousZoom = m.vrVideo->GetZoom();
+    previousWasScreen = m.vrVideo->IsScreenProjection();
     m.vrVideo->Exit();
   }
+  m.vrVideoGrabController = -1;
+  m.device->SetVideoPlayback(true);
   auto projection = static_cast<VRVideo::VRVideoProjection>(aVideoProjection);
   m.vrVideo = VRVideo::Create(m.create, widget, projection, m.device);
+  if (previousOffset) {
+    m.vrVideo->SetPlacement(*previousOffset,
+                            previousWasScreen == m.vrVideo->IsScreenProjection() ? previousZoom : 1.0f);
+  }
+  if (previousHeadLocked) {
+    m.vrVideo->SetReorientTransform(m.device->GetReorientTransform());
+    m.vrVideo->SetHeadLocked(true, m.device->GetHeadTransform());
+  }
   if (m.skybox && !isFrontFacingVRProjection(projection)) {
     m.skybox->SetVisible(false);
   }
@@ -1767,10 +1873,37 @@ BrowserWorld::ShowVRVideo(const int aWindowHandle, const int aVideoProjection) {
 }
 
 void
+BrowserWorld::ToggleVRVideoHeadLock() {
+  if (m.vrVideo) {
+    m.vrVideo->SetReorientTransform(m.device->GetReorientTransform());
+    m.vrVideo->SetHeadLocked(!m.vrVideo->IsHeadLocked(), m.device->GetHeadTransform());
+  }
+}
+
+void
+BrowserWorld::ToggleVRBarHeadLock() {
+  m.vrBarHeadLocked = !m.vrBarHeadLocked && m.vrVideo != nullptr;
+  if (m.vrBarHeadLocked) {
+    m.vrBarHeadLockRelative = m.device->GetHeadTransform().AfineInverse()
+        .PostMultiply(m.device->GetReorientTransform().PostMultiply(m.vrBarOffset));
+  }
+}
+
+void
+BrowserWorld::ResetVRVideoPlacement() {
+  if (m.vrVideo) {
+    m.vrVideo->ResetPlacement();
+  }
+  m.vrBarOffset = vrb::Matrix::Identity();
+  m.vrBarHeadLocked = false;
+}
+
+void
 BrowserWorld::HideVRVideo() {
   if (m.vrVideo) {
     m.vrVideo->Exit();
   }
+  m.device->SetVideoPlayback(false);
   m.vrVideo = nullptr;
   if (m.skybox) {
     m.skybox->SetVisible(true);
@@ -1867,12 +2000,23 @@ BrowserWorld::TickWorld() {
     return;
 
   m.rootOpaque->SetTransform(m.device->GetReorientTransform());
-  m.rootTransparent->SetTransform(m.device->GetReorientTransform().PostMultiply(m.widgetsYaw));
   if (m.rootEnvironment) {
     m.rootEnvironment->SetTransform(m.device->GetReorientTransform());
   }
   if (m.vrVideo) {
     m.vrVideo->SetReorientTransform(m.device->GetReorientTransform());
+    m.vrVideo->UpdateHeadTransform(m.device->GetHeadTransform());
+    if (m.vrBarHeadLocked && m.vrBarGrabController < 0) {
+      // Bar lock: keep the bar where it is relative to the head.
+      m.vrBarOffset = m.device->GetReorientTransform().AfineInverse()
+          .PostMultiply(m.device->GetHeadTransform())
+          .PostMultiply(m.vrBarHeadLockRelative);
+    }
+    // questvr: the floating controls (and their menus) have their own grab offset.
+    m.rootTransparent->SetTransform(m.device->GetReorientTransform()
+        .PostMultiply(m.vrBarOffset).PostMultiply(m.widgetsYaw));
+  } else {
+    m.rootTransparent->SetTransform(m.device->GetReorientTransform().PostMultiply(m.widgetsYaw));
   }
 
   m.drawHandler = [=](device::Eye aEye) {
@@ -2265,6 +2409,21 @@ JNI_METHOD(void, showVRVideoNative)
 JNI_METHOD(void, hideVRVideoNative)
 (JNIEnv*, jobject) {
   crow::BrowserWorld::Instance().HideVRVideo();
+}
+
+JNI_METHOD(void, toggleVRVideoStaticNative)
+(JNIEnv*, jobject) {
+  crow::BrowserWorld::Instance().ToggleVRVideoHeadLock();
+}
+
+JNI_METHOD(void, toggleVRBarLockNative)
+(JNIEnv*, jobject) {
+  crow::BrowserWorld::Instance().ToggleVRBarHeadLock();
+}
+
+JNI_METHOD(void, resetVRVideoPlacementNative)
+(JNIEnv*, jobject) {
+  crow::BrowserWorld::Instance().ResetVRVideoPlacement();
 }
 
 JNI_METHOD(void, setControllersVisibleNative)

@@ -527,6 +527,8 @@ VRLayerCube::~VRLayerCube() {}
 
 struct VRLayerEquirect::State: public VRLayer::State {
   vrb::Matrix uvTransform[2];
+  vrb::Matrix poseOffset = vrb::Matrix::Identity();
+  float zoom = 1.0f;
   State() {
     uvTransform[0] = vrb::Matrix::Identity();
     uvTransform[1] = vrb::Matrix::Identity();
@@ -551,6 +553,26 @@ VRLayerEquirect::SetUVTransform(device::Eye aEye, const vrb::Matrix& aTransform)
   m.uvTransform[device::EyeIndex(aEye)] = aTransform;
 }
 
+
+const vrb::Matrix&
+VRLayerEquirect::GetPoseOffset() const {
+  return m.poseOffset;
+}
+
+void
+VRLayerEquirect::SetPoseOffset(const vrb::Matrix& aOffset) {
+  m.poseOffset = aOffset;
+}
+
+float
+VRLayerEquirect::GetZoom() const {
+  return m.zoom;
+}
+
+void
+VRLayerEquirect::SetZoom(float aZoom) {
+  m.zoom = aZoom;
+}
 
 VRLayerEquirect::VRLayerEquirect(State& aState): VRLayer(aState, LayerType::EQUIRECTANGULAR), m(aState) {
 

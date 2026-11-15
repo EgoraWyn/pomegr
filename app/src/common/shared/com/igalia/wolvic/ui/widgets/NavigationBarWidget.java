@@ -206,12 +206,11 @@ public class NavigationBarWidget extends UIWidget implements WSession.Navigation
             }
         };
         mVRVideoBackHandler = () -> {
+            // questvr: the movable VR screen *is* fullscreen video now, so back leaves both.
+            // (Upstream read the auto-entered flag after exitVRVideo() had already cleared it.)
             exitVRVideo();
-            if (mAttachedWindow != null &&
-                    mViewModel.getAutoEnteredVRVideo().getValue().get()) {
+            if (mAttachedWindow != null) {
                 mAttachedWindow.setIsFullScreen(false);
-            } else {
-                mAttachedWindow.reCenterFrontWindow();
             }
         };
 
@@ -315,7 +314,11 @@ public class NavigationBarWidget extends UIWidget implements WSession.Navigation
         });
 
         mBinding.navigationBarNavigation.desktopModeButton.setOnClickListener(view -> {
-            final int defaultUaMode = SettingsStore.getInstance(mAppContext).getUaMode();
+            int defaultUaMode = SettingsStore.getInstance(mAppContext).getUaMode();
+            // questvr: desktop is the default, so this button must leave desktop mode instead of resetting to it
+            if (defaultUaMode == WSessionSettings.USER_AGENT_MODE_DESKTOP) {
+                defaultUaMode = WSessionSettings.USER_AGENT_MODE_VR;
+            }
             if (mHamburgerMenu != null) {
                 mHamburgerMenu.setUAMode(defaultUaMode);
             }
@@ -676,6 +679,11 @@ public class NavigationBarWidget extends UIWidget implements WSession.Navigation
                 autoEnter.set(false);
             } else {
                 mAutoSelectedProjection = VideoProjectionMenuWidget.getAutomaticProjection(getSession().getCurrentUri(), autoEnter);
+                // questvr: every fullscreen video opens on the movable/zoomable screen by default
+                if (mAutoSelectedProjection == VIDEO_PROJECTION_NONE) {
+                    mAutoSelectedProjection = VideoProjectionMenuWidget.VIDEO_PROJECTION_FLAT;
+                    autoEnter.set(true);
+                }
             }
 
             if (mAutoSelectedProjection != VIDEO_PROJECTION_NONE && autoEnter.get()) {
@@ -748,6 +756,18 @@ public class NavigationBarWidget extends UIWidget implements WSession.Navigation
             mProjectionMenuPlacement = new WidgetPlacement(getContext());
             mWidgetManager.addWidget(mProjectionMenu);
             mProjectionMenu.setDelegate((projection)-> {
+                if (projection == VideoProjectionMenuWidget.VIDEO_ACTION_TOGGLE_STATIC ||
+                        projection == VideoProjectionMenuWidget.VIDEO_ACTION_RESET_PLACEMENT) {
+                    if (mViewModel.getIsInVRVideo().getValue().get()) {
+                        if (projection == VideoProjectionMenuWidget.VIDEO_ACTION_TOGGLE_STATIC) {
+                            mWidgetManager.toggleVRVideoStatic();
+                        } else {
+                            mWidgetManager.resetVRVideoPlacement();
+                        }
+                    }
+                    closeFloatingMenus();
+                    return;
+                }
                 if (mViewModel.getIsInVRVideo().getValue().get()) {
                     if (projection == VIDEO_PROJECTION_NONE) {
                         exitVRVideo();
@@ -1241,6 +1261,7 @@ public class NavigationBarWidget extends UIWidget implements WSession.Navigation
         switch (projection) {
             case VideoProjectionMenuWidget.VIDEO_PROJECTION_3D_SIDE_BY_SIDE:
             case VideoProjectionMenuWidget.VIDEO_PROJECTION_3D_TOP_BOTTOM:
+            case VideoProjectionMenuWidget.VIDEO_PROJECTION_FLAT:
                 return true;
             default:
                 return false;

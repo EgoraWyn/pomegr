@@ -65,6 +65,7 @@ public:
                       const vrb::GroupPtr& aRoot, const bool aEnabled, const bool leftHanded) override;
   void DrawHandMesh(const uint32_t aControllerIndex, const vrb::Camera&) override;
   void SetHitDistance(const float) override;
+  void SetVideoPlayback(const bool aPlaying) override;
   void SetPointerMode(const PointerMode mode) override;
   bool IsPassthroughEnabled() const override;
   bool PopulateTrackedKeyboardInfo(TrackedKeyboardInfo& keyboardInfo) override;

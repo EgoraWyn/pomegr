@@ -243,6 +243,18 @@ protected:
     .flags = XR_COMPOSITION_LAYER_IMAGE_LAYOUT_VERTICAL_FLIP_BIT_FB
   };
   XrBaseInStructure* mLayerImageLayout { OpenXRExtensions::IsExtensionSupported(XR_FB_COMPOSITION_LAYER_IMAGE_LAYOUT_EXTENSION_NAME) ? (XrBaseInStructure*)&mLayerImageLayoutStruct : XR_NULL_HANDLE };
+  // questvr: let the compositor supersample when a layer is minified and sharpen when it is
+  // magnified. Both at once is only valid with the automatic filter; otherwise sharpen only.
+  XrCompositionLayerSettingsFB mLayerSettingsStruct {
+    .type = XR_TYPE_COMPOSITION_LAYER_SETTINGS_FB,
+    .next = XR_NULL_HANDLE,
+    .layerFlags = OpenXRExtensions::IsExtensionSupported(XR_META_AUTOMATIC_LAYER_FILTER_EXTENSION_NAME)
+        ? (XrCompositionLayerSettingsFlagsFB)(XR_COMPOSITION_LAYER_SETTINGS_QUALITY_SUPER_SAMPLING_BIT_FB |
+                                               XR_COMPOSITION_LAYER_SETTINGS_QUALITY_SHARPENING_BIT_FB |
+                                               XR_COMPOSITION_LAYER_SETTINGS_AUTO_LAYER_FILTER_BIT_META)
+        : (XrCompositionLayerSettingsFlagsFB)XR_COMPOSITION_LAYER_SETTINGS_QUALITY_SHARPENING_BIT_FB
+  };
+  XrBaseInStructure* mLayerSettings { OpenXRExtensions::IsExtensionSupported(XR_FB_COMPOSITION_LAYER_SETTINGS_EXTENSION_NAME) ? (XrBaseInStructure*)&mLayerSettingsStruct : XR_NULL_HANDLE };
 #endif
 };
 
@@ -274,6 +286,12 @@ public:
       const uint numXRLayers = this->GetNumXRLayers();
       for (uint i = 0; i < numXRLayers; ++i) {
         this->PushNextXrStructureInChain((XrBaseInStructure&)this->xrLayers[i], (XrBaseInStructure&)*this->mLayerImageLayout);
+      }
+    }
+    if (this->mLayerSettings != XR_NULL_HANDLE) {
+      const uint numXRLayers = this->GetNumXRLayers();
+      for (uint i = 0; i < numXRLayers; ++i) {
+        this->PushNextXrStructureInChain((XrBaseInStructure&)this->xrLayers[i], (XrBaseInStructure&)*this->mLayerSettings);
       }
     }
 #endif
@@ -408,6 +426,13 @@ public:
   void Update(XrSpace aSpace, const XrPosef &aReorientPose, XrSwapchain aClearSwapChain) override;
   void Destroy() override;
   bool IsDrawRequested() const override;
+  // questvr: zooming a sphere out (< 1x) needs explicit angles, i.e. XR_KHR_composition_layer_equirect2.
+  // Only used while zoomed out so the tuned equirect (v1) mapping stays in charge otherwise.
+  const XrCompositionLayerBaseHeader* Header(uint32_t aIndex) const override;
+private:
+  std::vector<XrCompositionLayerEquirect2KHR> xrLayers2;
+  bool supportsEquirect2 = false;
+  bool useEquirect2 = false;
 };
 
 

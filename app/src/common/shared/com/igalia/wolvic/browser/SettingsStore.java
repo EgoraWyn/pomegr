@@ -96,7 +96,8 @@ public class SettingsStore {
     private SettingsViewModel mSettingsViewModel;
 
     // Developer options default values
-    public final static boolean REMOTE_DEBUGGING_DEFAULT = false;
+    // questvr: on for debug builds; the socket is only reachable through adb forward (USB)
+    public final static boolean REMOTE_DEBUGGING_DEFAULT = BuildConfig.DEBUG;
     public final static boolean ENV_OVERRIDE_DEFAULT = false;
     public final static boolean SYSTEM_ROOT_CA_DEFAULT = false;
     public final static boolean UI_HARDWARE_ACCELERATION_DEFAULT = true;
@@ -106,7 +107,8 @@ public class SettingsStore {
     public final static int TRACKING_DEFAULT = WContentBlocking.EtpLevel.DEFAULT;
     public final static boolean NOTIFICATIONS_DEFAULT = true;
     public final static float WINDOW_DISTANCE_DEFAULT = BuildConfig.DEFAULT_WINDOW_DISTANCE;
-    public final static int UA_MODE_DEFAULT = WSessionSettings.USER_AGENT_MODE_VR;
+    // questvr: default to desktop sites; the VR/mobile UA gets phone layouts (e.g. one-column video grids)
+    public final static int UA_MODE_DEFAULT = WSessionSettings.USER_AGENT_MODE_DESKTOP;
     public final static int INPUT_MODE_DEFAULT = 1;
 
     // The default density is defined at build time.
@@ -234,9 +236,7 @@ public class SettingsStore {
         updateRemoteContent(BuildConfig.PROPS_ENDPOINT,
                 R.string.settings_key_remote_props,
                 mSettingsViewModel::setProps);
-        updateRemoteContent(BuildConfig.ANNOUNCEMENTS_ENDPOINT,
-                R.string.settings_key_remote_announcements,
-                mSettingsViewModel::setAnnouncements);
+        // questvr: no remote announcements/marketing fetch
         updateRemoteContent(BuildConfig.EXPERIENCES_ENDPOINT,
                 R.string.settings_key_remote_experiences,
                 mSettingsViewModel::setExperiences);
@@ -314,7 +314,7 @@ public class SettingsStore {
     }
 
     public boolean isCrashReportingEnabled() {
-        return mPrefs.getBoolean(mContext.getString(R.string.settings_key_crash), CRASH_REPORTING_DEFAULT);
+        return false; // questvr: crash reports are never sent
     }
 
     public void setCrashReportingEnabled(boolean isEnabled) {
@@ -325,13 +325,7 @@ public class SettingsStore {
 
     public boolean isTelemetryEnabled() {
         // The first access to shared preferences will require a disk read.
-        final StrictMode.ThreadPolicy threadPolicy = StrictMode.allowThreadDiskReads();
-        try {
-            return mPrefs.getBoolean(
-                    mContext.getString(R.string.settings_key_telemetry), TELEMETRY_DEFAULT);
-        } finally {
-            StrictMode.setThreadPolicy(threadPolicy);
-        }
+        return false; // questvr: telemetry removed
     }
 
     public void setTelemetryEnabled(boolean isEnabled) {
@@ -544,7 +538,8 @@ public class SettingsStore {
 
     public void setUaMode(int mode) {
         int checkedMode = mode;
-        if ((mode != WSessionSettings.USER_AGENT_MODE_VR) && (mode != WSessionSettings.USER_AGENT_MODE_MOBILE)) {
+        if ((mode != WSessionSettings.USER_AGENT_MODE_VR) && (mode != WSessionSettings.USER_AGENT_MODE_MOBILE)
+                && (mode != WSessionSettings.USER_AGENT_MODE_DESKTOP)) {
             Log.e(LOGTAG, "User agent mode: " + mode + " is not supported.");
             checkedMode = UA_MODE_DEFAULT;
         }

@@ -19,22 +19,22 @@
             android:orientation="vertical"
             android:background="@drawable/media_controls_background"
             android:layout_marginTop="15dp"
-            android:paddingTop="12dp"
-            android:paddingBottom="0dp"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp">
+            android:paddingTop="14dp"
+            android:paddingBottom="4dp"
+            android:paddingStart="18dp"
+            android:paddingEnd="18dp">
 
             <com.igalia.wolvic.ui.views.MediaSeekBar
                 android:id="@+id/mediaControlSeekBar"
                 android:layout_width="match_parent"
-                android:layout_height="20dp"
+                android:layout_height="26dp"
                 android:gravity="center_vertical">
             </com.igalia.wolvic.ui.views.MediaSeekBar>
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
+                android:layout_height="54dp"
                 android:orientation="horizontal"
-                android:layout_marginTop="1dp">
+                android:layout_marginTop="2dp">
                 <com.igalia.wolvic.ui.views.UIButton
                     android:id="@+id/mediaBackButton"
                     style="?attr/mediaControlsButtonStyle"
@@ -69,8 +69,8 @@
                     android:id="@+id/mediaSeekForwardButton"
                     style="?attr/mediaControlsButtonStyle"
                     android:layout_weight="1"
-                    android:src="@drawable/ic_icon_media_seek_forward_30"
-                    android:tooltipText="@{String.format(@string/video_controls_seek_forward, 30)}"
+                    android:src="@drawable/ic_icon_media_seek_forward"
+                    android:tooltipText="@{String.format(@string/video_controls_seek_forward, 10)}"
                     app:tooltipDensity="@dimen/tray_tooltip_density"
                     app:tooltipPosition="bottom"
                     app:tooltipLayout="@layout/tooltip_tray"/>
@@ -81,6 +81,36 @@
                     android:layout_weight="1"
                     android:src="@drawable/ic_icon_vr_projection"
                     android:tooltipText="@string/video_controls_projection"
+                    app:tooltipDensity="@dimen/tray_tooltip_density"
+                    app:tooltipPosition="bottom"
+                    app:tooltipLayout="@layout/tooltip_tray"/>
+
+                <com.igalia.wolvic.ui.views.UIButton
+                    android:id="@+id/mediaStaticButton"
+                    style="?attr/mediaControlsButtonStyle"
+                    android:layout_weight="1"
+                    android:src="@drawable/ic_questvr_static"
+                    android:tooltipText="@string/video_action_static"
+                    app:tooltipDensity="@dimen/tray_tooltip_density"
+                    app:tooltipPosition="bottom"
+                    app:tooltipLayout="@layout/tooltip_tray"/>
+
+                <com.igalia.wolvic.ui.views.UIButton
+                    android:id="@+id/mediaBarLockButton"
+                    style="?attr/mediaControlsButtonStyle"
+                    android:layout_weight="1"
+                    android:src="@drawable/ic_questvr_bar_lock"
+                    android:tooltipText="@string/video_action_bar_lock"
+                    app:tooltipDensity="@dimen/tray_tooltip_density"
+                    app:tooltipPosition="bottom"
+                    app:tooltipLayout="@layout/tooltip_tray"/>
+
+                <com.igalia.wolvic.ui.views.UIButton
+                    android:id="@+id/mediaResetButton"
+                    style="?attr/mediaControlsButtonStyle"
+                    android:layout_weight="1"
+                    android:src="@drawable/ic_icon_reload"
+                    android:tooltipText="@string/video_action_reset_placement"
                     app:tooltipDensity="@dimen/tray_tooltip_density"
                     app:tooltipPosition="bottom"
                     app:tooltipLayout="@layout/tooltip_tray"/>
