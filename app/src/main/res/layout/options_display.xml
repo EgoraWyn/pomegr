@@ -134,6 +134,14 @@
                     app:highlightedTextColor="@color/fog" />
 
                 <com.pomegr.ui.views.settings.RadioGroupSetting
+                    android:id="@+id/page_width_radio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:description="@string/pomegr_page_width"
+                    app:options="@array/pomegr_page_width_labels"
+                    app:values="@array/pomegr_page_width_values" />
+
+                <com.pomegr.ui.views.settings.RadioGroupSetting
                     android:id="@+id/ua_radio"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

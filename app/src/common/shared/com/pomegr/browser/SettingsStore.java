@@ -210,6 +210,32 @@ public class SettingsStore {
     public SettingsStore(Context aContext) {
         mContext = aContext;
         mPrefs = PreferenceManager.getDefaultSharedPreferences(aContext);
+        PageZoomLevels.DEFAULT_LEVEL = pageZoomForWidth(getPageWidth());
+    }
+
+    // pomegr: "page resolution" = how wide (in CSS px) pages see the window. The window keeps its
+    // physical size: the default page zoom shrinks the page and the density adds texture pixels
+    // so text stays as sharp.
+    public final static int PAGE_WIDTH_DEFAULT = 1200;
+    private final static String PAGE_WIDTH_KEY = "pomegr_page_width";
+
+    private static int pageZoomForWidth(int width) {
+        return Math.round(WINDOW_WIDTH_DEFAULT * 100.0f / width);
+    }
+
+    public static float densityForPageWidth(int width) {
+        return Math.max(1.25f, Math.min(3.0f, width / (float) WINDOW_WIDTH_DEFAULT * 1.25f));
+    }
+
+    public int getPageWidth() {
+        return mPrefs.getInt(PAGE_WIDTH_KEY, PAGE_WIDTH_DEFAULT);
+    }
+
+    /** Takes full effect after the app restarts (the density is read at start-up). */
+    public void setPageWidth(int width) {
+        mPrefs.edit().putInt(PAGE_WIDTH_KEY, width).apply();
+        setDisplayDensity(densityForPageWidth(width));
+        PageZoomLevels.DEFAULT_LEVEL = pageZoomForWidth(width);
     }
 
     public void initModel(@NonNull Context context) {

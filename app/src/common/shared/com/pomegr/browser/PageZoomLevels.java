@@ -9,7 +9,8 @@ public final class PageZoomLevels {
 
     // pomegr: with the 1.875 window density this makes pages see a ~1200px-wide desktop viewport
     // (instead of 800px) at the same sharpness and the same physical window size.
-    public static final int DEFAULT_LEVEL = 67;
+    // Not final: follows the "page resolution" setting (SettingsStore.applyPageWidth).
+    public static int DEFAULT_LEVEL = 67;
 
     private static final int[] LEVELS = { 25, 33, 50, 67, 75, 80, 90, 100, 110, 125, 150, 175, 200, 250, 300, 400, 500 };
 

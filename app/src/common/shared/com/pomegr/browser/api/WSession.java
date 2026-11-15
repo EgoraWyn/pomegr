@@ -2844,6 +2844,10 @@ public interface WSession {
         @UiThread
         void onVideoState(double position, double duration, boolean paused, boolean ended,
                           double playbackRate, double volume, boolean muted);
+
+        /** Intrinsic size of the active video in pixels, reported when known or changed. */
+        @UiThread
+        default void onVideoSize(int width, int height) {}
     }
 
     @UiThread

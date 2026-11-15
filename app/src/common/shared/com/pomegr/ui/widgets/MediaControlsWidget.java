@@ -92,14 +92,19 @@ public class MediaControlsWidget extends UIWidget implements WMediaSession.Deleg
 
         // pomegr
         mBinding.mediaStaticButton.setOnClickListener(v -> {
+            mVideoLocked = !mVideoLocked;
+            mBinding.setVideoLocked(mVideoLocked);
             mWidgetManager.toggleVRVideoStatic();
             mBinding.mediaStaticButton.requestFocusFromTouch();
         });
         mBinding.mediaBarLockButton.setOnClickListener(v -> {
+            mBarLocked = !mBarLocked;
+            mBinding.setBarLocked(mBarLocked);
             mWidgetManager.toggleVRBarLock();
             mBinding.mediaBarLockButton.requestFocusFromTouch();
         });
         mBinding.mediaResetButton.setOnClickListener(v -> {
+            resetLockState();
             mWidgetManager.resetVRVideoPlacement();
             mBinding.mediaResetButton.requestFocusFromTouch();
         });
@@ -376,6 +381,17 @@ public class MediaControlsWidget extends UIWidget implements WMediaSession.Deleg
         mBinding.mediaControlSeekBar.setSeekable(mMedia.canSeek());
 
         mMedia.addMediaListener(this);
+    }
+
+    // pomegr: lock buttons mirror the native state; both locks are off for every new video.
+    private boolean mVideoLocked = false;
+    private boolean mBarLocked = false;
+
+    public void resetLockState() {
+        mVideoLocked = false;
+        mBarLocked = false;
+        mBinding.setVideoLocked(false);
+        mBinding.setBarLocked(false);
     }
 
     public void setProjectionSelectorEnabled(boolean aEnabled) {

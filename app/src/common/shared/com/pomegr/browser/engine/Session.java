@@ -799,6 +799,12 @@ public class Session implements WContentBlocking.Delegate, WSession.NavigationDe
         return null;
     }
 
+    /** pomegr: the session's media object even when the page never activated a Media Session. */
+    @NonNull
+    public Media getMedia() {
+        return mMedia;
+    }
+
     @Nullable
     public Media getActiveVideo() {
         return mMedia.isActive() ? mMedia : null;

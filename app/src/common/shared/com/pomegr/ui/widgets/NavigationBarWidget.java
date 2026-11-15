@@ -679,9 +679,10 @@ public class NavigationBarWidget extends UIWidget implements WSession.Navigation
                 autoEnter.set(false);
             } else {
                 mAutoSelectedProjection = VideoProjectionMenuWidget.getAutomaticProjection(getSession().getCurrentUri(), autoEnter);
-                // pomegr: every fullscreen video opens on the movable/zoomable screen by default
+                // pomegr: every fullscreen video opens in the VR player, in the mode its
+                // title/URL suggests (2D screen when nothing does)
                 if (mAutoSelectedProjection == VIDEO_PROJECTION_NONE) {
-                    mAutoSelectedProjection = VideoProjectionMenuWidget.VIDEO_PROJECTION_FLAT;
+                    mAutoSelectedProjection = projectionFor(getSession());
                     autoEnter.set(true);
                 }
             }
@@ -708,10 +709,51 @@ public class NavigationBarWidget extends UIWidget implements WSession.Navigation
 
     @Override
     public void onContentFullScreen(@NonNull WindowWidget aWindow, boolean aFullScreen) {
-        if (aFullScreen)
+        if (aFullScreen) {
             enterFullScreenMode();
-        else
+            // pomegr: many players put a container (not the <video>) in fullscreen, so Gecko never
+            // reports a media fullscreen and the VR player was never entered automatically. If the
+            // page has a video, go straight to the VR player with its control bar.
+            postDelayed(() -> {
+                if (mAttachedWindow == null || !mAttachedWindow.isFullScreen() || isInVRVideo()) {
+                    return;
+                }
+                Session session = getSession();
+                if (session == null || (session.getActiveVideo() == null && !session.getMedia().isBridgeConnected())) {
+                    return;
+                }
+                mViewModel.setAutoEnteredVRVideo(true);
+                enterVRVideo(projectionFor(session));
+            }, 400);
+        } else {
             exitFullScreenMode();
+        }
+    }
+
+    // pomegr: the mode the user last picked by hand on a site wins over the title/URL guess.
+    private static final String PROJECTION_PREFS = "pomegr_site_projection";
+
+    private static @Nullable String hostOf(@Nullable String aUri) {
+        if (aUri == null) return null;
+        try {
+            return android.net.Uri.parse(aUri).getHost();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private int projectionFor(@NonNull Session aSession) {
+        final int guess = VideoProjectionMenuWidget.guessProjection(aSession.getCurrentUri(), aSession.getCurrentTitle());
+        final String host = hostOf(aSession.getCurrentUri());
+        if (host == null) return guess;
+        return getContext().getSharedPreferences(PROJECTION_PREFS, Context.MODE_PRIVATE).getInt(host, guess);
+    }
+
+    private void rememberProjection(int aProjection) {
+        final Session session = getSession();
+        final String host = session != null ? hostOf(session.getCurrentUri()) : null;
+        if (host == null || session.isPrivateMode()) return;
+        getContext().getSharedPreferences(PROJECTION_PREFS, Context.MODE_PRIVATE).edit().putInt(host, aProjection).apply();
     }
 
     public boolean isInVRVideo() {
@@ -768,6 +810,7 @@ public class NavigationBarWidget extends UIWidget implements WSession.Navigation
                     closeFloatingMenus();
                     return;
                 }
+                rememberProjection(projection);
                 if (mViewModel.getIsInVRVideo().getValue().get()) {
                     if (projection == VIDEO_PROJECTION_NONE) {
                         exitVRVideo();
@@ -936,6 +979,9 @@ public class NavigationBarWidget extends UIWidget implements WSession.Navigation
         // the web content is already in fullscreen state.
         if (mFullScreenMedia == null)
             mFullScreenMedia = getSession().getActiveVideo();
+        // pomegr: sites without a Media Session are still controllable through the video bridge
+        if (mFullScreenMedia == null && getSession().getMedia().isBridgeConnected())
+            mFullScreenMedia = getSession().getMedia();
 
         // mFullScreenMedia may still be null at this point.
         // For example, this can happen if the page does not provide the media playback events
@@ -977,6 +1023,7 @@ public class NavigationBarWidget extends UIWidget implements WSession.Navigation
             mMediaControlsWidget.setBackHandler(mVRVideoBackHandler);
             mMediaControlsWidget.setOnClickListener(v -> v.requestFocusFromTouch());
         }
+        mMediaControlsWidget.resetLockState();
         mMediaControlsWidget.setProjectionMenuWidget(mProjectionMenu);
         mMediaControlsWidget.setMedia(mFullScreenMedia);
         mMediaControlsWidget.setParentWidget(mAttachedWindow.getHandle());

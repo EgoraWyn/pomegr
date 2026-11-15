@@ -1196,6 +1196,7 @@
 
     <!-- This string is displayed when selecting a video playback mode. -->
     <string name="video_mode_2d">2D</string>
+    <string name="pomegr_page_width">Page resolution (width in pixels that sites see)</string>
     <string name="video_action_static">Lock video to view (static)</string>
     <string name="video_action_bar_lock">Lock control bar to view</string>
     <string name="video_action_reset_placement">Reset screen position</string>

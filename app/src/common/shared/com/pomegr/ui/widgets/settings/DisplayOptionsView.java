@@ -68,6 +68,11 @@ class DisplayOptionsView extends SettingsView {
         mBinding.uaRadio.setOnCheckedChangeListener(mUaModeListener);
         setUaMode(mBinding.uaRadio.getIdForValue(uaMode), false);
 
+        // pomegr: page resolution
+        mBinding.pageWidthRadio.setChecked(mBinding.pageWidthRadio.getIdForValue(
+                SettingsStore.getInstance(getContext()).getPageWidth()), false);
+        mBinding.pageWidthRadio.setOnCheckedChangeListener(mPageWidthListener);
+
         int msaaLevel = SettingsStore.getInstance(getContext()).getMSAALevel();
         mBinding.msaaRadio.setOnCheckedChangeListener(mMSSAChangeListener);
         setMSAAMode(mBinding.msaaRadio.getIdForValue(msaaLevel), false);
@@ -168,6 +173,21 @@ class DisplayOptionsView extends SettingsView {
 
         return editing;
     }
+
+    private RadioGroupSetting.OnCheckedChangeListener mPageWidthListener = (radioGroup, checkedId, doApply) -> {
+        final int previous = SettingsStore.getInstance(getContext()).getPageWidth();
+        final int width = (Integer) mBinding.pageWidthRadio.getValueForId(checkedId);
+        if (width == previous) {
+            return;
+        }
+        SettingsStore.getInstance(getContext()).setPageWidth(width);
+        showRestartDialog(() -> {
+            SettingsStore.getInstance(getContext()).setPageWidth(previous);
+            mBinding.pageWidthRadio.setOnCheckedChangeListener(null);
+            mBinding.pageWidthRadio.setChecked(mBinding.pageWidthRadio.getIdForValue(previous), false);
+            mBinding.pageWidthRadio.setOnCheckedChangeListener(this.mPageWidthListener);
+        });
+    };
 
     private RadioGroupSetting.OnCheckedChangeListener mUaModeListener = (radioGroup, checkedId, doApply) -> {
         setUaMode(checkedId, true);

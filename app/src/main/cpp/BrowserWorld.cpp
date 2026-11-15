@@ -211,6 +211,11 @@ struct BrowserWorld::State {
   vrb::Matrix vrBarGrabStartOffset = vrb::Matrix::Identity();
   vrb::Vector vrBarGrabPivot;
   bool vrBarHeadLocked = false;
+  // pomegr: where the user last left the video (kept between videos while the app runs)
+  std::optional<vrb::Matrix> vrVideoSavedOffset;
+  float vrVideoSavedScreenZoom = 1.0f;
+  float vrVideoSavedSphereZoom = 1.0f;
+  vrb::Matrix vrBarSavedOffset = vrb::Matrix::Identity();
   vrb::Matrix vrBarHeadLockRelative = vrb::Matrix::Identity();
   std::unordered_map<int32_t, bool> vrVideoStickClickState;
   PerformanceMonitorPtr monitor;
@@ -511,9 +516,6 @@ BrowserWorld::State::UpdateControllers(bool& aRelayoutWidgets) {
       }
       wasSqueeze = squeeze;
 
-      if (stickClick && !wasStickClick) {
-        vrVideo->SetHeadLocked(!vrVideo->IsHeadLocked(), device->GetHeadTransform());
-      }
       wasStickClick = stickClick;
 
       const float kZoomDeadZone = 0.2f;
@@ -1860,6 +1862,12 @@ BrowserWorld::ShowVRVideo(const int aWindowHandle, const int aVideoProjection) {
     m.vrVideo->SetPlacement(*previousOffset,
                             previousWasScreen == m.vrVideo->IsScreenProjection() ? previousZoom : 1.0f);
   }
+  if (!previousOffset && m.vrVideoSavedOffset) {
+    // New video: start where the last one was left.
+    m.vrVideo->SetPlacement(*m.vrVideoSavedOffset, m.vrVideo->IsScreenProjection()
+                                                   ? m.vrVideoSavedScreenZoom : m.vrVideoSavedSphereZoom);
+    m.vrBarOffset = m.vrBarSavedOffset;
+  }
   if (previousHeadLocked) {
     m.vrVideo->SetReorientTransform(m.device->GetReorientTransform());
     m.vrVideo->SetHeadLocked(true, m.device->GetHeadTransform());
@@ -1896,11 +1904,21 @@ BrowserWorld::ResetVRVideoPlacement() {
   }
   m.vrBarOffset = vrb::Matrix::Identity();
   m.vrBarHeadLocked = false;
+  m.vrVideoSavedOffset.reset();
+  m.vrVideoSavedScreenZoom = m.vrVideoSavedSphereZoom = 1.0f;
+  m.vrBarSavedOffset = vrb::Matrix::Identity();
 }
 
 void
 BrowserWorld::HideVRVideo() {
   if (m.vrVideo) {
+    if (!m.vrVideo->IsHeadLocked()) {
+      m.vrVideoSavedOffset = m.vrVideo->GetOffset();
+    }
+    (m.vrVideo->IsScreenProjection() ? m.vrVideoSavedScreenZoom : m.vrVideoSavedSphereZoom) = m.vrVideo->GetZoom();
+    if (!m.vrBarHeadLocked) {
+      m.vrBarSavedOffset = m.vrBarOffset;
+    }
     m.vrVideo->Exit();
   }
   m.device->SetVideoPlayback(false);

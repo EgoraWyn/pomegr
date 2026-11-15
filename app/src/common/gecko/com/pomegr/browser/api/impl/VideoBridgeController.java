@@ -34,6 +34,8 @@ class VideoBridgeController {
     private static class SessionState {
         @Nullable WebExtension.Port activePort;
         double activeDuration = -1;
+        int width;
+        int height;
         @Nullable WSession.VideoBridgeDelegate delegate;
     }
 
@@ -118,6 +120,14 @@ class VideoBridgeController {
                         } else {
                             return;
                         }
+                        int width = json.optInt("w", 0);
+                        int height = json.optInt("h", 0);
+                        if (state.delegate != null && width > 0 && height > 0 &&
+                                (width != state.width || height != state.height)) {
+                            state.width = width;
+                            state.height = height;
+                            state.delegate.onVideoSize(width, height);
+                        }
                         if (state.delegate != null) {
                             state.delegate.onVideoState(
                                     json.optDouble("t", 0),
@@ -135,6 +145,8 @@ class VideoBridgeController {
                         if (state.activePort == disconnected) {
                             state.activePort = null;
                             state.activeDuration = -1;
+                            state.width = 0;
+                            state.height = 0;
                         }
                     }
                 });

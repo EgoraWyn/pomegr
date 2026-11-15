@@ -99,12 +99,6 @@ public class VideoProjectionMenuWidget extends MenuWidget {
     private void createMenuItems() {
         mItems = new ArrayList<>();
 
-        // pomegr: actions on the current screen
-        mItems.add(new MenuItem(getContext().getString(R.string.video_action_static),
-                R.drawable.ic_icon_videoplayback_2d, () -> handleAction(VIDEO_ACTION_TOGGLE_STATIC)));
-        mItems.add(new MenuItem(getContext().getString(R.string.video_action_reset_placement),
-                R.drawable.ic_icon_reload, () -> handleAction(VIDEO_ACTION_RESET_PLACEMENT)));
-
         // pomegr: "2D" is the movable/zoomable screen; there is no separate locked 2D mode any more
         mItems.add(new ProjectionMenuItem(VIDEO_PROJECTION_FLAT, getContext().getString(R.string.video_mode_2d),
                 R.drawable.ic_icon_videoplayback_2d));
@@ -164,6 +158,28 @@ public class VideoProjectionMenuWidget extends MenuWidget {
                 .findFirst()
                 .orElse(-1);
         setSelectedItem(index);
+    }
+
+    /**
+     * pomegr: best guess of the projection from the page URL and title. VR sites label their videos
+     * ("VR180", "360", "SBS", ...); anything unlabelled is a normal 2D video.
+     */
+    public static @VideoProjectionFlags int guessProjection(String aURL, String aTitle) {
+        final String text = ((aURL != null ? aURL : "") + " " + (aTitle != null ? aTitle : "")).toLowerCase();
+        final boolean topBottom = text.matches(".*(\\btb\\b|top[ _-]?bottom|over[ _-]?under|\\bou\\b).*");
+        final boolean stereo = topBottom || text.matches(".*(\\bsbs\\b|side[ _-]?by[ _-]?side|\\b3d\\b|stereo|\\blr\\b).*");
+        if (text.matches(".*(\\b360\\b|360°|360vr|vr360).*")) {
+            if (!stereo) return VIDEO_PROJECTION_360;
+            return topBottom ? VIDEO_PROJECTION_360_STEREO : VIDEO_PROJECTION_360_STEREO_LEFT_RIGHT;
+        }
+        if (text.matches(".*(\\b180\\b|180°|vr180|180vr|\\bvr\\b|virtual reality).*")) {
+            // Nearly all VR180 video is stereo side-by-side.
+            return topBottom ? VIDEO_PROJECTION_180_STEREO_TOP_BOTTOM : VIDEO_PROJECTION_180_STEREO_LEFT_RIGHT;
+        }
+        if (stereo) {
+            return topBottom ? VIDEO_PROJECTION_3D_TOP_BOTTOM : VIDEO_PROJECTION_3D_SIDE_BY_SIDE;
+        }
+        return VIDEO_PROJECTION_FLAT;
     }
 
     public static @VideoProjectionFlags int getAutomaticProjection(String aURL, AtomicBoolean autoEnter) {

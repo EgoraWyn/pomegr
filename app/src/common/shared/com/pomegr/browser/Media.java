@@ -101,6 +101,12 @@ public class Media implements WMediaSession.Delegate, WSession.VideoBridgeDelega
     public void setBridgeSession(@Nullable WSession aSession) {
         mBridgeSession = aSession;
         mBridgeConnected = false;
+        mBridgeWidth = 0;
+        mBridgeHeight = 0;
+    }
+
+    public boolean isBridgeConnected() {
+        return mBridgeSession != null && mBridgeConnected;
     }
 
     private boolean useBridge() {
@@ -176,12 +182,37 @@ public class Media implements WMediaSession.Delegate, WSession.VideoBridgeDelega
         }
     }
 
+    // pomegr: the VR player sizes its texture to the video's own pixels. Gecko only reports them
+    // for Media Session fullscreen; the video bridge knows them for every site.
+    private static final int MAX_VIDEO_TEXTURE = 4096;
+    private int mBridgeWidth = 0;
+    private int mBridgeHeight = 0;
+
     public long getWidth() {
+        if (mBridgeWidth > 0) return mBridgeWidth;
         return mElement != null ? mElement.width : 0;
     }
 
     public long getHeight() {
+        if (mBridgeHeight > 0) return mBridgeHeight;
         return mElement != null ? mElement.height : 0;
+    }
+
+    @Override
+    public void onVideoSize(int width, int height) {
+        if (width > MAX_VIDEO_TEXTURE || height > MAX_VIDEO_TEXTURE) {
+            final float scale = Math.min(MAX_VIDEO_TEXTURE / (float) width, MAX_VIDEO_TEXTURE / (float) height);
+            width = Math.round(width * scale);
+            height = Math.round(height * scale);
+        }
+        if (width == mBridgeWidth && height == mBridgeHeight) {
+            return;
+        }
+        mBridgeWidth = width;
+        mBridgeHeight = height;
+        if (mResizeDelegate != null) {
+            mResizeDelegate.onResize(width, height);
+        }
     }
 
     public void skipAd() {

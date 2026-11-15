@@ -8,6 +8,12 @@
         <variable
             name="muted"
             type="boolean" />
+        <variable
+            name="videoLocked"
+            type="boolean" />
+        <variable
+            name="barLocked"
+            type="boolean" />
     </data>
     <FrameLayout
         android:layout_width="@dimen/media_controls_container_width"
@@ -89,7 +95,7 @@
                     android:id="@+id/mediaStaticButton"
                     style="?attr/mediaControlsButtonStyle"
                     android:layout_weight="1"
-                    android:src="@drawable/ic_pomegr_static"
+                    android:src="@{videoLocked ? @drawable/ic_pomegr_static : @drawable/ic_pomegr_static_off}"
                     android:tooltipText="@string/video_action_static"
                     app:tooltipDensity="@dimen/tray_tooltip_density"
                     app:tooltipPosition="bottom"
@@ -99,7 +105,7 @@
                     android:id="@+id/mediaBarLockButton"
                     style="?attr/mediaControlsButtonStyle"
                     android:layout_weight="1"
-                    android:src="@drawable/ic_pomegr_bar_lock"
+                    android:src="@{barLocked ? @drawable/ic_pomegr_bar_lock : @drawable/ic_pomegr_bar_lock_off}"
                     android:tooltipText="@string/video_action_bar_lock"
                     app:tooltipDensity="@dimen/tray_tooltip_density"
                     app:tooltipPosition="bottom"
