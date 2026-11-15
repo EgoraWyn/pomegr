@@ -134,6 +134,14 @@
                     app:highlightedTextColor="@color/fog" />
 
                 <com.igalia.wolvic.ui.views.settings.RadioGroupSetting
+                    android:id="@+id/page_width_radio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:description="@string/questvr_page_width"
+                    app:options="@array/questvr_page_width_labels"
+                    app:values="@array/questvr_page_width_values" />
+
+                <com.igalia.wolvic.ui.views.settings.RadioGroupSetting
                     android:id="@+id/ua_radio"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

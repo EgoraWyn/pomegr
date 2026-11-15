@@ -511,9 +511,6 @@ BrowserWorld::State::UpdateControllers(bool& aRelayoutWidgets) {
       }
       wasSqueeze = squeeze;
 
-      if (stickClick && !wasStickClick) {
-        vrVideo->SetHeadLocked(!vrVideo->IsHeadLocked(), device->GetHeadTransform());
-      }
       wasStickClick = stickClick;
 
       const float kZoomDeadZone = 0.2f;

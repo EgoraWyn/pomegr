@@ -103,6 +103,10 @@ public class Media implements WMediaSession.Delegate, WSession.VideoBridgeDelega
         mBridgeConnected = false;
     }
 
+    public boolean isBridgeConnected() {
+        return mBridgeSession != null && mBridgeConnected;
+    }
+
     private boolean useBridge() {
         return mBridgeSession != null && mBridgeConnected;
     }

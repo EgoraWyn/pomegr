@@ -63,6 +63,24 @@
         <item>2</item>
     </integer-array>
 
+    <!-- questvr: page resolution (CSS px width pages see) -->
+    <string-array name="questvr_page_width_labels" translatable="false">
+        <item>800 (largest text)</item>
+        <item>1000</item>
+        <item>1200</item>
+        <item>1440</item>
+        <item>1600</item>
+        <item>1920 (smallest text)</item>
+    </string-array>
+    <integer-array name="questvr_page_width_values" translatable="false">
+        <item>800</item>
+        <item>1000</item>
+        <item>1200</item>
+        <item>1440</item>
+        <item>1600</item>
+        <item>1920</item>
+    </integer-array>
+
     <!-- Downloads Storage Options -->
     <string-array name="privacy_options_downloads_storage" translatable="false">
         <item>@string/privacy_options_downloads_storage_internal</item>

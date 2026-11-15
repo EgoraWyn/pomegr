@@ -679,9 +679,11 @@ public class NavigationBarWidget extends UIWidget implements WSession.Navigation
                 autoEnter.set(false);
             } else {
                 mAutoSelectedProjection = VideoProjectionMenuWidget.getAutomaticProjection(getSession().getCurrentUri(), autoEnter);
-                // questvr: every fullscreen video opens on the movable/zoomable screen by default
+                // questvr: every fullscreen video opens in the VR player, in the mode its
+                // title/URL suggests (2D screen when nothing does)
                 if (mAutoSelectedProjection == VIDEO_PROJECTION_NONE) {
-                    mAutoSelectedProjection = VideoProjectionMenuWidget.VIDEO_PROJECTION_FLAT;
+                    mAutoSelectedProjection = VideoProjectionMenuWidget.guessProjection(
+                            getSession().getCurrentUri(), getSession().getCurrentTitle());
                     autoEnter.set(true);
                 }
             }
@@ -708,10 +710,25 @@ public class NavigationBarWidget extends UIWidget implements WSession.Navigation
 
     @Override
     public void onContentFullScreen(@NonNull WindowWidget aWindow, boolean aFullScreen) {
-        if (aFullScreen)
+        if (aFullScreen) {
             enterFullScreenMode();
-        else
+            // questvr: many players put a container (not the <video>) in fullscreen, so Gecko never
+            // reports a media fullscreen and the VR player was never entered automatically. If the
+            // page has a video, go straight to the VR player with its control bar.
+            postDelayed(() -> {
+                if (mAttachedWindow == null || !mAttachedWindow.isFullScreen() || isInVRVideo()) {
+                    return;
+                }
+                Session session = getSession();
+                if (session == null || (session.getActiveVideo() == null && !session.getMedia().isBridgeConnected())) {
+                    return;
+                }
+                mViewModel.setAutoEnteredVRVideo(true);
+                enterVRVideo(VideoProjectionMenuWidget.guessProjection(session.getCurrentUri(), session.getCurrentTitle()));
+            }, 400);
+        } else {
             exitFullScreenMode();
+        }
     }
 
     public boolean isInVRVideo() {
@@ -936,6 +953,9 @@ public class NavigationBarWidget extends UIWidget implements WSession.Navigation
         // the web content is already in fullscreen state.
         if (mFullScreenMedia == null)
             mFullScreenMedia = getSession().getActiveVideo();
+        // questvr: sites without a Media Session are still controllable through the video bridge
+        if (mFullScreenMedia == null && getSession().getMedia().isBridgeConnected())
+            mFullScreenMedia = getSession().getMedia();
 
         // mFullScreenMedia may still be null at this point.
         // For example, this can happen if the page does not provide the media playback events
@@ -977,6 +997,7 @@ public class NavigationBarWidget extends UIWidget implements WSession.Navigation
             mMediaControlsWidget.setBackHandler(mVRVideoBackHandler);
             mMediaControlsWidget.setOnClickListener(v -> v.requestFocusFromTouch());
         }
+        mMediaControlsWidget.resetLockState();
         mMediaControlsWidget.setProjectionMenuWidget(mProjectionMenu);
         mMediaControlsWidget.setMedia(mFullScreenMedia);
         mMediaControlsWidget.setParentWidget(mAttachedWindow.getHandle());
