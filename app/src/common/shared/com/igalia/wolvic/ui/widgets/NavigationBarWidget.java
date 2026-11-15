@@ -682,8 +682,7 @@ public class NavigationBarWidget extends UIWidget implements WSession.Navigation
                 // questvr: every fullscreen video opens in the VR player, in the mode its
                 // title/URL suggests (2D screen when nothing does)
                 if (mAutoSelectedProjection == VIDEO_PROJECTION_NONE) {
-                    mAutoSelectedProjection = VideoProjectionMenuWidget.guessProjection(
-                            getSession().getCurrentUri(), getSession().getCurrentTitle());
+                    mAutoSelectedProjection = projectionFor(getSession());
                     autoEnter.set(true);
                 }
             }
@@ -724,11 +723,37 @@ public class NavigationBarWidget extends UIWidget implements WSession.Navigation
                     return;
                 }
                 mViewModel.setAutoEnteredVRVideo(true);
-                enterVRVideo(VideoProjectionMenuWidget.guessProjection(session.getCurrentUri(), session.getCurrentTitle()));
+                enterVRVideo(projectionFor(session));
             }, 400);
         } else {
             exitFullScreenMode();
         }
+    }
+
+    // questvr: the mode the user last picked by hand on a site wins over the title/URL guess.
+    private static final String PROJECTION_PREFS = "questvr_site_projection";
+
+    private static @Nullable String hostOf(@Nullable String aUri) {
+        if (aUri == null) return null;
+        try {
+            return android.net.Uri.parse(aUri).getHost();
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private int projectionFor(@NonNull Session aSession) {
+        final int guess = VideoProjectionMenuWidget.guessProjection(aSession.getCurrentUri(), aSession.getCurrentTitle());
+        final String host = hostOf(aSession.getCurrentUri());
+        if (host == null) return guess;
+        return getContext().getSharedPreferences(PROJECTION_PREFS, Context.MODE_PRIVATE).getInt(host, guess);
+    }
+
+    private void rememberProjection(int aProjection) {
+        final Session session = getSession();
+        final String host = session != null ? hostOf(session.getCurrentUri()) : null;
+        if (host == null || session.isPrivateMode()) return;
+        getContext().getSharedPreferences(PROJECTION_PREFS, Context.MODE_PRIVATE).edit().putInt(host, aProjection).apply();
     }
 
     public boolean isInVRVideo() {
@@ -785,6 +810,7 @@ public class NavigationBarWidget extends UIWidget implements WSession.Navigation
                     closeFloatingMenus();
                     return;
                 }
+                rememberProjection(projection);
                 if (mViewModel.getIsInVRVideo().getValue().get()) {
                     if (projection == VIDEO_PROJECTION_NONE) {
                         exitVRVideo();
