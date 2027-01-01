@@ -182,12 +182,16 @@ class DisplayOptionsView extends SettingsView {
         }
         SettingsStore.getInstance(getContext()).setPageWidth(width);
         showRestartDialog(() -> {
-            SettingsStore.getInstance(getContext()).setPageWidth(previous);
-            mBinding.pageWidthRadio.setOnCheckedChangeListener(null);
-            mBinding.pageWidthRadio.setChecked(mBinding.pageWidthRadio.getIdForValue(previous), false);
-            mBinding.pageWidthRadio.setOnCheckedChangeListener(this.mPageWidthListener);
+            applyPageWidth(previous);
         });
     };
+
+    private void applyPageWidth(int width) {
+        SettingsStore.getInstance(getContext()).setPageWidth(width);
+        mBinding.pageWidthRadio.setOnCheckedChangeListener(null);
+        mBinding.pageWidthRadio.setChecked(mBinding.pageWidthRadio.getIdForValue(width), false);
+        mBinding.pageWidthRadio.setOnCheckedChangeListener(mPageWidthListener);
+    }
 
     private RadioGroupSetting.OnCheckedChangeListener mUaModeListener = (radioGroup, checkedId, doApply) -> {
         setUaMode(checkedId, true);
@@ -305,7 +309,8 @@ class DisplayOptionsView extends SettingsView {
         restart = restart | setDisplayDensity(SettingsStore.DISPLAY_DENSITY_DEFAULT);
         int prevDpi = SettingsStore.getInstance(getContext()).getDisplayDpi();
         restart = restart | setDisplayDpi(SettingsStore.DISPLAY_DPI_DEFAULT);
-
+        final int prevPageWidth = SettingsStore.getInstance(getContext()).getPageWidth();
+        applyPageWidth(SettingsStore.PAGE_WIDTH_DEFAULT);
 
         setHomepage(mDefaultHomepageUrl);
         setAutoplay(SettingsStore.AUTOPLAY_ENABLED, true);
@@ -321,6 +326,7 @@ class DisplayOptionsView extends SettingsView {
         if (restart) {
             showRestartDialog(() -> {
                 setMSAAMode(mBinding.msaaRadio.getIdForValue(prevMSAA), true);
+                applyPageWidth(prevPageWidth);
                 setDisplayDensity(prevDensity);
                 setDisplayDpi(prevDpi);
             });

@@ -113,10 +113,11 @@ public class SettingsStore {
 
     // The default density is defined at build time.
     public final static float DISPLAY_DENSITY_DEFAULT = BuildConfig.DEFAULT_DENSITY;
-    // The DPI is calculated so the default window has a logical width of 1024 CSS pixels.
-    // For a density of 1.0, the DPI is 128 and the texture matches the logical size of the webpage.
-    // For a density of 1.5, the DPI of 192 and the resolution of the texture is twice the world size of the window.
-    public final static int DISPLAY_DPI_BASE = 128;
+    // The DPI is calculated so the default window has a logical width of 1200 CSS pixels: the texture
+    // is WINDOW_WIDTH_DEFAULT * dpi / 100 pixels wide, and pages see that divided by the density.
+    // pomegr: 1200 instead of 1024, so that desktop sites use their desktop layout.
+    public final static int PAGE_WIDTH_DEFAULT = 1200;
+    public final static int DISPLAY_DPI_BASE = 150;
     public final static int DISPLAY_DPI_DEFAULT = (int) (DISPLAY_DENSITY_DEFAULT * DISPLAY_DPI_BASE);
     public final static int DISPLAY_DPI_MIN = 70;
     public final static int DISPLAY_DPI_MAX = 300;
@@ -210,32 +211,29 @@ public class SettingsStore {
     public SettingsStore(Context aContext) {
         mContext = aContext;
         mPrefs = PreferenceManager.getDefaultSharedPreferences(aContext);
-        PageZoomLevels.DEFAULT_LEVEL = pageZoomForWidth(getPageWidth());
     }
 
-    // pomegr: "page resolution" = how wide (in CSS px) pages see the window. The window keeps its
-    // physical size: the default page zoom shrinks the page and the density adds texture pixels
-    // so text stays as sharp.
-    public final static int PAGE_WIDTH_DEFAULT = 1200;
+    // pomegr: "page resolution" = how wide (in CSS px) pages see the default window. The window keeps
+    // its physical size. Wide pages also get a bigger texture, so that their text stays sharp.
     private final static String PAGE_WIDTH_KEY = "pomegr_page_width";
 
-    private static int pageZoomForWidth(int width) {
-        return Math.round(WINDOW_WIDTH_DEFAULT * 100.0f / width);
+    public static int dpiForPageWidth(int width) {
+        return Math.max(DISPLAY_DPI_DEFAULT, Math.min(DISPLAY_DPI_MAX, width * DISPLAY_DPI_DEFAULT / PAGE_WIDTH_DEFAULT));
     }
 
     public static float densityForPageWidth(int width) {
-        return Math.max(1.25f, Math.min(3.0f, width / (float) WINDOW_WIDTH_DEFAULT * 1.25f));
+        return WINDOW_WIDTH_DEFAULT * dpiForPageWidth(width) / (100.0f * width);
     }
 
     public int getPageWidth() {
         return mPrefs.getInt(PAGE_WIDTH_KEY, PAGE_WIDTH_DEFAULT);
     }
 
-    /** Takes full effect after the app restarts (the density is read at start-up). */
+    /** Takes effect after the app restarts (density and DPI are read at start-up). */
     public void setPageWidth(int width) {
         mPrefs.edit().putInt(PAGE_WIDTH_KEY, width).apply();
+        setDisplayDpi(dpiForPageWidth(width));
         setDisplayDensity(densityForPageWidth(width));
-        PageZoomLevels.DEFAULT_LEVEL = pageZoomForWidth(width);
     }
 
     public void initModel(@NonNull Context context) {

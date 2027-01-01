@@ -121,7 +121,7 @@ android {
         buildConfigField "Boolean", "FXA_USE_CHINA_SERVER", "false"
         buildConfigField "String[]", "SPEECH_SERVICES", "{ com.pomegr.speech.SpeechServices.VOSK }"
         buildConfigField "Boolean", "SUPPORTS_SYSTEM_NOTIFICATIONS", "false"
-        buildConfigField "Float", "DEFAULT_DENSITY", "1.875f" // pomegr: see PageZoomLevels.DEFAULT_LEVEL
+        buildConfigField "Float", "DEFAULT_DENSITY", "1.6f" // pomegr: a 1920 px wide texture, see SettingsStore.DISPLAY_DPI_BASE
         buildConfigField "Float", "DEFAULT_WINDOW_DISTANCE", "0.0f"
         buildConfigField "Boolean", "USE_SOUNDPOOL", "true"
         buildConfigField 'String', 'ANNOUNCEMENTS_ENDPOINT', '""'

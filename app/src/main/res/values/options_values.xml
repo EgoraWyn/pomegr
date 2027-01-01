@@ -65,12 +65,12 @@
 
     <!-- pomegr: page resolution (CSS px width pages see) -->
     <string-array name="pomegr_page_width_labels" translatable="false">
-        <item>800 (largest text)</item>
+        <item>800</item>
         <item>1000</item>
         <item>1200</item>
         <item>1440</item>
         <item>1600</item>
-        <item>1920 (smallest text)</item>
+        <item>1920</item>
     </string-array>
     <integer-array name="pomegr_page_width_values" translatable="false">
         <item>800</item>
