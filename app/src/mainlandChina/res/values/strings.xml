@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- IMPORTANT NOTE: If this file is updated anyhow, the STRs wiki must be updated accordingly:
-    https://github.com/Egora/pomegr -->
+    https://github.com/EgoraWyn/pomegr -->
     <!-- These strings are the content of the Terms of Service. -->
     <string name="rCN_terms_service_title" translatable="false">Pomegr 用户协议</string>
     <string name="rCN_terms_service_content" translatable="false">@string/terms_service_section_1</string>

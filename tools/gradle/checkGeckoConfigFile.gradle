@@ -2,7 +2,7 @@
 // If a copy of the MPL was not distributed with this file, You can
 // obtain one at http://mozilla.org/MPL/2.0/.
 
-// SessionUtils.prepareConfigurationPath() copies res/raw/fxr_config.yaml to the
+// SessionUtils.prepareConfigurationPath() copies res/raw/gecko_config.yaml to the
 // Gecko configuration file and, when launching directly into immersive mode,
 // appends two extra prefs to it verbatim. That append relies on the resource
 // ending with a newline, which is invisible when reading the file: without it the
@@ -10,10 +10,10 @@
 //     some.pref: true  dom.vr.require-gesture: false
 // which is not valid YAML.
 
-def geckoConfigFile = file("${projectDir}/src/main/res/raw/fxr_config.yaml")
+def geckoConfigFile = file("${projectDir}/src/main/res/raw/gecko_config.yaml")
 
 tasks.register('checkGeckoConfigFile') {
-    description = 'Verifies that fxr_config.yaml can be safely appended to at runtime.'
+    description = 'Verifies that gecko_config.yaml can be safely appended to at runtime.'
     group = 'verification'
 
     inputs.file geckoConfigFile

@@ -253,6 +253,7 @@
                     style="@style/settingsDescription"
                     android:height="40dp"
                     android:gravity="center_vertical"
+                    android:visibility="gone"
                     android:text="@{String.format(@string/security_options_data_collection_title, @string/app_name)}" />
 
                 <com.pomegr.ui.views.settings.SwitchSetting

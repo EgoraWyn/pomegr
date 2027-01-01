@@ -240,9 +240,7 @@
     <string name="search_placeholder">Pesquise na Web ou digite endereço</string>
     <string name="video_mode_180_top_bottom">Estéreo 180 de cima para baixo</string>
     <string name="video_controls_live">AO VIVO</string>
-    <string name="crash_dialog_message"><![CDATA[Ajude a melhorar o %1$s enviando seus dados de falha. <a href="more">Saiba mais</a>]]></string>
     <string name="video_mode_360">360</string>
-    <string name="do_not_sent_button">Não envie</string>
     <string name="brightness_mode_normal">Normal</string>
     <string name="brightness_mode_dark">Escuro</string>
     <string name="brightness_mode_tooltip">Brilho</string>
@@ -404,10 +402,7 @@
     <string name="voice_search_close">Fechar</string>
     <string name="ok_button">OK</string>
     <string name="back_button">Voltar</string>
-    <string name="crash_dialog_heading">Tivemos um problema e travamos</string>
-    <string name="crash_dialog_send_data">Sempre envie dados sem perguntar</string>
     <string name="learn_more_button">Saiba Mais</string>
-    <string name="send_data_button">Enviar dados</string>
     <string name="video_mode_360_stereo">Estéreo 360 de cima para baixo</string>
     <string name="video_mode_180">180</string>
     <string name="video_mode_180_left_right">Estéreo 180 da esquerda para a direita</string>

@@ -58,8 +58,8 @@ public class SessionStore implements
     private static final String LOGTAG = SystemUtils.createLogtag(SessionStore.class);
 
     private static final List<Pair<String, String>> BUILTIN_WEB_EXTENSIONS = Arrays.asList(
-            new Pair<>("fxr-webcompat_youtube@mozilla.org", "resource://android/assets/extensions/fxr_youtube/"),
-            new Pair<>("fxr-webcompat_mediasession@mozilla.org", "resource://android/assets/extensions/fxr_mediasession/"),
+            new Pair<>("webcompat-youtube@pomegr.browser", "resource://android/assets/extensions/webcompat_youtube/"),
+            new Pair<>("webcompat-mediasession@pomegr.browser", "resource://android/assets/extensions/webcompat_mediasession/"),
             new Pair<>("icons@mozac.org", "resource://android/assets/extensions/browser-icons/")
     );
 

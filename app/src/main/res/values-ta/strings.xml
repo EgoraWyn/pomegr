@@ -134,11 +134,7 @@
     <string name="ok_button">சரி</string>
     <string name="upload_button">பதிவேற்றும்</string>
     <string name="upload_list_empty">பதிவேற்றுவதற்கு கோப்புகள் எதுவும் கிடைக்கவில்லை</string>
-    <string name="crash_dialog_message"><![CDATA[தயவுசெய்து உங்கள் செயலிழப்பு தரவை அனுப்புவதன் மூலம் மொசில்லா %1$s மேம்படுத்த உதவுங்கள். <a href="மேலும்">மேலும் அறிக</a>]]></string>
-    <string name="crash_dialog_send_data">கேட்காமல் எப்போதும் தரவை அனுப்பவும்</string>
     <string name="learn_more_button">மேலும் அறிக</string>
-    <string name="do_not_sent_button">அனுப்ப வேண்டாம்</string>
-    <string name="send_data_button">தரவை அனுப்பவும்</string>
     <string name="brightness_mode_tooltip">ஒளி</string>
     <string name="brightness_mode_normal">சாதாரண</string>
     <string name="brightness_mode_dark">இருண்ட</string>
@@ -655,7 +651,6 @@
     <string name="fxa_account_options_account">கணக்கு</string>
     <string name="voice_search_close">மூடு</string>
     <string name="back_button">பின்</string>
-    <string name="crash_dialog_heading">எங்களுக்கு ஒரு சிக்கல் இருந்தது, செயலிழந்தது</string>
     <string name="brightness_mode_void">வெற்றிட</string>
     <string name="video_mode_tooltip">வீடியோ திட்டம்</string>
     <string name="video_mode_360">360</string>

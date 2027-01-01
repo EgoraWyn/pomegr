@@ -753,7 +753,7 @@ public class VRBrowserActivity extends PlatformActivity implements WidgetManager
         Language language = LocaleUtils.getDisplayLanguage(this);
         newConfig.setLocale(language.getLocale());
         // TODO: Deprecated updateConfiguration(Configuration,DisplayMetrics),
-        //  see https://github.com/Egora/pomegr/issues/797
+        //  see https://github.com/Igalia/wolvic/issues/797
         getBaseContext().getResources().updateConfiguration(newConfig, getBaseContext().getResources().getDisplayMetrics());
 
         LocaleUtils.update(this, language);

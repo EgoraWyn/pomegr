@@ -44,8 +44,6 @@
     <string name="security_options_permission_location">Localização</string>
     <string name="security_options_block_pup_up_windows">Bloquear janelas Pop-Up</string>
     <string name="voice_search_example">Exemplo: Diga \"vídeos 360, previsão do tempo, notícias...\"</string>
-    <string name="crash_dialog_message"><![CDATA[Ajude a Mozilla a melhorar o %1$s enviando os seus dados de falha. <a href="more">Saiba mais</a>]]></string>
-    <string name="do_not_sent_button">Não envie</string>
     <string name="video_controls_seek_backward">Retroceder %1$s segundos</string>
     <string name="video_controls_live">AO VIVO</string>
     <string name="bookmarks_saved_notification">Salvo nos Favoritos!</string>
@@ -448,10 +446,7 @@
     <string name="voice_search_decoding">Procurando…</string>
     <string name="voice_search_unsupported">Pesquisa de voz sem suporte pelo seu idioma.</string>
     <string name="voice_search_permission_after_decline">Permitir o acesso ao microfone para utilizar a Pesquisa por Voz.</string>
-    <string name="crash_dialog_heading">Tivemos um problema e travamos</string>
-    <string name="crash_dialog_send_data">Sempre envie dados sem perguntar</string>
     <string name="learn_more_button">Saiba Mais</string>
-    <string name="send_data_button">Enviar dados</string>
     <string name="brightness_mode_tooltip">Brilho</string>
     <string name="brightness_mode_dark">Escuro</string>
     <string name="video_mode_180_top_bottom">Estéreo 180 de cima para baixo</string>

@@ -97,7 +97,7 @@ class VideoBridgeController {
                     port.disconnect();
                     return;
                 }
-                Log.d(LOGTAG, "video bridge connected: " + port.sender.url);
+                Log.d(LOGTAG, "video bridge connected");
                 port.setDelegate(new WebExtension.PortDelegate() {
                     @Override
                     public void onPortMessage(@NonNull Object message, @NonNull WebExtension.Port from) {

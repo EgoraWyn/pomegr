@@ -101,14 +101,14 @@ def isWebKitAvailable = {
 }
 
 // Version names for Gecko and Chromium releases.
-def GECKO_VERSION_NAME = '1.11'
+def GECKO_VERSION_NAME = '0.1' // pomegr: own version numbers, based on Wolvic 1.11
 def CHROMIUM_VERSION_NAME = '1.5'
 
 android {
     namespace = 'com.pomegr'
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.pomegr.browser" // pomegr: own package id, installs alongside Pomegr
+        applicationId = "com.pomegr.browser" // pomegr: own package id, installs alongside Wolvic
         minSdk = 26
         targetSdk = 34
         versionCode = generatedVersionCode
@@ -126,7 +126,7 @@ android {
         buildConfigField "Boolean", "USE_SOUNDPOOL", "true"
         buildConfigField 'String', 'ANNOUNCEMENTS_ENDPOINT', '""'
         buildConfigField 'String', 'EXPERIENCES_ENDPOINT', '""'
-        buildConfigField 'String', 'HEYVR_ENDPOINT', '"https://api.heyvr.io/v1/public/global/feed/featured?limit=50"'
+        buildConfigField 'String', 'HEYVR_ENDPOINT', '""' // pomegr: no partner content feed on the new tab page
         buildConfigField 'String', 'OTEL_ENDPOINT', '""'
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

@@ -1,5 +1,7 @@
 # Pomegr Chromium backend
 
+This backend comes from Wolvic and has not been built or tested in this fork, which uses GeckoView.
+
 Please bear in mind that this is a work in progress and part of the process requires manual steps. We are working on
 automating this process. Patches are welcome!
 
@@ -50,7 +52,7 @@ git remote add wolvic-chromium https://github.com/Igalia/wolvic-chromium
 git fetch --depth=1 wolvic-chromium
 ```
 
-10. Switch to the [pomegr](https://github.com/Igalia/wolvic-chromium/tree/pomegr/) branch: `git switch pomegr`
+10. Switch to the [wolvic](https://github.com/Igalia/wolvic-chromium/tree/wolvic/) branch: `git switch wolvic`
 
 > **Note**: you can omit the options `--no-history` and `--depth=1` if you want to download the entire history
 > from the repository, but be aware that this might take significantly longer.
@@ -67,10 +69,10 @@ git remote add wolvic-chromium https://github.com/Igalia/wolvic-chromium
 git fetch --depth=1 wolvic-chromium
 ```
 
-Then, switch to the [pomegr](https://github.com/Igalia/wolvic-chromium/tree/pomegr/) branch.
+Then, switch to the [wolvic](https://github.com/Igalia/wolvic-chromium/tree/wolvic/) branch.
 
 ```
-git switch pomegr
+git switch wolvic
 ```
 
 Finally, make sure that `target_os` is set to Android in `./.gclient`, like so:
@@ -153,7 +155,7 @@ Unfortunately, there are known issues to use AARs solely. This should be fixed i
 follows before copying AARs to pomegr.
 
 ```
-# fix_aar.sh is contained in pomegr_chromium's `pomegr` branch.
+# fix_aar.sh is contained in wolvic-chromium's `wolvic` branch.
 ./fix_aar.sh out/Default/Content.aar && ./fix_aar.sh out/Default/ChromiumUi.aar
 ```
 

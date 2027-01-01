@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- IMPORTANT NOTE: If this file is updated anyhow, the STRs wiki must be updated accordingly:
-    https://github.com/Egora/pomegr -->
+    https://github.com/EgoraWyn/pomegr -->
     <!-- This string is used on the virtual keyboard to label the 'Enter' key (stylized in uppercase letters as 'ENTER'). -->
     <string name="keyboard_enter_label">ENTRÉE</string>
     <!-- This string is used on the virtual keyboard to label the 'Enter' key with a "Go" IME action.
@@ -664,21 +664,9 @@
     <string name="ok_button">OK</string>
     <!-- This string labels a button that is used to approve an action. -->
     <string name="back_button">Retour</string>
-    <!-- This string is displayed in a dialog after an application crash. -->
-    <string name="crash_dialog_heading">Un problème est survenu entraînant le plantage</string>
-    <!-- This string explains why Mozilla would like the user to allow the crash data to be uploaded.
-         '%1$s' will be replaced at runtime with the app's domain name. -->
-    <string name="crash_dialog_message"><![CDATA[Aidez Mozilla à améliorer %1$s en envoyant vos données de plantage. <a href="more">En savoir plus</a>]]></string>
-    <!-- This string labels a checkbox in the crash dialog box. When checked, the user will no longer
-         be prompted for permission to upload crash data after an application crash. -->
-    <string name="crash_dialog_send_data">Toujours envoyer vos données sans demander</string>
     <!-- This string labels a button that, when pressed, allows the user to learn more about the
          currently open dialog. -->
     <string name="learn_more_button">En savoir plus</string>
-    <!-- This string labels a button that, when pressed, prevents browser-level crash data from being sent to Mozilla. -->
-    <string name="do_not_sent_button">Ne pas envoyer</string>
-    <!-- This string labels a button that, when pressed, allows the crash data to be sent to Mozilla. -->
-    <string name="send_data_button">Envoyer les données</string>
     <!-- This string appears in the tooltip for the button to change the 'Brightness'
          (i.e., the brightness level of the background environment), in particular when playing a video. -->
     <string name="brightness_mode_tooltip">Luminosité</string>

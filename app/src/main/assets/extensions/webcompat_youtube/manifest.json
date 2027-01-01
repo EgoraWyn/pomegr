@@ -5,7 +5,7 @@
   "description": "Fixes web-site compatibility quirks for YouTube.com when using Pomegr.",
   "browser_specific_settings": {
     "gecko": {
-      "id": "fxr-webcompat_youtube@mozilla.org"
+      "id": "webcompat-youtube@pomegr.browser"
     }
   },
   "content_scripts": [

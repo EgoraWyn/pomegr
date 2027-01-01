@@ -8,19 +8,6 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
-import com.pomegr.R;
-import com.pomegr.VRBrowserApplication;
-import com.pomegr.browser.api.WResult;
-import com.pomegr.browser.api.WRuntime;
-import com.pomegr.browser.engine.EngineProvider;
-
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.IOException;
-import java.io.InputStreamReader;
-import java.net.URISyntaxException;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 
 public class SystemUtils {
@@ -42,61 +29,6 @@ public class SystemUtils {
     @NonNull
     public static String createLogtag(@NonNull Class aClass) {
         return "VRB[" + aClass.getSimpleName() + "]";
-    }
-
-    private static final String CRASH_STATS_URL = "https://crash-stats.mozilla.com/report/index/";
-
-    private static void sendCrashFiles(@NonNull Context context, @NonNull final String aDumpFile, @NonNull final String aExtraFile) {
-        // pomegr: crash reports are never uploaded. Dumps stay on the device for local debugging.
-        Log.w(LOGTAG, "Crash dump kept locally, not uploaded: " + aDumpFile);
-        if (true) return;
-        ((VRBrowserApplication)context.getApplicationContext()).getExecutors().backgroundThread().post(() -> {
-            try {
-                WRuntime runtime = EngineProvider.INSTANCE.getOrCreateRuntime(context);
-                WResult<String> result = runtime.sendCrashReport(context, new File(aDumpFile), new File(aExtraFile), context.getString(R.string.crash_app_name));
-
-                result.then(crashID -> {
-                    Log.e(LOGTAG, "Submitted crash report id: " + crashID);
-                    Log.e(LOGTAG, "Report available at: " + CRASH_STATS_URL + crashID);
-                    return null;
-                }).exceptionally(ex -> {
-                    Log.e(LOGTAG, "Failed to submit crash report: " + (ex != null ? ex.getMessage() : "Exception is NULL"));
-                    return null;
-                });
-            } catch (IOException | URISyntaxException e) {
-                Log.e(LOGTAG, "Failed to send crash report: " + e.toString());
-            }
-        });
-    }
-
-    public static void postCrashFiles(@NonNull Context context, @NonNull final String aDumpFile, @NonNull final String aExtraFile) {
-        sendCrashFiles(context, aDumpFile, aExtraFile);
-    }
-
-    public static void postCrashFiles(@NonNull Context context, final ArrayList<String> aFiles) {
-        for (String file: aFiles) {
-            try {
-                ArrayList<String> list = new ArrayList<>(2);
-                try (FileInputStream in = context.openFileInput(file)) {
-                    try(BufferedReader br = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
-                        String line;
-                        while((line = br.readLine()) != null) {
-                            list.add(line);
-                        }
-                    }
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-                if (list.size() < 2) {
-                    Log.e(LOGTAG, "Failed read crash dump file names from: " + file);
-                    return;
-                }
-                sendCrashFiles(context, list.get(0), list.get(1));
-            } finally {
-                Log.d(LOGTAG,"Removing crash file: " + file);
-                context.deleteFile(file);
-            }
-        }
     }
 
     public static void clearCrashFiles(@NonNull Context context, final ArrayList<String> aFiles) {

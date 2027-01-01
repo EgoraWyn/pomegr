@@ -17,7 +17,7 @@ class SessionUtils {
 
     private static final String LOGTAG = SystemUtils.createLogtag(SessionUtils.class);
 
-    private static final String PREFERENCES_FILENAME = "fxr_config.yaml";
+    private static final String PREFERENCES_FILENAME = "gecko_config.yaml";
 
     private static final String LAUNCH_IMMERSIVE_CONFIG = "  dom.vr.require-gesture: false\n  media.autoplay.default: 0";
 
@@ -28,7 +28,7 @@ class SessionUtils {
     public static String prepareConfigurationPath(Context aContext) {
         File path = new File(aContext.getFilesDir(), PREFERENCES_FILENAME);
 
-        try (InputStream yaml = aContext.getResources().openRawResource(R.raw.fxr_config);
+        try (InputStream yaml = aContext.getResources().openRawResource(R.raw.gecko_config);
              FileOutputStream outputStream = new FileOutputStream(path, false)) {
 
             int read;

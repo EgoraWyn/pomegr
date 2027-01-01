@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- IMPORTANT NOTE: If this file is updated anyhow, the STRs wiki must be updated accordingly:
-    https://github.com/Egora/pomegr -->
+    https://github.com/EgoraWyn/pomegr -->
 
     <!-- This string is used on the virtual keyboard to label the 'Enter' key (stylized in uppercase letters as 'ENTER'). -->
     <string name="keyboard_enter_label">輸入</string>
@@ -913,26 +913,9 @@
     <!-- This string labels a button that is used to approve an action. -->
     <string name="back_button">返回</string>
 
-    <!-- This string is displayed in a dialog after an application crash. -->
-    <string name="crash_dialog_heading">我們遇到問題，程式發生錯誤</string>
-
-    <!-- This string explains why Mozilla would like the user to allow the crash data to be uploaded.
-         '%1$s' will be replaced at runtime with the app's domain name. -->
-    <string name="crash_dialog_message">請傳送您的錯誤資料以協助 Mozilla 改善 %1$s。 &lt;a href=more&gt;了解更多&lt;/a&gt;</string>
-
-    <!-- This string labels a checkbox in the crash dialog box. When checked, the user will no longer
-         be prompted for permission to upload crash data after an application crash. -->
-    <string name="crash_dialog_send_data">一律傳送，無須先行詢問</string>
-
     <!-- This string labels a button that, when pressed, allows the user to learn more about the
          currently open dialog. -->
     <string name="learn_more_button">了解更多</string>
-
-    <!-- This string labels a button that, when pressed, prevents browser-level crash data from being sent to Mozilla. -->
-    <string name="do_not_sent_button">不傳送</string>
-
-    <!-- This string labels a button that, when pressed, allows the crash data to be sent to Mozilla. -->
-    <string name="send_data_button">傳送資料</string>
 
     <!-- This string appears in the tooltip for the button to change the 'Brightness'
          (i.e., the brightness level of the background environment), in particular when playing a video. -->

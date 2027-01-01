@@ -1133,26 +1133,9 @@
          In other places, it is used to cancel an action. -->
     <string name="back_button">Back</string>
 
-    <!-- This string is displayed in a dialog after an application crash. -->
-    <string name="crash_dialog_heading">We had an issue and crashed</string>
-
-    <!-- This string explains why Mozilla would like the user to allow the crash data to be uploaded.
-         '%1$s' will be replaced at runtime with the app's domain name. -->
-    <string name="crash_dialog_message"><![CDATA[Please help Mozilla improve %1$s by sending your crash data. <a href="more">Learn More</a>]]></string>
-
-    <!-- This string labels a checkbox in the crash dialog box. When checked, the user will no longer
-         be prompted for permission to upload crash data after an application crash. -->
-    <string name="crash_dialog_send_data">Always send data without asking</string>
-
     <!-- This string labels a button that, when pressed, allows the user to learn more about the
          currently open dialog. -->
     <string name="learn_more_button">Learn More</string>
-
-    <!-- This string labels a button that, when pressed, prevents browser-level crash data from being sent to Mozilla. -->
-    <string name="do_not_sent_button">Do Not Send</string>
-
-    <!-- This string labels a button that, when pressed, allows the crash data to be sent to Mozilla. -->
-    <string name="send_data_button">Send Data</string>
 
     <!-- This string appears in the tooltip for the button to change the 'Brightness'
          (i.e., the brightness level of the background environment), in particular when playing a video. -->
@@ -2294,7 +2277,7 @@ the Select` button. When clicked it bookmarks all the previously selected tabs -
         \n\nPlease install the latest version of Pomegr from the Meta Quest Store.
         \n\nIMPORTANT: unless you use Sync, the new Pomegr app will not have your bookmarks and tabs.</string>
     <string name="deprecated_version_dialog_info_button">Learn more…</string>
-    <string name="deprecated_version_dialog_info_url" translatable="false">https://github.com/Egora/pomegr</string>
+    <string name="deprecated_version_dialog_info_url" translatable="false">https://github.com/EgoraWyn/pomegr</string>
     <string name="deprecated_version_dialog_store_button">Install…</string>
 
     <!-- This string is displayed in the title of the slow script dialog. -->

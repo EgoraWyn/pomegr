@@ -24,7 +24,7 @@ import java.util.stream.Stream;
 
 public class LandingPageFragment extends Fragment {
 
-    private static String[] POMEGR_HOSTS = {"pomegr.com", "beta.pomegr.com"};
+    private static String[] PROJECT_HOSTS = {"github.com"};
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -57,10 +57,10 @@ public class LandingPageFragment extends Fragment {
 
         WebView webView = view.findViewById(R.id.web_view);
 
-        // Enable JavaScript; this should be safe because we will only open pomegr.com on this view.
+        // Enable JavaScript; this should be safe because we will only open the project page on this view.
         webView.getSettings().setJavaScriptEnabled(true);
 
-        // Links to pomegr.com will be opened in this Web view, "mailto" links will launch the email app
+        // Links to the project page will be opened in this Web view, "mailto" links will launch the email app
         // and all other links will be opened in the default browser.
         webView.setWebViewClient(new WebViewClient() {
             @Override
@@ -77,7 +77,7 @@ public class LandingPageFragment extends Fragment {
                 }
 
                 String host = url.getHost();
-                if (Stream.of(POMEGR_HOSTS).anyMatch(host::equalsIgnoreCase)) {
+                if (Stream.of(PROJECT_HOSTS).anyMatch(host::equalsIgnoreCase)) {
                     return false;
                 } else {
                     Intent browserIntent = new Intent(Intent.ACTION_VIEW, url);

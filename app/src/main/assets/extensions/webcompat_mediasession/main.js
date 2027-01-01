@@ -1,4 +1,4 @@
-const LOGTAG = '[firefoxreality:webcompat:mediasession]';
+const LOGTAG = '[pomegr:webcompat:mediasession]';
 const ENABLE_LOGS = true;
 const logDebug = (...args) => ENABLE_LOGS && console.log(LOGTAG, ...args);
 let video = null;

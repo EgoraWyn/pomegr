@@ -92,7 +92,6 @@
     <string name="voice_search_try_again">Intente de novo, por favor.</string>
     <string name="back_button">Retroceder</string>
     <string name="video_mode_2d">2D</string>
-    <string name="do_not_sent_button">Non enviar</string>
     <string name="history_section_yesterday">Onte</string>
     <string name="downloads_delete">Borrar todos</string>
     <string name="downloads_filename_sort_za">Por nome (do Z ao A)</string>
@@ -229,10 +228,7 @@
     <string name="voice_search_unsupported">Busca por voz non soportada para o seu idioma.</string>
     <string name="voice_search_server_error">Busca por voz non dispoñible actualmente.</string>
     <string name="cancel_button">Cancelar</string>
-    <string name="crash_dialog_message"><![CDATA[Axude a mellorar %1$s enviando datos do problema. <a href="more">Saber máis</a>]]></string>
-    <string name="crash_dialog_send_data">Enviar sempre información sen preguntar</string>
     <string name="learn_more_button">Saber máis</string>
-    <string name="send_data_button">Enviar datos</string>
     <string name="brightness_mode_normal">Normal</string>
     <string name="video_mode_tooltip">Proxección de video</string>
     <string name="video_mode_3d_side">3D Side by Side</string>
@@ -526,7 +522,6 @@
     <string name="voice_search_permission_after_decline">Dea acceso ao micrófono para usar busca por voz.</string>
     <string name="search_placeholder">Busque na web ou introduza un enderezo</string>
     <string name="ok_button">OK</string>
-    <string name="crash_dialog_heading">Tivemos un problema e pechouse a aplicación</string>
     <string name="brightness_mode_tooltip">Brillo</string>
     <string name="brightness_mode_void">Void</string>
     <string name="video_mode_180_left_right">Estéreo 180 de Esquerda a Dereita</string>

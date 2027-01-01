@@ -5,7 +5,7 @@
   "description": "Fixes VR Video playback compatibility",
   "browser_specific_settings": {
     "gecko": {
-      "id": "fxr-webcompat_mediasession@mozilla.org"
+      "id": "webcompat-mediasession@pomegr.browser"
     }
   },
   "content_scripts": [

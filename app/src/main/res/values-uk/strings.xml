@@ -271,7 +271,6 @@
     <string name="upload_list_empty">Немає файлів для вивантаження</string>
     <string name="back_button">Назад</string>
     <string name="ok_button">OK</string>
-    <string name="crash_dialog_message"><![CDATA[Будь ласка, допоможіть Mozilla покращити %1$s, надіславши дані про збій <a href="more">Докладніше</a>]]></string>
     <string name="brightness_mode_void">Пустотна</string>
     <string name="context_menu_view_audio">Переглянути аудіо</string>
     <string name="context_menu_copy_audio_location">Скопіювати посилання на аудіо</string>
@@ -418,11 +417,7 @@
     <string name="drm_dialog_message"><![CDATA[Деякі аудіо та відео на цьому сайті використовують захист DRM, що може обмежувати можливості %1$s. <a href="%2$s">Докладніше</a>]]></string>
     <string name="drm_dialog_button_off">Вимкнено</string>
     <string name="upload_button">Вивантажити</string>
-    <string name="crash_dialog_heading">У нас виникла неполадка та збій</string>
-    <string name="crash_dialog_send_data">Завжди надсилати дані без запиту</string>
     <string name="learn_more_button">Докладніше</string>
-    <string name="do_not_sent_button">Не надсилати</string>
-    <string name="send_data_button">Надіслати дані</string>
     <string name="brightness_mode_tooltip">Яскравість</string>
     <string name="brightness_mode_normal">Нормальна</string>
     <string name="brightness_mode_dark">Похмура</string>
