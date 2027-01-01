@@ -2264,19 +2264,16 @@ BrowserWorld::CreateSkyBox(const std::string& aBasePath, const std::string& aExt
   bool usesSRGB = false;
 #endif
 
-#if defined(OCULUSVR) || defined(PFDMXR)
-  // Meta Quest (after v69) does not support compressed textures for the cubemap.
-  const std::string extension = aExtension.empty() ? ".png" : aExtension;
-#else
-  const std::string extension = aExtension.empty() ? ".ktx" : aExtension;
-#endif
+  // JPEG on every platform: Meta Quest (after v69) does not support compressed textures for the cubemap.
+  const std::string extension = aExtension.empty() ? ".jpg" : aExtension;
   GLenum glFormat;
   if (usesSRGB)
     glFormat = extension == ".ktx" ? GL_COMPRESSED_SRGB8_ETC2 : GL_SRGB8_ALPHA8;
   else
     glFormat = extension == ".ktx" ? GL_COMPRESSED_RGB8_ETC2 : GL_RGBA8;
 
-  const int32_t size = 1024;
+  // The built-in backgrounds are sharper than the size custom ones have always used.
+  const int32_t size = Skybox::IsBuiltin(aBasePath) ? 2048 : 1024;
   if (m.skybox) {
     m.skybox->SetVisible(true);
     if (m.skybox->GetLayer() && (m.skybox->GetLayer()->GetWidth() != size || m.skybox->GetLayer()->GetFormat() != glFormat)) {

@@ -388,7 +388,7 @@ VRBrowser::GetActiveEnvironment() {
   jstring jStr = (jstring) sEnv->CallObjectMethod(sActivity, sGetActiveEnvironment);
   CheckJNIException(sEnv, __FUNCTION__);
   if (!jStr) {
-    return "cubemap/day";
+    return "cubemap/dusk";
   }
 
   const char *cstr = sEnv->GetStringUTFChars(jStr, nullptr);

@@ -102,8 +102,8 @@ class EnvironmentsTest {
     @Test
     fun `Environment is builtin`() {
         assertTrue(EnvironmentUtils.isBuiltinEnvironment(context, "void"))
-        assertTrue(EnvironmentUtils.isBuiltinEnvironment(context, "pomegr"))
-        assertTrue(EnvironmentUtils.isBuiltinEnvironment(context, "cyberpunk"))
+        assertTrue(EnvironmentUtils.isBuiltinEnvironment(context, "dusk"))
+        assertTrue(EnvironmentUtils.isBuiltinEnvironment(context, "night"))
     }
 
     @Test

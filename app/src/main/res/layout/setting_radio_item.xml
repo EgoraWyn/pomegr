@@ -15,7 +15,7 @@
                 android:layout_width="60dp"
                 android:layout_height="60dp"
                 android:src="#000000"
-                tools:src="@drawable/environment_cave"
+                tools:src="@drawable/environment_dusk"
                 android:scaleType="fitCenter"/>
             <RadioButton
                 android:id="@+id/radioItemButton"

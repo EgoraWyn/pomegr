@@ -3,20 +3,20 @@
     <!-- Environments Options -->
     <string-array name="developer_options_environments" translatable="false">
         <item>@string/developer_options_env_void</item>
-        <item>Forest</item>
-        <item>Cyberpunk</item>
+        <item>Dusk</item>
+        <item>Night</item>
     </string-array>
 
     <string-array name="developer_options_environments_values" translatable="false">
         <item>void</item>
-        <item>forest</item>
-        <item>cyberpunk</item>
+        <item>dusk</item>
+        <item>night</item>
     </string-array>
 
     <array name="developer_options_environments_images" translatable="false">
         <item>@color/black</item>
-        <item>@drawable/environment_forest</item>
-        <item>@drawable/environment_cyberpunk</item>
+        <item>@drawable/environment_dusk</item>
+        <item>@drawable/environment_night</item>
     </array>
 
     <!-- Pointer Options -->

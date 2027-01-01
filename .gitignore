@@ -81,3 +81,9 @@ app/agconnect-services.json
 
 # Token files
 .mls_token
+
+# Python
+__pycache__/
+
+# Kotlin compiler sessions
+.kotlin/

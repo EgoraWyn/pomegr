@@ -9,7 +9,9 @@
 #include "vrb/ConcreteClass.h"
 #include "vrb/Color.h"
 #include "vrb/CreationContext.h"
+#include "vrb/FileReader.h"
 #include "vrb/Geometry.h"
+#include "vrb/GLError.h"
 #include "vrb/Matrix.h"
 #include "vrb/ModelLoaderAndroid.h"
 #include "vrb/Program.h"
@@ -42,9 +44,15 @@ static const std::list<std::string> sFileExt = std::list<std::string>({
     ".ktx", ".jpg", ".png"
 });
 
+static std::string FacePath(const std::string& aBasePath, const std::string& aName, const std::string& aExtension, bool srgb) {
+  // The built-in backgrounds use one set of files everywhere. Custom ones carry the color space in their name.
+  const bool useSuffix = srgb && !Skybox::IsBuiltin(aBasePath);
+  return aBasePath + "/" + aName + (useSuffix ? "_srgb" : "") + aExtension;
+}
+
 static TextureCubeMapPtr LoadTextureCube(vrb::CreationContextPtr& aContext, const std::string& aBasePath,
-                                         const std::string& aExtension, bool srgb, GLuint targetTexture = 0) {
-  TextureCubeMapPtr cubemap = vrb::TextureCubeMap::Create(aContext, targetTexture);
+                                         const std::string& aExtension, bool srgb) {
+  TextureCubeMapPtr cubemap = vrb::TextureCubeMap::Create(aContext);
   cubemap->SetTextureParameter(GL_TEXTURE_MAG_FILTER, GL_LINEAR);
   cubemap->SetTextureParameter(GL_TEXTURE_MIN_FILTER, GL_LINEAR);
   cubemap->SetTextureParameter(GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
@@ -52,13 +60,49 @@ static TextureCubeMapPtr LoadTextureCube(vrb::CreationContextPtr& aContext, cons
   cubemap->SetTextureParameter(GL_TEXTURE_WRAP_R, GL_CLAMP_TO_EDGE);
 
   auto path = [&](const std::string &name) {
-    return aBasePath + "/" + name + (srgb ? "_srgb" : "") + aExtension;
+    return FacePath(aBasePath, name, aExtension, srgb);
   };
 
   vrb::TextureCubeMap::Load(aContext, cubemap, path(sPosx), path(sNegx), path(sPosy),
                             path(sNegy), path(sPosz), path(sNegz));
   return cubemap;
 }
+
+// Copies one decoded image into a face of a compositor cube layer. The pixels are released right
+// after the upload: vrb::TextureCubeMap would hold all six faces and also write them to its disk
+// cache, about 100 MB per background at 2048 pixels.
+class LayerFaceUploader : public vrb::FileHandler {
+public:
+  LayerFaceUploader(const GLuint aTexture, const GLenum aFace, const int32_t aSize)
+      : mTexture(aTexture), mFace(aFace), mSize(aSize) {}
+  void BindFileHandle(const std::string&, const int) override {}
+  void LoadFailed(const int, const std::string& aReason) override {
+    VRB_ERROR("Failed to load a background face: %s", aReason.c_str());
+  }
+  void ProcessRawFileChunk(const int, const char*, const size_t) override {}
+  void FinishRawFile(const int) override {}
+  void ProcessImageFile(const int, std::unique_ptr<uint8_t[]>& aImage, const uint64_t aImageLength,
+                        const int aWidth, const int aHeight, const GLenum aFormat) override {
+    if (!aImage || aWidth != mSize || aHeight != mSize) {
+      VRB_ERROR("Background faces must be %d x %d pixels, got %d x %d", mSize, mSize, aWidth, aHeight);
+      return;
+    }
+    VRB_GL_CHECK(glBindTexture(GL_TEXTURE_CUBE_MAP, mTexture));
+    if (aFormat == GL_RGBA) {
+      VRB_GL_CHECK(glTexSubImage2D(mFace, 0, 0, 0, aWidth, aHeight, aFormat, GL_UNSIGNED_BYTE, aImage.get()));
+    } else {
+      VRB_GL_CHECK(glCompressedTexSubImage2D(mFace, 0, 0, 0, aWidth, aHeight, aFormat, (GLsizei) aImageLength, aImage.get()));
+    }
+    VRB_GL_CHECK(glBindTexture(GL_TEXTURE_CUBE_MAP, 0));
+    mLoaded = true;
+  }
+  bool IsLoaded() const { return mLoaded; }
+private:
+  GLuint mTexture;
+  GLenum mFace;
+  int32_t mSize;
+  bool mLoaded = false;
+};
 
 struct Skybox::State {
   vrb::CreationContextWeak context;
@@ -157,11 +201,21 @@ struct Skybox::State {
         geometry->GetRenderState()->SetTintColor(tintColor);
       }
       if (oldGeometry) {
-        oldGeometry->RemoveFromParents();
+        // The loader moves new geometry here without telling it who its parent is, so
+        // RemoveFromParents() would leave the old background in front of the new one.
+        transform->RemoveNode(*oldGeometry);
       }
     };
 
     loader->RunLoadTask(transform, task, loadedCallback);
+
+    // The loader uploads on its own GL context and never flushes it. Without a task after this one the
+    // new background stays invisible to the render thread until the app is paused and resumed.
+    LoadTask flush = [](CreationContextPtr&) -> GroupPtr {
+      VRB_GL_CHECK(glFlush());
+      return nullptr;
+    };
+    loader->RunLoadTask(nullptr, flush);
   }
 
   void LoadLayer() {
@@ -169,10 +223,16 @@ struct Skybox::State {
       return;
     }
     vrb::CreationContextPtr create = context.lock();
-    bool srgb = layer->GetFormat() == GL_SRGB8_ALPHA8 || layer->GetFormat() == GL_COMPRESSED_SRGB8_ETC2;
-    texture = LoadTextureCube(create, basePath, extension, srgb, layerTextureHandle);
-    texture->Bind();
-    layer->SetLoaded(true);
+    const bool srgb = layer->GetFormat() == GL_SRGB8_ALPHA8 || layer->GetFormat() == GL_COMPRESSED_SRGB8_ETC2;
+    // Same order as the GL_TEXTURE_CUBE_MAP_* face constants.
+    const std::array<std::string, 6> names{sPosx, sNegx, sPosy, sNegy, sPosz, sNegz};
+    bool loaded = true;
+    for (size_t i = 0; i < names.size(); ++i) {
+      auto face = std::make_shared<LayerFaceUploader>(layerTextureHandle, GL_TEXTURE_CUBE_MAP_POSITIVE_X + i, layer->GetWidth());
+      create->GetFileReader()->ReadImageFile(FacePath(basePath, names[i], extension, srgb), face);
+      loaded = loaded && face->IsLoaded();
+    }
+    layer->SetLoaded(loaded);
   }
 };
 
@@ -243,6 +303,11 @@ Skybox::SetTintColor(const vrb::Color &aTintColor) {
 vrb::NodePtr
 Skybox::GetRoot() const {
   return m.root;
+}
+
+bool
+Skybox::IsBuiltin(const std::string& aBasePath) {
+  return aBasePath.rfind("cubemap/", 0) == 0;
 }
 
 static bool
