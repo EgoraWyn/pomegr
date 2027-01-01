@@ -34,6 +34,7 @@ import com.pomegr.utils.DeviceType;
 import com.pomegr.utils.RemoteProperties;
 import com.pomegr.utils.StringUtils;
 import com.pomegr.utils.SystemUtils;
+import com.pomegr.utils.UrlUtils;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -589,7 +590,7 @@ public class SettingsStore {
     public String getHomepage() {
         return mPrefs.getString(
                 mContext.getString(R.string.settings_key_homepage),
-                mContext.getString(R.string.HOMEPAGE_URL));
+                UrlUtils.ABOUT_NEWTAB); // pomegr: start on our own new tab page
     }
 
     public void setHomepage(String aHomepage) {

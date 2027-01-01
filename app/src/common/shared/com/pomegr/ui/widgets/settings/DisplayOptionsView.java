@@ -300,7 +300,7 @@ class DisplayOptionsView extends SettingsView {
             setWindowsSizePreset(SettingsStore.WINDOW_SIZE_PRESET_DEFAULT.ordinal(), true);
         }
         
-        int defaultHomepageId = getHomepageId(mDefaultHomepageUrl);
+        int defaultHomepageId = getHomepageId(UrlUtils.ABOUT_NEWTAB);
         if (mBinding.homepage.getCheckedRadioButtonId() != defaultHomepageId) {
             setHomepage(defaultHomepageId, true);
         }

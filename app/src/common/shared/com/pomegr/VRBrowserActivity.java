@@ -54,7 +54,6 @@ import androidx.preference.PreferenceManager;
 import com.pomegr.audio.AndroidMediaPlayer;
 import com.pomegr.audio.AndroidMediaPlayerSoundPool;
 import com.pomegr.audio.AudioEngine;
-import com.pomegr.browser.Accounts;
 import com.pomegr.browser.Media;
 import com.pomegr.browser.PermissionDelegate;
 import com.pomegr.browser.SettingsStore;
@@ -91,7 +90,6 @@ import com.pomegr.ui.widgets.Windows;
 import com.pomegr.ui.widgets.dialogs.LegalDocumentDialogWidget;
 import com.pomegr.ui.widgets.dialogs.PromptDialogWidget;
 import com.pomegr.ui.widgets.dialogs.SendTabDialogWidget;
-import com.pomegr.ui.widgets.dialogs.WhatsNewWidget;
 import com.pomegr.ui.widgets.menus.VideoProjectionMenuWidget;
 import com.pomegr.utils.BitmapCache;
 import com.pomegr.utils.ConnectivityReceiver;
@@ -131,7 +129,6 @@ public class VRBrowserActivity extends PlatformActivity implements WidgetManager
     public static final String EXTRA_OPEN_IN_BACKGROUND = "background";
     public static final String EXTRA_CREATE_NEW_WINDOW = "create_new_window";
     public static final String EXTRA_HIDE_WEBXR_INTERSTITIAL = "hide_webxr_interstitial";
-    public static final String EXTRA_HIDE_WHATS_NEW = "hide_whats_new";
     public static final String EXTRA_KIOSK = "kiosk";
     private static final long BATTERY_UPDATE_INTERVAL = 60 * 1_000_000_000L; // 60 seconds
 
@@ -226,7 +223,6 @@ public class VRBrowserActivity extends PlatformActivity implements WidgetManager
     NavigationBarWidget mNavigationBar;
     AbstractTabsBar mTabsBar;
     TrayWidget mTray;
-    WhatsNewWidget mWhatsNewWidget = null;
     WebXRInterstitialWidget mWebXRInterstitial;
     PermissionDelegate mPermissionDelegate;
     LinkedList<UpdateListener> mWidgetUpdateListeners;
@@ -379,9 +375,7 @@ public class VRBrowserActivity extends PlatformActivity implements WidgetManager
 
         // Show the launch dialogs, if needed.
         if (!showTermsServiceDialogIfNeeded()) {
-            if (!showPrivacyDialogIfNeeded()) {
-                showWhatsNewDialogIfNeeded();
-            }
+            showPrivacyDialogIfNeeded();
         }
 
         getLifecycleRegistry().setCurrentState(Lifecycle.State.CREATED);
@@ -552,9 +546,7 @@ public class VRBrowserActivity extends PlatformActivity implements WidgetManager
         termsServiceDialog.setDelegate(response -> {
             if (response) {
                 SettingsStore.getInstance(this).setTermsServiceAccepted(true);
-                if (!showPrivacyDialogIfNeeded()) {
-                    showWhatsNewDialogIfNeeded();
-                }
+                showPrivacyDialogIfNeeded();
             } else {
                 // TODO ask for confirmation ("are you really sure that you want to close Pomegr?")
                 Log.w(LOGTAG, "The user rejected the privacy policy, closing the app.");
@@ -577,7 +569,6 @@ public class VRBrowserActivity extends PlatformActivity implements WidgetManager
         privacyPolicyDialog.setDelegate(response -> {
             if (response) {
                 SettingsStore.getInstance(this).setPrivacyPolicyAccepted(true);
-                showWhatsNewDialogIfNeeded();
             } else {
                 // TODO ask for confirmation ("are you really sure that you want to close Pomegr?")
                 Log.w(LOGTAG, "The user rejected the privacy policy, closing the app.");
@@ -587,18 +578,6 @@ public class VRBrowserActivity extends PlatformActivity implements WidgetManager
         privacyPolicyDialog.attachToWindow(mWindows.getFocusedWindow());
         privacyPolicyDialog.show(UIWidget.REQUEST_FOCUS);
         return true;
-    }
-
-    private void showWhatsNewDialogIfNeeded() {
-        if (SettingsStore.getInstance(this).isWhatsNewDisplayed() || mWindows.getFocusedWindow().isKioskMode()
-            || BuildConfig.FLAVOR_backend.equals("chromium")) {
-            return;
-        }
-
-        mWhatsNewWidget = new WhatsNewWidget(this);
-        mWhatsNewWidget.setLoginOrigin(Accounts.LoginOrigin.NONE);
-        mWhatsNewWidget.getPlacement().parentHandle = mWindows.getFocusedWindow().getHandle();
-        mWhatsNewWidget.show(UIWidget.REQUEST_FOCUS);
     }
 
     @Override
@@ -919,13 +898,6 @@ public class VRBrowserActivity extends PlatformActivity implements WidgetManager
                 mHideWebXRIntersitial = extras.getBoolean(EXTRA_HIDE_WEBXR_INTERSTITIAL, false);
                 if (mHideWebXRIntersitial) {
                     setWebXRIntersitialState(WEBXR_INTERSTITIAL_HIDDEN);
-                }
-            }
-
-            if (extras.containsKey(EXTRA_HIDE_WHATS_NEW)) {
-                boolean hideWhatsNew = extras.getBoolean(EXTRA_HIDE_WHATS_NEW, false);
-                if (hideWhatsNew && mWhatsNewWidget != null) {
-                    mWhatsNewWidget.hide(REMOVE_WIDGET);
                 }
             }
 

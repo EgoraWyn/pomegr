@@ -253,10 +253,12 @@ public class Windows implements TrayListener, TopBarWidget.Delegate, TitleBarWid
         state.worldWidth = widgetPlacement.worldWidth;
         state.tabIndex = aTabIndex;
 
-        if (aWindow.isNativeContentVisible()) {
-            state.contentType = aWindow.getSelectedPanel();
-        } else if (aWindow.getCurrentContentType() == ContentType.NEW_TAB) {
+        // pomegr: the new tab page counts as native content too, so it has to be checked first.
+        // Otherwise it is saved as the library's default panel and comes back as the bookmarks.
+        if (aWindow.getCurrentContentType() == ContentType.NEW_TAB) {
             state.contentType = ContentType.NEW_TAB;
+        } else if (aWindow.isNativeContentVisible()) {
+            state.contentType = aWindow.getSelectedPanel();
         } else {
             state.contentType = ContentType.WEB_CONTENT;
         }
